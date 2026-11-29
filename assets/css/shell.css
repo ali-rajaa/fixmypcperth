@@ -364,21 +364,37 @@
    ========================================================== */
 .oc-banner { position:relative; z-index:150; background:#1560FF; }
 .oc-link {
-  display:block; min-height:44px; padding:0.75rem 1.25rem;
-  color:#FFFFFF; text-decoration:none; text-align:center;
-  font-size:0.875rem; font-weight:500; line-height:1.4;
+  display:flex; align-items:center; justify-content:center; gap:0.5rem 1rem;
+  min-height:48px; padding:0.5rem 1.25rem;
+  color:#FFFFFF; text-decoration:none; text-align:left;
+  font-size:0.875rem; font-weight:500; line-height:1.35;
 }
-.oc-icon { display:inline-block; width:1.15em; height:1.15em; margin-right:0.4em; vertical-align:-0.22em; }
-.oc-strong { font-weight:700; }
-.oc-cta { margin-left:0.3em; font-weight:700; white-space:nowrap; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:0.2em; }
+.oc-icon { width:18px; height:18px; flex-shrink:0; }
+.oc-text { display:flex; align-items:center; flex-wrap:wrap; min-width:0; }
+.oc-strong { font-weight:700; padding-right:0.75em; margin-right:0.75em; border-right:1px solid rgba(255,255,255,0.45); }
+.oc-cta {
+  display:inline-flex; align-items:center; gap:0.25em; flex-shrink:0;
+  padding:0.375rem 0.625rem 0.375rem 0.75rem; border-radius:8px;
+  background:#FFFFFF; color:#1560FF; font-size:0.8125rem; font-weight:700; white-space:nowrap;
+}
+.oc-arrow { width:0.95em; height:0.95em; }
 .oc-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media (hover: hover) { .oc-link:hover { background:#0A3ACC; } }
 .oc-link:focus-visible { outline:2px solid #FFFFFF; outline-offset:-4px; }
 @media print { .oc-banner { display:none; } }
-/* Phones: two lines at most, down to 320px, without the clock. */
+/* Phones: "Open now" over the drop-off line on the left, the
+   Directions button on the right. No clock, no divider. */
 @media (max-width:720px) {
-  .oc-link { padding:0.625rem 1rem; font-size:0.8125rem; }
+  .oc-link { justify-content:space-between; gap:0.75rem; padding:0.5rem 1rem; }
   .oc-icon { display:none; }
+  .oc-text { flex-direction:column; align-items:flex-start; }
+  .oc-strong { font-size:0.9375rem; padding-right:0; margin-right:0; border-right:0; }
+  .oc-sub { font-size:0.8125rem; }
+}
+/* The smallest phones: a slimmer button, so the drop-off line stays on one line. */
+@media (max-width:340px) {
+  .oc-cta { padding:0.375rem 0.625rem; }
+  .oc-arrow { display:none; }
 }
 
 /* Submit button states, shared by every form (see formSending in
