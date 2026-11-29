@@ -81,7 +81,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1.25rem); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--oc-h, 0px) + 1.25rem); }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
@@ -207,7 +207,7 @@ body:has(.tip-page) { overflow-x: clip; }
 
 /* ---------- phones ---------- */
 @media (min-width: 1101px) {
-  .tip-layout > .tip-index { position: sticky; top: calc(var(--nav-h) + 1.5rem); max-height: calc(100vh - var(--nav-h) - 3rem); overflow-y: auto; margin: 0; padding: 0 0.5rem 0 0; background: none; border: 0; border-radius: 0; scrollbar-width: thin; }
+  .tip-layout > .tip-index { position: sticky; top: calc(var(--nav-h) + var(--oc-h, 0px) + 1.5rem); max-height: calc(100vh - var(--nav-h) - var(--oc-h, 0px) - 3rem); overflow-y: auto; margin: 0; padding: 0 0.5rem 0 0; background: none; border: 0; border-radius: 0; scrollbar-width: thin; }
   .tip-layout > .tip-index .tip-index-title { margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
   .tip-layout > .tip-index .tip-key { grid-template-columns: minmax(0, 1fr); }
   .tip-layout > .tip-index a[aria-current="location"] { color: var(--blue); font-weight: 700; }
@@ -217,7 +217,7 @@ body:has(.tip-page) { overflow-x: clip; }
   .tip-layout { display: block; }
 }
 @media (max-width: 640px) {
-  html { scroll-padding-top: calc(var(--mob-nav-h) + 1rem); }
+  html { scroll-padding-top: calc(var(--mob-nav-h) + var(--oc-h, 0px) + 1rem); }
   .tip { padding: calc(var(--mob-nav-h) + 1.75rem) 1.25rem 6rem; }
   .tip-crumbs li:where(:not([class])):last-child { display: none; }
   .tip-lede { font-size: 1rem; }

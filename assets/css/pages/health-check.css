@@ -117,7 +117,7 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--oc-h, 0px) + 16px); }
 body {
   margin: 0; padding-top: var(--nav-h);
   background: var(--bg); color: var(--ink);
@@ -675,7 +675,7 @@ a { color: inherit; }
 
 @media (max-width: 720px) {
   body { padding-top: var(--mob-nav-h); }
-  html { scroll-padding-top: calc(var(--mob-nav-h) + 12px); }
+  html { scroll-padding-top: calc(var(--mob-nav-h) + var(--oc-h, 0px) + 12px); }
   .wrap { padding: 0 1.25rem; }
 
   .s-title, .intro-prose h2:where(:not([class])), .cta-title { font-size: 1.3rem; }

@@ -88,7 +88,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 
 /* ---------- layout ---------- */
 .lg-layout { display:grid; grid-template-columns:280px 1fr; gap:3rem; align-items:start; padding-top:3rem; padding-bottom:4rem; }
-.lg-side { position:sticky; top:calc(var(--nav-h) + 24px); }
+.lg-side { position:sticky; top:calc(var(--nav-h) + var(--oc-h, 0px) + 24px); }
 .lg-side-card { background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:1.1rem; max-height:calc(100vh - var(--nav-h) - 64px); overflow-y:auto; scrollbar-width:thin; }
 .lg-side-head { display:block; font-size:0.6875rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); padding:0 0.6rem 0.75rem; }
 .lg-toc { display:flex; flex-direction:column; gap:1px; }

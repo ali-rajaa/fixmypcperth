@@ -239,8 +239,8 @@ a { color: inherit; }
 .faq-group > summary:active { background: var(--bg3); transition: background 0.1s var(--ease-press); }
 .faq-group > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .faq-group > .sub-faq { margin-top: 10px; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); overflow-x: hidden; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--oc-h, 0px) + 16px); overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 
 /* ---------- @media (hover: none) ---------- */
 @media (hover: none) {

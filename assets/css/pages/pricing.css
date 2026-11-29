@@ -130,7 +130,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
    one thing that reliably destroys legibility - whatever scrolls under this
    bar showed through it and then through the nav above it. Since this is
    never the topmost layer, it is opaque and the nav keeps the blur. */
-.pr-tools { position:sticky; top:var(--nav-h); z-index:40; background:var(--bg); border-bottom:1px solid var(--border); }
+.pr-tools { position:sticky; top:calc(var(--nav-h) + var(--oc-h, 0px)); z-index:40; background:var(--bg); border-bottom:1px solid var(--border); }
 .pr-tools-inner { padding-top:0.9rem; padding-bottom:0.9rem; }
 /* The input carried its own focus outline on top of the wrapper's border,
    which is where the thick double ring came from. The input's ring is off and
@@ -169,7 +169,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
    Two-column layout: sticky category rail plus the price list.
    ========================================================== */
 .pr-layout { display:grid; grid-template-columns:300px 1fr; gap:2.5rem; align-items:start; padding-top:2.25rem; }
-.pr-side { position:sticky; top:calc(var(--nav-h) + 96px); }
+.pr-side { position:sticky; top:calc(var(--nav-h) + var(--oc-h, 0px) + 96px); }
 .pr-side-card { background:var(--bg); border:1.5px solid var(--border); border-radius:18px; overflow:hidden; }
 .pr-side-head { background:var(--ink); padding:1.15rem 1.35rem; position:relative; }
 .pr-side-head::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--blue),#00CFFF); }
@@ -389,7 +389,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 @media (max-width:900px) {
   body { padding-top:var(--mob-nav-h); }
   .pr-hero { padding-top:2.25rem; }
-  .pr-tools { top:var(--mob-nav-h); }
+  .pr-tools { top:calc(var(--mob-nav-h) + var(--oc-h, 0px)); }
   .pr-plans { grid-template-columns:1fr; }
   .pr-rules { grid-template-columns:1fr; gap:1.35rem; }
 }

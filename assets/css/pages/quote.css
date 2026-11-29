@@ -97,7 +97,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 /* ---------- success ---------- */
 
 /* ---------- aside ---------- */
-.qr-aside { position:sticky; top:calc(var(--nav-h) + 24px); display:flex; flex-direction:column; gap:14px; }
+.qr-aside { position:sticky; top:calc(var(--nav-h) + var(--oc-h, 0px) + 24px); display:flex; flex-direction:column; gap:14px; }
 .qr-card { background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:1.35rem; }
 .qr-card-alt { background:var(--bg2); }
 .qr-card-head { margin-bottom:0.9rem; }
@@ -145,7 +145,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 @media (max-width:900px) {
   body { padding-top:var(--mob-nav-h); }
   .qr-hero { padding-top:2.5rem; }
-  .qr-aside { top:calc(var(--mob-nav-h) + 16px); }
+  .qr-aside { top:calc(var(--mob-nav-h) + var(--oc-h, 0px) + 16px); }
 }
 @media (max-width:720px) {
   .wrap { padding:0 1.25rem; }

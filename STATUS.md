@@ -93,7 +93,9 @@ the sections named in brackets.
   bar under the header says "Open now. Drop off now for a fix tonight."
   and links to directions, because most customers come in that window
   (owner). On every page except those set to email contact (Business IT,
-  industry and legal pages). It scrolls away with the page. Clicks are
+  industry and legal pages). It stays under the header while the page
+  scrolls (owner); its height is --oc-h, which the pages' own sticky bars
+  and in-page link offsets add. Clicks are
   sent to Google Analytics as open_now_directions.
   `_includes/open-now.html`, styles in shell.css. [Open now banner]
 

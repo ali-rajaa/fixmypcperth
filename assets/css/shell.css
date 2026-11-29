@@ -358,11 +358,13 @@
    8pm to midnight, Perth time: a full-width bar under the
    header saying the shop is open and taking drop-offs. Added,
    placed under the header (top) and removed at midnight by
-   _includes/open-now.html. It scrolls away with the page and
-   sits under the header and the phone menu. No shadow, no
-   motion. White on #1560FF is 5:1.
+   _includes/open-now.html. It stays under the header while the
+   page scrolls (owner) and sits under the phone menu. Its height
+   is set as --oc-h on the html element, which the page sheets add
+   to their sticky tops and scroll-padding (0px without the bar).
+   No shadow, no motion. White on #1560FF is 5:1.
    ========================================================== */
-.oc-banner { position:relative; z-index:150; background:#1560FF; }
+.oc-banner { position:sticky; z-index:150; background:#1560FF; }
 .oc-link {
   display:flex; align-items:center; justify-content:center; gap:0.5rem 1rem;
   min-height:48px; padding:0.5rem 1.25rem;

@@ -77,7 +77,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1.25rem); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--oc-h, 0px) + 1.25rem); }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
@@ -284,7 +284,7 @@ body:has(.sv-page) { overflow-x: clip; }
 /* ---------- phones ---------- */
 /* Desktop: the contents become a sticky side column */
 @media (min-width: 1101px) {
-  .sv-layout > .sv-index { position: sticky; top: calc(var(--nav-h) + 1.5rem); max-height: calc(100vh - var(--nav-h) - 3rem); overflow-y: auto; margin: 0; padding: 0 0.5rem 0 0; background: none; border: 0; border-radius: 0; scrollbar-width: thin; }
+  .sv-layout > .sv-index { position: sticky; top: calc(var(--nav-h) + var(--oc-h, 0px) + 1.5rem); max-height: calc(100vh - var(--nav-h) - var(--oc-h, 0px) - 3rem); overflow-y: auto; margin: 0; padding: 0 0.5rem 0 0; background: none; border: 0; border-radius: 0; scrollbar-width: thin; }
   .sv-layout > .sv-index .sv-index-title { margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
   .sv-layout > .sv-index .sv-index-groups { columns: 1; }
   .sv-layout > .sv-index .sv-index-list { grid-template-columns: minmax(0, 1fr); }
@@ -299,7 +299,7 @@ body:has(.sv-page) { overflow-x: clip; }
   .sv-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 @media (max-width: 640px) {
-  html { scroll-padding-top: calc(var(--mob-nav-h) + 1rem); }
+  html { scroll-padding-top: calc(var(--mob-nav-h) + var(--oc-h, 0px) + 1rem); }
   .sv { padding: calc(var(--mob-nav-h) + 1.75rem) 1.25rem 6rem; }
   .sv-crumbs li:where(:not([class])):last-child { display: none; }
   .sv-crumbs a:where(:not([class])) { position: relative; display: inline-block; padding: 13px 6px; margin: -13px -6px; }
