@@ -17,6 +17,13 @@ plugins: []
 # apart again (they said "within the hour" and "within 2 hours").
 reply_time: within 2 hours
 
+# The one contact email. Every mailto link, the footer, the homepage
+# contact card, the Business IT page, the forms' error messages and the
+# business schema read it from here, so a new address is one edit. Front
+# matter cannot run Liquid, so the terms and privacy header buttons say
+# "mailto:[[email]]" and header.html swaps the address in.
+email: contact@fixmypcperth.com
+
 # staging: true on staging.fixmypcperth.com, false on the live site. It is
 # the one switch between them: true adds noindex to every page, so staging
 # can never be indexed. robots.txt still lets crawlers in on staging, on

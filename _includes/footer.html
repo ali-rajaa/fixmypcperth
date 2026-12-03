@@ -71,11 +71,12 @@
         <a class="footer-map" href="https://www.google.com/maps/search/?api=1&amp;query=7+Barraberry+Retreat+Canning+Vale+WA+6155" target="_blank" rel="noopener noreferrer" aria-label="7 Barraberry Retreat, Canning Vale WA 6155, opens in Google Maps">7 Barraberry Retreat<br>Canning Vale WA 6155</a>
       </address>
       {%- if page.contact == "email" %}
-      <a href="mailto:aly.imran.raja@gmail.com" class="footer-phone footer-email">aly.imran.raja@gmail.com</a>
+      <a href="mailto:{{ site.email }}" class="footer-phone footer-email">{{ site.email }}</a>
       {%- else %}
       <div class="footer-reach">
         <a href="tel:+61470308676" class="footer-phone">Call 0470 308 676</a>
         <a href="{% include wa-href.html %}" target="_blank" rel="noopener noreferrer" class="footer-phone" onclick="trackWAClick()">WhatsApp 0470 308 676</a>
+        <a href="mailto:{{ site.email }}" class="footer-phone footer-email">{{ site.email }}</a>
       </div>
       {%- endif %}
       <p class="footer-hours">

@@ -22,7 +22,7 @@
     lead                  name sent with the generate_lead event
 {%- endcomment -%}
 {%- assign _id = include.id | default: "auditForm" -%}
-{%- assign _mail = "aly.imran.raja@gmail.com" -%}
+{%- assign _mail = site.email -%}
 <form id="{{ _id }}" class="tq-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
   <input type="hidden" name="access_key" value="{{ site.data.services.form.access_key }}">
   <input type="hidden" name="subject" value="{{ include.subject | default: 'Free IT audit request' | escape }}">

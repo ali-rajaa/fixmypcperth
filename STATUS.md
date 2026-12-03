@@ -47,7 +47,8 @@ the sections named in brackets.
   Google Business Profile, including WhatsApp.
 - Payment: card (Visa, Mastercard, debit), PayID or bank transfer, and
   cash, with no surcharge. [Payment]
-- Email stays the Gmail, aly.imran.raja@gmail.com. No business email.
+- Email is contact@fixmypcperth.com (owner, December 2026; it replaced the
+  personal Gmail). Set once in _config.yml (email:); every page reads it.
 - Never call the business a "workshop". [Traps]
 - No "was" prices anywhere, and the two-packages section is gone.
 - Reviews are word for word, never edited. The reviews row always
@@ -649,8 +650,8 @@ existed on the live site, so it needs no redirect.
 - **"No surprises"** is in the homepage description, the ticker and a few
   section intros (the footer no longer uses it). It reads like the banned reassurance
   lines, but it is the brand line, so it stays until the owner decides.
-- **Contact email** is the owner's Gmail (aly.imran.raja@gmail.com) on
-  purpose: there is no business address and none is planned.
+- **Contact email** is contact@fixmypcperth.com (owner, December 2026),
+  from `email:` in _config.yml.
 - **Low SEO items deliberately left alone**: shared FAQs repeated in schema
   across pages, plain suburb names as homepage link text, and suburbs
   sharing a postcode. Each was judged and rejected, not missed.
@@ -753,8 +754,8 @@ of WhatsApp, and the phone bar and floating bubble are not rendered. The
 form messages point to the email, not the phone. The plan features say
 phone and email support. `contact_form` sets where the header button
 scrolls (#audit on the industry pages, #audit-section by default). Every
-other page keeps WhatsApp. It still uses
-the owner's Gmail until a business address exists.
+other page keeps WhatsApp. Its email is contact@fixmypcperth.com
+(site.email).
 
 ## Quote forms (October 2026)
 
@@ -1041,8 +1042,8 @@ offer), Business IT, learn more (guide, FAQ), contact (with the suburbs).
   Elsewhere the site stays WhatsApp-first.
 - The footer brand line ("Flat pricing and 100% satisfaction.") stays as
   it is: owner decision, October 2026. Do not raise it again.
-- The contact email stays the owner's Gmail: there is no business email
-  and none is planned (owner, October 2026). Do not raise it again.
+- The contact email is contact@fixmypcperth.com (owner, December 2026),
+  set once as `email:` in _config.yml. It replaced the personal Gmail.
 
 ## Payment (owner decision, October 2026)
 
