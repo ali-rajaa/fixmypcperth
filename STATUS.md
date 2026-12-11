@@ -99,6 +99,25 @@ the sections named in brackets.
   and in-page link offsets add. Clicks are
   sent to Google Analytics as open_now_directions.
   `_includes/open-now.html`, styles in shell.css. [Open now banner]
+- Pricing page redesign (December 2026, owner brief). Quote and WhatsApp
+  buttons and four checked facts at the top; four popular-price cards;
+  qualifiers under labour-only prices (alt: in services.yml, "panel not
+  included"); row names link to their service page (svc-page-href.html,
+  shared with /services); "How our pricing works" adds parts, warranty and
+  remote-support rules; "How a repair works" steps; FAQ (14) and its schema
+  built from one front matter list. Business IT add-ons (biz- keys) are
+  listed on the Business IT page only. [Pricing page]
+- Cut (owner, December 2026): the Home PC Care Plan add-on, the "Read more
+  about a repair" link block on /pricing, four FAQs that repeated the
+  pricing rules, and six unused meta settings in services.yml (priority_fee
+  among them). The two packages stay, with the homepage's list of what each
+  includes now in services.yml. [Pricing page]
+- Warranty wording is "30-day labour warranty" everywhere (terms section 6).
+  Flat prices never say "from" ($120 all-in, $99 virus removal, $65 SSD
+  labour). [Pricing page]
+- Still open, needs the owner: whether keyboard, charging port, hinge,
+  trackpad, GPU install, CPU cooler and console prices include the part;
+  whether external drive and USB recovery is no fix, no fee. [Pricing page]
 
 **What changed, in order**
 1. New phone number sitewide, including WhatsApp links and share images.

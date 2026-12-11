@@ -1,5 +1,9 @@
 /* ==========================================================
-   pricing.css   VERSION 6
+   pricing.css   VERSION 7
+   v7: pricing brief. Hero gets the quote and WhatsApp actions, four checked
+   facts and four popular-price cards in place of the intro paragraphs; row
+   names link to their service page; a four-step "how a repair works";
+   in-page links stop below the sticky search bar (--pr-tools-h).
    v6: adds prefers-contrast, kills the iOS tap flash, em tracking on the
    fluid section title, and fixes stacked translucency - .pr-tools was a
    translucent blurred bar sticking directly under the equally translucent
@@ -58,6 +62,7 @@
   --wa-dk:     #15803D;
   --wa-deep:   #166534;
   --green:     #15803D;
+  --gold:      #F59E0B;
   --display:   'Sora', 'Sora Fallback', sans-serif;
   --body:      'DM Sans', 'DM Sans Fallback', sans-serif;
   --nav-h:     64px;
@@ -70,6 +75,7 @@
 }
 
 * { box-sizing: border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 3px + var(--oc-h, 0px) + var(--pr-tools-h, 80px) + 16px); }
 body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:1rem; line-height:1.6; overflow-x:hidden; }
 .wrap { max-width:1100px; margin:0 auto; padding:0 2rem; }
 
@@ -101,36 +107,52 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
   align-items:start;
 }
 .pr-hero-top      { grid-column:1; grid-row:1; min-width:0; }
-.pr-hero-copy     { grid-column:1; grid-row:2; min-width:0; max-width:64ch; }
-/* Top aligned rather than centred, with the closing paragraph sitting under
-   the artwork. Centring left a large gap beneath the illustration because the
-   text column is taller. */
 .pr-hero-art { grid-column:2; grid-row:1; min-width:0; display:flex; align-items:center; justify-content:center; align-self:stretch; }
 .pr-art { width:100%; max-width:400px; height:auto; display:block; margin:0 auto; }
-.pr-hero-copy .pr-intro:last-child { margin-bottom:0; }
+/* The star symbol for the rating badge, defined once and drawn by use. */
+.pr-sprite { position:absolute; width:0; height:0; overflow:hidden; }
 
-/* Three prices people actually look for, before any prose. */
-.pr-quick { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 1.6rem; }
-.pr-quick-item { background:var(--bg); border:1.5px solid var(--border); border-radius:12px; padding:0.6rem 0.95rem; }
-.pr-quick-price { display:block; font-family:var(--display); font-size:1.25rem; font-weight:800; letter-spacing: -0.03em; color:var(--blue); line-height:1.1; }
-.pr-quick-lbl { display:block; font-family:var(--body); font-size:0.75rem; font-weight:600; color:var(--muted); margin-top:2px; }
+/* The two actions and four checked facts under the headline. Plain ticks,
+   no circles or pills behind them. */
+.pr-hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 1.4rem; }
+.pr-trust { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,max-content)); gap:0.55rem 1.75rem; }
+.pr-trust-item { display:flex; align-items:flex-start; gap:8px; font-size:0.875rem; font-weight:600; color:var(--ink2); line-height:1.45; }
+.pr-tick { width:16px; height:16px; flex-shrink:0; margin-top:2px; color:var(--wa-dk); }
+
+/* Popular prices: the four jobs people ask about most, each with what the
+   price includes, before the full list. Each card jumps to its row. */
+.pr-popular { grid-column:1 / -1; grid-row:2; min-width:0; }
+.pr-popular-h { font-family:var(--body); font-size:0.71875rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; color:var(--muted); margin:0 0 0.75rem; }
+.pr-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.pr-card {
+  display:flex; flex-direction:column; gap:4px; min-width:0;
+  background:var(--bg); border:1px solid var(--border); border-radius:13px; padding:1rem 1.1rem;
+  text-decoration:none; color:inherit; -webkit-tap-highlight-color:transparent;
+  transition:border-color 0.18s, transform 0.1s var(--ease-press);
+}
+@media (hover: hover) { .pr-card:hover { border-color:var(--blue-mid); } }
+.pr-card:active { transform:scale(0.98); }
+.pr-card:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.pr-card-name { font-family:var(--display); font-size:0.9375rem; font-weight:700; color:var(--ink); line-height:1.3; }
+.pr-card-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 6px; font-family:var(--display); font-size:1.5rem; font-weight:800; letter-spacing:-0.03em; color:var(--blue); line-height:1.15; margin:2px 0; }
+.pr-card-from, .pr-card-unit { font-family:var(--body); font-size:0.8125rem; font-weight:600; letter-spacing:0; color:var(--muted); }
+.pr-card-note { font-size:0.8125rem; color:var(--muted); line-height:1.5; }
 .pr-hero h1:where(:not([class])) {
   font-family:var(--display); font-size:clamp(1.9rem,3.6vw,2.85rem); font-weight:800;
   line-height:1.1; letter-spacing: -0.03em; color:var(--ink); margin:0 0 1.1rem;
 }
-.pr-anchor { font-family:var(--body); font-size:1.1875rem; color:var(--ink2); margin:0 0 0.4rem; }
-.pr-anchor strong:where(:not([class])) { font-family:var(--display); font-size:1.5rem; font-weight:800; color:var(--blue); }
-.pr-sub { font-size:0.9375rem; font-weight:700; color:var(--blue); margin:0 0 1.4rem; }
-.pr-intro { font-size:0.9375rem; color:var(--muted); line-height:1.72; margin:0 0 0.8rem; }
-.pr-intro strong:where(:not([class])) { color:var(--ink2); font-weight:700; }
+.pr-lede { font-size:1.0625rem; color:var(--muted); line-height:1.65; max-width:52ch; margin:0 0 1.4rem; }
 
 /* ---------- search and category bar ---------- */
+/* The desktop header sits 3px down (the reading progress bar is above it),
+   so the bar sticks at --nav-h + 3px, as hub.css does; it used to tuck 3px
+   under the header. */
 /* This bar sticks directly beneath .desk-nav, which is itself a translucent
    blurred surface. Two light translucent layers stacked on each other is the
    one thing that reliably destroys legibility - whatever scrolls under this
    bar showed through it and then through the nav above it. Since this is
    never the topmost layer, it is opaque and the nav keeps the blur. */
-.pr-tools { position:sticky; top:calc(var(--nav-h) + var(--oc-h, 0px)); z-index:40; background:var(--bg); border-bottom:1px solid var(--border); }
+.pr-tools { position:sticky; top:calc(var(--nav-h) + 3px + var(--oc-h, 0px)); z-index:40; background:var(--bg); border-bottom:1px solid var(--border); }
 .pr-tools-inner { padding-top:0.9rem; padding-bottom:0.9rem; }
 /* The input carried its own focus outline on top of the wrapper's border,
    which is where the thick double ring came from. The input's ring is off and
@@ -248,6 +270,9 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
    pushes the row wider than its container instead of wrapping inside it. */
 .pr-row-main { min-width:0; }
 .pr-name { font-family:var(--display); font-size:0.9375rem; font-weight:700; color:var(--ink); margin:0 0 0.2rem; line-height:1.35; }
+.pr-name-link { color:inherit; text-decoration:underline; text-decoration-color:var(--border2); text-decoration-thickness:1px; text-underline-offset:0.2em; transition:color 0.15s, text-decoration-color 0.15s; }
+@media (hover: hover) { .pr-name-link:hover { color:var(--blue); text-decoration-color:var(--blue-mid); } }
+.pr-name-link:focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-radius:3px; }
 .pr-badge { display:inline-block; font-family:var(--body); font-size:0.6875rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--green); margin-left:6px; vertical-align:middle; }
 .pr-desc { font-size:0.84375rem; color:var(--muted); line-height:1.6; margin:0; max-width:62ch; }
 
@@ -309,19 +334,6 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 .pr-rule p a:where(:not([class])) { color: var(--blue); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--blue-mid); }
 @media (hover: hover) { .pr-rule p a:where(:not([class])):hover { color: var(--blue-dk); border-bottom-color: var(--blue-dk); } }
 
-/* ---------- links out to the service detail pages ---------- */
-.pr-links { display:flex; flex-wrap:wrap; gap:8px; }
-.pr-link-pill {
-  display:inline-flex; align-items:center; font-family:var(--body); font-size:0.84375rem;
-  font-weight:600; color:var(--blue); text-decoration:none;
-  background:var(--bg); border:1.5px solid var(--blue-mid);
-  padding:8px 16px; border-radius:50px; min-height:44px;
-  -webkit-tap-highlight-color:transparent;
-  transition:background 0.15s,border-color 0.15s,transform 0.1s var(--ease-press);
-}
-@media (hover: hover) { .pr-link-pill:hover { background:var(--blue-lt); border-color:var(--blue); } }
-.pr-link-pill:active { transform:scale(0.95); }
-
 /* ---------- closing call to action ---------- */
 .pr-sec.pr-close { padding-top:0; padding-bottom:4rem; }
 .pr-close-box { background:var(--bg2); border:1.5px solid var(--border); border-radius:16px; padding:2rem 2.25rem; }
@@ -332,8 +344,32 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 @media (hover: hover) { .pr-wa-btn:hover { background:var(--wa-deep); color:#fff; } }
 .pr-wa-btn:active { transform:scale(0.97); }
 /* Call, before WhatsApp: the same button in the brand blue. */
-.pr-wa-btn.pr-call-btn { background:var(--blue); }
-@media (hover: hover) { .pr-wa-btn.pr-call-btn:hover { background:var(--blue-dk); } }
+.pr-wa-btn.pr-quote-btn { background:var(--blue); }
+@media (hover: hover) { .pr-wa-btn.pr-quote-btn:hover { background:var(--blue-dk); } }
+.pr-call-line svg { width:18px; height:18px; flex-shrink:0; }
+.pr-close-proof { margin-top:1.25rem; }
+/* Star rating inside the Google badge (_includes/stars.html), the same rules
+   as the homepage and /reviews: a grey row under a gold row clipped to the
+   rating, so 4.8 draws as four and four fifths. */
+.stars { --s-whole:0; --s-tenth:0; position:relative; display:inline-flex; flex-shrink:0; }
+.stars-bg, .stars-fg { display:flex; align-items:center; gap:2px; flex-wrap:nowrap; }
+.stars-fg { position:absolute; top:0; left:0; bottom:0; overflow:hidden; width:calc((var(--s-whole) * 20%) + (var(--s-tenth) * 2%)); }
+.sw-0 { --s-whole:0; } .sw-1 { --s-whole:1; } .sw-2 { --s-whole:2; }
+.sw-3 { --s-whole:3; } .sw-4 { --s-whole:4; } .sw-5 { --s-whole:5; }
+.st-0 { --s-tenth:0; } .st-1 { --s-tenth:1; } .st-2 { --s-tenth:2; }
+.st-3 { --s-tenth:3; } .st-4 { --s-tenth:4; } .st-5 { --s-tenth:5; }
+.st-6 { --s-tenth:6; } .st-7 { --s-tenth:7; } .st-8 { --s-tenth:8; }
+.st-9 { --s-tenth:9; }
+.star { width:14px; height:14px; flex:0 0 auto; display:block; }
+.stars-bg .star { fill:var(--border2); }
+.stars-fg .star { fill:var(--gold); }
+
+/* ---------- how a repair works ---------- */
+.pr-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.pr-step { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:1.25rem 1.2rem; }
+.pr-step-n { display:block; font-family:var(--display); font-size:0.875rem; font-weight:800; letter-spacing:0.02em; color:var(--blue); margin-bottom:0.5rem; }
+.pr-step-h { font-family:var(--display); font-size:1rem; font-weight:700; color:var(--ink); margin:0 0 0.4rem; }
+.pr-step-p { font-size:0.875rem; color:var(--muted); line-height:1.6; margin:0; }
 
 /* ---------- faq ---------- */
 .pr-faq-sec { padding:3.75rem 0 4rem; }
@@ -346,24 +382,26 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 
 @media (prefers-reduced-motion: reduce) {
   .pr-chips, .pr-side-item { transition:none; scroll-behavior:auto; }
-  .pr-chip:active, .pr-book:active, .pr-side-cta:active, .btn-outline:active, .pr-search-clear:active, .pr-link-pill:active, .pr-wa-btn:active { transform:none; }
+  .pr-chip:active, .pr-book:active, .pr-side-cta:active, .btn-outline:active, .pr-search-clear:active, .pr-wa-btn:active, .pr-card:active { transform:none; }
+  html { scroll-behavior:auto; }
 }
 
 /* High contrast. Muted greys darkened, and the tinted panels given a
    defined border rather than relying on fill alone. */
 @media (prefers-contrast: more) {
-  .pr-intro, .pr-desc, .pr-sec-blurb, .pr-opt-desc, .pr-rule p:where(:not([class])), .pr-plan-who, .pr-quick-lbl { color:#334155; }
-  .pr-row, .pr-opt, .pr-plan, .pr-side-card, .pr-quick-item { border-color:#0F172A; }
-  .pr-book, .pr-link-pill { border-color:#0A3ACC; }
+  .pr-lede, .pr-desc, .pr-sec-blurb, .pr-opt-desc, .pr-rule p:where(:not([class])), .pr-plan-who, .pr-card-note, .pr-card-from, .pr-card-unit, .pr-step-p { color:#334155; }
+  .pr-row, .pr-opt, .pr-plan, .pr-side-card, .pr-card, .pr-step { border-color:#0F172A; }
+  .pr-book { border-color:#0A3ACC; }
   .btn-outline, .pr-side-cta, .pr-close-box { border-color:#0F172A; }
   .pr-wa-btn { background:#14532D; box-shadow:none; }
-  .pr-wa-btn.pr-call-btn { background:#0A3ACC; box-shadow:none; }
+  .pr-wa-btn.pr-quote-btn { background:#0A3ACC; box-shadow:none; }
   .pr-tools { border-bottom-color:#0F172A; }
+  .stars-bg .star { fill:#94A3B8; }
 }
 
 /* The grey iOS tap flash paints over the press-scale feedback above. */
 .pr-chip, .pr-book, .pr-side-item, .pr-side-cta, .pr-search-clear,
-.btn-outline {
+.btn-outline, .pr-name-link {
   -webkit-tap-highlight-color:transparent;
 }
 
@@ -372,12 +410,12 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
    900px, so the sticky offset has to move with it.
    ========================================================== */
 @media (max-width:1000px) {
-  /* Single column: headline, artwork, then both copy blocks in reading order. */
-  .pr-hero-inner { grid-template-columns:1fr; grid-template-rows:none; row-gap:1.5rem; }
-  .pr-hero-top, .pr-hero-art, .pr-hero-copy { grid-column:1; grid-row:auto; }
-  .pr-hero-art { order:2; }
-  .pr-hero-copy { order:3; }
-  .pr-art { max-width:340px; }
+  /* Single column. The illustration is decoration, so it goes here rather
+     than pushing the popular prices below the first screen. */
+  .pr-hero-inner { grid-template-columns:1fr; grid-template-rows:none; row-gap:1.75rem; }
+  .pr-hero-top, .pr-popular { grid-column:1; grid-row:auto; }
+  .pr-hero-art { display:none; }
+  .pr-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
   /* Not enough width for a rail and a readable list side by side. */
   .pr-layout { grid-template-columns:1fr; gap:0; padding-top:1.5rem; }
   .pr-side { display:none; }
@@ -392,22 +430,21 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
   .pr-tools { top:calc(var(--mob-nav-h) + var(--oc-h, 0px)); }
   .pr-plans { grid-template-columns:1fr; }
   .pr-rules { grid-template-columns:1fr; gap:1.35rem; }
+  .pr-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html { scroll-padding-top:calc(var(--mob-nav-h) + var(--oc-h, 0px) + var(--pr-tools-h, 120px) + 12px); }
 }
 
 @media (max-width:720px) {
   .wrap { padding:0 1.25rem; }
   .pr-hero { padding:1.5rem 1.25rem 2.25rem; }
-  /* The illustration is decoration. On a phone the screen is better spent on
-     the prices, so it goes rather than eating a third of the first view. */
-  .pr-hero-art { display:none; }
-  .pr-quick { gap:8px; margin-bottom:1.35rem; }
-  .pr-quick-item { flex:1; min-width:0; }
-  .pr-quick-price { font-size:1.1rem; }
-  .pr-quick-lbl { font-size:0.75rem; }
   .pr-hero h1:where(:not([class])) { font-size:1.85rem; }
-  .pr-anchor { font-size:1.0625rem; }
-  .pr-anchor strong:where(:not([class])) { font-size:1.3125rem; }
-  .pr-intro { font-size:0.9375rem; line-height:1.75; }
+  .pr-lede { font-size:1rem; margin-bottom:1.25rem; }
+  .pr-trust { grid-template-columns:1fr; }
+  .pr-card-price { font-size:1.3rem; }
+  /* A long qualifier wraps under the price rather than widening the price
+     column and squeezing the description. */
+  .pr-price-alt { white-space:normal; max-width:9.5em; text-align:right; }
+  .pr-steps { grid-template-columns:1fr; }
   .pr-sec { padding-bottom:2rem; }
   .pr-tools-inner { padding-top:0.75rem; padding-bottom:0.75rem; }
   .pr-chips { margin:0.7rem -1.25rem 0; padding:0 1.25rem; }
@@ -478,22 +515,23 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
   .pr-sec-title { font-size: var(--m-h2); margin-bottom: var(--m-h2-space); }
 
   /* Text */
-  .pr-intro, .pr-sec-blurb, .pr-rule p:where(:not([class])) { font-size: var(--m-text); }
-  .pr-symptom, .pr-opt-desc, .pr-price-alt { font-size: var(--m-text-min); }
+  .pr-lede, .pr-sec-blurb, .pr-rule p:where(:not([class])) { font-size: var(--m-text); }
+  .pr-symptom, .pr-opt-desc, .pr-price-alt, .pr-card-note, .pr-card-from, .pr-card-unit, .pr-trust-item { font-size: var(--m-text-min); }
 
   /* Buttons */
   .pr-book, .btn-outline, .pr-wa-btn { min-height: var(--m-btn); padding-top: 0; padding-bottom: 0; }
   .pr-close-box { padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
-  .pr-close-act { flex-direction: column; align-items: stretch; gap: var(--m-gap-rows); }
+  .pr-close-act, .pr-hero-cta { flex-direction: column; align-items: stretch; gap: var(--m-gap-rows); }
   .pr-wa-btn { width: 100%; }
   .pr-book { font-size: var(--m-text-min); min-width: 0; padding-left: 18px; padding-right: 18px; }
   .pr-sec .btn-outline { width: 100%; justify-content: center; }
 
   .pr-sec-title + * { margin-top: 0; }
   .pr-chips { gap: 8px; }
-  /* The three headline prices are cards like any other: standard padding,
-     radius and the 10px row gap between them. */
-  .pr-quick { gap: var(--m-gap-rows); }
-  .pr-quick-item { padding: var(--m-row-pad); border-radius: var(--m-card-radius); }
-  .pr-quick-lbl { font-size: var(--m-text-min); }
+  /* The popular prices are cards like any other: panel padding, card
+     radius and the 10px row gap; the steps are full cards. */
+  .pr-cards { gap: var(--m-gap-rows); }
+  .pr-card { padding: var(--m-panel-pad); border-radius: var(--m-card-radius); }
+  .pr-steps { gap: var(--m-gap-cards); }
+  .pr-step { padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
 }

@@ -1,13 +1,21 @@
 {%- comment -%}
   pr-row.html  one price row on /pricing (services and add-ons).
   Pass the entry as s=. Book opens WhatsApp with the service named.
+  The row's id is its key, so the popular-price cards (and anyone) can
+  link straight to it. The name links to the service page that covers
+  it, when one exists (svc-page-href.html, the same match /services
+  uses). An add-on's covers: text stands in for desc, which service
+  pages use, so a description written for this page stays on it.
 {%- endcomment -%}
 {%- assign _s = include.s -%}
-<div class="pr-row" data-name="{{ _s.name | downcase | escape }}" data-key="{{ _s.key }}">
+{%- capture _href %}{% include svc-page-href.html s=_s %}{% endcapture -%}
+{%- assign _href = _href | strip -%}
+{%- assign _about = _s.covers | default: _s.desc -%}
+<div class="pr-row" id="{{ _s.key }}" data-name="{{ _s.name | downcase | escape }}" data-key="{{ _s.key }}">
   <div class="pr-row-main">
-    <h3 class="pr-name">{{ _s.name | escape }}{% if _s.badge %} <span class="pr-badge">{{ _s.badge | escape }}</span>{% endif %}</h3>
-    {%- if _s.desc %}
-    <p class="pr-desc">{{ _s.desc | escape }}</p>
+    <h3 class="pr-name">{% if _href != "" %}<a class="pr-name-link" href="{{ _href }}">{{ _s.name | escape }}</a>{% else %}{{ _s.name | escape }}{% endif %}{% if _s.badge %} <span class="pr-badge">{{ _s.badge | escape }}</span>{% endif %}</h3>
+    {%- if _about %}
+    <p class="pr-desc">{{ _about | escape }}</p>
     {%- endif %}
     {%- if _s.chips %}
     <div class="pr-symptoms">{% for ch in _s.chips %}<span class="pr-symptom">{{ ch | escape }}</span>{% endfor %}</div>

@@ -110,7 +110,7 @@ faqs:
           </ol>
         </nav>
         <h1 class="sv-h1 hub-h1">{{ page.heading | escape }}</h1>
-        <p class="sv-lede">Every computer and laptop repair we do, based in Canning Vale. Each one is a fixed price agreed before we start, most jobs are ready the same day, and every repair carries a 30-day warranty. Pick the one that sounds like yours, or tell us what the computer is doing and we will tell you.</p>
+        <p class="sv-lede">Every computer and laptop repair we do, based in Canning Vale. Each one is a fixed price agreed before we start, most jobs are ready the same day, and every repair carries a 30-day labour warranty. Pick the one that sounds like yours, or tell us what the computer is doing and we will tell you.</p>
         <div class="sv-act">
           <a href="tel:+61470308676" class="sv-btn sv-btn-call" data-track="hero_call">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -129,7 +129,7 @@ faqs:
         <ul class="sv-promise hub-promise" aria-label="Every repair includes">
           <li>{{ _tick }}Fixed price first</li>
           <li>{{ _tick }}Same day on most jobs</li>
-          <li>{{ _tick }}30-day warranty</li>
+          <li>{{ _tick }}30-day labour warranty</li>
           {%- if _R.rating %}<li>{{ _tick }}Rated {{ _R.rating }} on Google</li>{% endif %}
         </ul>
       </div>
@@ -311,29 +311,10 @@ faqs:
       <div class="sv-prose"><p>{{ _ci | strip }}</p></div>
       <ul class="sv-cat-list" aria-label="{{ _ch | escape }} prices">
         {%- for _s in _items %}
-        {%- comment -%} The page this service belongs to. A page: field in
-        services.yml decides outright. Otherwise each service page scores:
-        100 if the key is that page's headline "from" price, 2 for each
-        repair priced with it, 1 for each "also" mention. Option keys (the
-        screen panel tiers) count as the service. Highest wins; a tie goes
-        to the more specialised page, the one with fewer repairs. {%- endcomment -%}
-        {%- assign _ks = "" | split: "" | push: _s.key %}
-        {%- for _o in _s.options %}{% if _o.key %}{% assign _ks = _ks | push: _o.key %}{% endif %}{% endfor %}
-        {%- assign _href = "" %}{% assign _best = 0 %}{% assign _bestn = 999 %}
-        {%- for _p in _svcpages %}
-          {%- assign _c = 0 %}
-          {%- assign _sl = site.data.suburbs.service_links | where: "slug", _p.slug | first %}
-          {%- if _sl and _ks contains _sl.from_key %}{% assign _c = 100 %}{% endif %}
-          {%- for _r in _p.repairs %}
-            {%- if _ks contains _r.price_key %}{% assign _c = _c | plus: 2 %}{% endif %}
-            {%- for _a in _r.also_keys %}{% if _ks contains _a %}{% assign _c = _c | plus: 1 %}{% endif %}{% endfor %}
-          {%- endfor %}
-          {%- assign _n = _p.repairs.size %}
-          {%- if _c > _best %}{% assign _best = _c %}{% assign _bestn = _n %}{% assign _href = '/' | append: _p.slug | relative_url %}
-          {%- elsif _c > 0 and _c == _best and _n < _bestn %}{% assign _bestn = _n %}{% assign _href = '/' | append: _p.slug | relative_url %}
-          {%- endif %}
-        {%- endfor %}
-        {%- if _s.page %}{% assign _href = '/' | append: _s.page | relative_url %}{% endif %}
+        {%- comment -%} The page this service belongs to: see svc-page-href.html,
+        which /pricing uses too, so the two pages always agree. {%- endcomment -%}
+        {%- capture _href %}{% include svc-page-href.html s=_s %}{% endcapture %}
+        {%- assign _href = _href | strip %}
         <li>{% if _href != "" %}<a href="{{ _href }}">{{ _s.name | escape }}</a>{% else %}<span>{{ _s.name | escape }}</span>{% endif %}<span class="sv-num">{% include price.html key=_s.key %}</span></li>
         {%- endfor %}
       </ul>
@@ -343,7 +324,7 @@ faqs:
     {%- endfor %}
     <div class="sv-cat hub-cat" id="all-extras" data-cat="extras">
       <h3 class="sv-h3 hub-cat-h"><span class="hub-cat-ic">{% include svc-icon.html id="extras" %}</span>Call-outs and extras</h3>
-      <div class="sv-prose"><p>Added to a job rather than booked on their own: a visit to your place, after-hours work, a follow-up check or a care plan.</p></div>
+      <div class="sv-prose"><p>Added to a job rather than booked on their own: a visit to your place, after-hours work or a follow-up check.</p></div>
       <ul class="sv-cat-list">
         {%- for _s in _S.addons %}
         {%- unless _s.key contains "biz-" %}
@@ -381,7 +362,7 @@ faqs:
       <ol class="hub-steps">
         <li class="hub-step"><span class="hub-step-n" aria-hidden="true">1</span><h3 class="hub-step-t">Call or message us</h3><p class="hub-step-p">Call, WhatsApp or use the form below. You get a fixed price before you bring it in.</p></li>
         <li class="hub-step"><span class="hub-step-n" aria-hidden="true">2</span><h3 class="hub-step-t">Drop it off</h3><p class="hub-step-p">In Canning Vale, any time, day or night. Drop off before 2pm and most jobs are ready by 6pm the same day.</p></li>
-        <li class="hub-step"><span class="hub-step-n" aria-hidden="true">3</span><h3 class="hub-step-t">Collect it fixed</h3><p class="hub-step-p">Tested before you collect it, with a 30-day warranty on the work.</p></li>
+        <li class="hub-step"><span class="hub-step-n" aria-hidden="true">3</span><h3 class="hub-step-t">Collect it fixed</h3><p class="hub-step-p">Tested before you collect it, with a 30-day labour warranty on the work.</p></li>
       </ol>
       <div class="hub-two">
         <p>A short message is enough to start: what the computer is, what it is doing and when it started. A photo of an error message or a cracked screen helps. We usually reply {{ site.reply_time }} with a price, or with one or two questions if the symptom could mean more than one thing.</p>
@@ -401,7 +382,7 @@ faqs:
         <li class="hub-rule"><h3 class="hub-rule-t">One fee when the fault is unknown.</h3><p>When nobody can say yet what is wrong, the all-in diagnostic at {% include price.html key="diagnostic-repair-all-in" bare=true %} finds the fault and covers the repair labour in the same visit. You pay one figure for both, not a diagnostic fee followed by a repair bill.</p></li>
         <li class="hub-rule"><h3 class="hub-rule-t">Labour and parts are shown separately where it matters.</h3><p>Upgrades are listed as labour only, so you can bring your own SSD or memory, or as supplied, where we source the part. Screen and battery prices depend on the model, which is why some read "from". You get the exact figure for your laptop when we quote.</p></li>
         <li class="hub-rule"><h3 class="hub-rule-t">No fix, no fee on data recovery.</h3><p>If we cannot get your files back, you do not pay for the attempt.</p></li>
-        <li class="hub-rule"><h3 class="hub-rule-t">30-day warranty.</h3><p>If the same fault returns within 30 days of collection, the labour to fix it again is on us.</p></li>
+        <li class="hub-rule"><h3 class="hub-rule-t">30-day labour warranty.</h3><p>If the same fault returns within 30 days of collection, the labour to fix it again is on us.</p></li>
       </ul>
     </div>
   </section>

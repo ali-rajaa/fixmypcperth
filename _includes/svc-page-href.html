@@ -1,0 +1,40 @@
+{%- comment -%}
+  svc-page-href.html  outputs the URL of the service page a price belongs
+  to, or nothing when no service page covers it. Pass the services.yml
+  entry as s=. Capture it and strip it:
+
+    {%- capture _href %}{% include svc-page-href.html s=_s %}{% endcapture %}
+    {%- assign _href = _href | strip %}
+
+  Used by /services (each price links to its page) and by /pricing (each
+  row's name links to its page), so the two always agree.
+
+  A page: field in services.yml decides outright. Otherwise each service
+  page scores: 100 if the key is that page's headline "from" price, 2 for
+  each repair priced with it, 1 for each "also" mention. Option keys (the
+  screen panel tiers) count as the service. Highest wins; a tie goes to the
+  more specialised page, the one with fewer repairs.
+
+  Variables are prefixed _sph_ because an include shares its caller's
+  variables, and the callers use names like _href and _p themselves.
+{%- endcomment -%}
+{%- assign _sph_s = include.s -%}
+{%- assign _sph_pages = site.pages | where: "layout", "service" -%}
+{%- assign _sph_ks = "" | split: "" | push: _sph_s.key -%}
+{%- for _sph_o in _sph_s.options -%}{%- if _sph_o.key -%}{%- assign _sph_ks = _sph_ks | push: _sph_o.key -%}{%- endif -%}{%- endfor -%}
+{%- assign _sph_href = "" -%}{%- assign _sph_best = 0 -%}{%- assign _sph_bestn = 999 -%}
+{%- for _sph_p in _sph_pages -%}
+  {%- assign _sph_c = 0 -%}
+  {%- assign _sph_sl = site.data.suburbs.service_links | where: "slug", _sph_p.slug | first -%}
+  {%- if _sph_sl and _sph_ks contains _sph_sl.from_key -%}{%- assign _sph_c = 100 -%}{%- endif -%}
+  {%- for _sph_r in _sph_p.repairs -%}
+    {%- if _sph_ks contains _sph_r.price_key -%}{%- assign _sph_c = _sph_c | plus: 2 -%}{%- endif -%}
+    {%- for _sph_a in _sph_r.also_keys -%}{%- if _sph_ks contains _sph_a -%}{%- assign _sph_c = _sph_c | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- endfor -%}
+  {%- assign _sph_n = _sph_p.repairs.size -%}
+  {%- if _sph_c > _sph_best -%}{%- assign _sph_best = _sph_c -%}{%- assign _sph_bestn = _sph_n -%}{%- assign _sph_href = '/' | append: _sph_p.slug | relative_url -%}
+  {%- elsif _sph_c > 0 and _sph_c == _sph_best and _sph_n < _sph_bestn -%}{%- assign _sph_bestn = _sph_n -%}{%- assign _sph_href = '/' | append: _sph_p.slug | relative_url -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if _sph_s.page -%}{%- assign _sph_href = '/' | append: _sph_s.page | relative_url -%}{%- endif -%}
+{{- _sph_href -}}

@@ -101,7 +101,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "name": "How much does computer & laptop repair cost in Perth?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most computer repairs at FixMyPC Perth are a flat {% include price.html key='diagnostic-repair-all-in' bare=true raw=true %} covering diagnosis and repair, with no hourly rate. If you would rather not drive to us, on-site visits are a flat {% include price.html key='on-site-call-out' bare=true raw=true %} call-out. Virus removal starts from {% include price.html key='virus-malware-removal' bare=true raw=true %}, full diagnostic and repair from {% include price.html key='diagnostic-repair-all-in' bare=true raw=true %}, data recovery from {% include price.html key='data-recovery-failing-drive' bare=true raw=true %}, SSD upgrades from {% include price.html key='ssd-upgrade-labour-only' bare=true raw=true %}, our Complete PC Overhaul Package is {% include price.html key='complete-pc-overhaul' bare=true raw=true %} and our Used Laptop Revival Package is {% include price.html key='used-laptop-revival' bare=true raw=true %}. All prices include GST, you get a written quote before we start."
+        "text": "Most computer repairs at FixMyPC Perth are a flat {% include price.html key='diagnostic-repair-all-in' bare=true raw=true %} covering diagnosis and repair, with no hourly rate. If you would rather not drive to us, on-site visits are a flat {% include price.html key='on-site-call-out' bare=true raw=true %} call-out. Virus removal is {% include price.html key='virus-malware-removal' bare=true raw=true %}, diagnostic and repair is {% include price.html key='diagnostic-repair-all-in' bare=true raw=true %} all-in, data recovery starts at {% include price.html key='data-recovery-failing-drive' bare=true raw=true %}, fitting an SSD is {% include price.html key='ssd-upgrade-labour-only' bare=true raw=true %} labour, our Complete PC Overhaul Package is {% include price.html key='complete-pc-overhaul' bare=true raw=true %} and our Used Laptop Revival Package is {% include price.html key='used-laptop-revival' bare=true raw=true %}. All prices include GST, you get a written quote before we start."
       }
     },
     {
@@ -210,7 +210,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "description": "Same-day virus, spyware, ransomware and browser hijacker removal in Perth. Full system scan, browser cleanup and antivirus setup included.",
       "provider": { "@type": "LocalBusiness", "name": "FixMyPC Perth", "@id": "{{ site.url }}/#business" },
       "areaServed": { "@type": "City", "name": "Perth" },
-      "offers": { "@type": "Offer", "price": "99", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
+      "offers": { "@type": "Offer", "price": "{% include price.html key='virus-malware-removal' numeric=true raw=true %}", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
     },
     {
       "@type": "Service",
@@ -219,7 +219,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "description": "Recover photos, documents and files from failing or dead hard drives in Perth. No fix, no fee guarantee.",
       "provider": { "@type": "LocalBusiness", "name": "FixMyPC Perth", "@id": "{{ site.url }}/#business" },
       "areaServed": { "@type": "City", "name": "Perth" },
-      "offers": { "@type": "Offer", "price": "149", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
+      "offers": { "@type": "Offer", "price": "{% include price.html key='data-recovery-failing-drive' numeric=true raw=true %}", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
     },
     {
       "@type": "Service",
@@ -228,7 +228,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "description": "SSD upgrade and data transfer for slow PCs and laptops in Perth. Most jobs completed same day.",
       "provider": { "@type": "LocalBusiness", "name": "FixMyPC Perth", "@id": "{{ site.url }}/#business" },
       "areaServed": { "@type": "City", "name": "Perth" },
-      "offers": { "@type": "Offer", "price": "65", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
+      "offers": { "@type": "Offer", "price": "{% include price.html key='ssd-upgrade-labour-only' numeric=true raw=true %}", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
     },
     {
       "@type": "Service",
@@ -237,7 +237,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "description": "Cracked or dead laptop screen replacement in Perth. Labour from {% include price.html key='laptop-screen-replacement' bare=true raw=true %}, with the panel quoted for the exact model.",
       "provider": { "@type": "LocalBusiness", "name": "FixMyPC Perth", "@id": "{{ site.url }}/#business" },
       "areaServed": { "@type": "City", "name": "Perth" },
-      "offers": { "@type": "Offer", "price": "145", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
+      "offers": { "@type": "Offer", "price": "{% include price.html key='laptop-screen-replacement' numeric=true raw=true %}", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
     },
     {
       "@type": "Service",
@@ -246,7 +246,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "description": "Diagnostic and repair for slow, freezing, crashing or non-booting computers in Perth. Written report before any work begins.",
       "provider": { "@type": "LocalBusiness", "name": "FixMyPC Perth", "@id": "{{ site.url }}/#business" },
       "areaServed": { "@type": "City", "name": "Perth" },
-      "offers": { "@type": "Offer", "price": "120", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
+      "offers": { "@type": "Offer", "price": "{% include price.html key='diagnostic-repair-all-in' numeric=true raw=true %}", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
     },
     {
       "@type": "Service",
@@ -255,7 +255,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "description": "15-point service package for used and second-hand laptops in Perth. Hardware health check, battery test, secure wipe of previous owner data, Windows 11 clean reinstall, malware scan, fresh thermal paste and 30-day labour warranty.",
       "provider": { "@type": "LocalBusiness", "name": "FixMyPC Perth", "@id": "{{ site.url }}/#business" },
       "areaServed": { "@type": "City", "name": "Perth" },
-      "offers": { "@type": "Offer", "price": "140", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
+      "offers": { "@type": "Offer", "price": "{% include price.html key='used-laptop-revival' numeric=true raw=true %}", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
     },
     {
       "@type": "Service",
@@ -264,7 +264,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "description": "Custom gaming PC assembly in Perth across three tiers: Essential {% include price.html key="essential-assembly" bare=true raw=true %}, Performance {% include price.html key="performance-assembly" bare=true raw=true %} and Elite {% include price.html key="elite-assembly" bare=true raw=true %}. Includes cable management, PBO tuning, benchmarking and a free Windows 11 key.",
       "provider": { "@type": "LocalBusiness", "name": "FixMyPC Perth", "@id": "{{ site.url }}/#business" },
       "areaServed": { "@type": "City", "name": "Perth" },
-      "offers": { "@type": "Offer", "price": "149", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
+      "offers": { "@type": "Offer", "price": "{% include price.html key='essential-assembly' numeric=true raw=true %}", "priceCurrency": "AUD", "availability": "https://schema.org/InStock" }
     }
   ]
 }
@@ -311,7 +311,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       </p>
 
       <p class="hero-desc">
-        Drop off with us in Canning Vale any time, day or night. Most repairs are back the same day, and every job carries a <span class="hero-nobr">30-day warranty</span>.
+        Drop off with us in Canning Vale any time, day or night. Most repairs are back the same day, and every job carries a <span class="hero-nobr">30-day labour warranty</span>.
       </p>
 
       <!-- Call, then WhatsApp (owner, October 2026); the form is a quiet
@@ -502,7 +502,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
         </form>
 
         <div class="mq-trust">
-          <div class="mq-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{{ site.data.services.meta.warranty_days }}-day warranty</div>
+          <div class="mq-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{{ site.data.services.meta.warranty_days }}-day labour warranty</div>
           <div class="mq-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Diagnosis before we start</div>
           <div class="mq-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Local Perth business</div>
           <div class="mq-trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Fixed price, nothing added</div>
@@ -681,7 +681,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
         <div class="svc-name">{% if _sl.built %}<a class="svc-name-link" href="{{ '/computer-upgrades-perth' | relative_url }}">SSD <span class="svc-name-end">Upgrade</span></a>{% else %}SSD Upgrade{% endif %}</div>
         <div class="svc-desc">Usually the biggest speed-up an older computer can get. We supply &amp; fit Samsung or Crucial SSDs, then transfer all your data. Most jobs done same day.</div>
         <div class="svc-price-row">
-          <span class="svc-price">From {% include price.html key="ssd-upgrade-labour-only" bare=true %}</span>
+          <span class="svc-price">{% include price.html key="ssd-upgrade-labour-only" bare=true %} labour</span>
           <span class="svc-more" aria-hidden="true">See details</span>
         </div>
       </div>
@@ -696,9 +696,9 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
           </div>
         </div>
         <div class="svc-name"><a class="svc-name-link" href="{{ '/pricing' | relative_url }}">PC Diagnostic &amp; <span class="svc-name-end">Repair</span></a></div>
-        <div class="svc-desc">Full system diagnostic, written report before we touch anything. Covers slow PCs, blue screens, crashes, boot failures &amp; overheating. 30-day warranty included.</div>
+        <div class="svc-desc">Full system diagnostic, written report before we touch anything. Covers slow PCs, blue screens, crashes, boot failures &amp; overheating. 30-day labour warranty included.</div>
         <div class="svc-price-row">
-          <span class="svc-price">From {% include price.html key="diagnostic-repair-all-in" bare=true %}</span>
+          <span class="svc-price">{% include price.html key="diagnostic-repair-all-in" bare=true %} all-in</span>
           <span class="svc-more" aria-hidden="true">See details</span>
         </div>
       </div>
@@ -942,10 +942,10 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
         <ul>
           <li><strong>PC diagnostic and repair:</strong> {% include price.html key="diagnostic-repair-all-in" bare=true %} all-in, with a written report before any work starts</li>
           <li><strong>Virus and malware removal:</strong> {% include price.html key="virus-malware-removal" bare=true %}, most done same day</li>
-          <li><strong>SSD upgrade (labour):</strong> from {% include price.html key='ssd-upgrade-labour-only' bare=true raw=true %}, you can supply the SSD or we can source one</li>
+          <li><strong>SSD upgrade (labour):</strong> {% include price.html key='ssd-upgrade-labour-only' bare=true raw=true %}, you can supply the SSD or we can source one</li>
           <li><strong>Data recovery:</strong> from {% include price.html key="data-recovery-failing-drive" bare=true %}, no fix, no fee</li>
           <li><strong>Laptop screen replacement (labour):</strong> from {% include price.html key='laptop-screen-replacement' bare=true raw=true %}, panel quoted for your model</li>
-          <li><strong>Windows reinstall with data backup:</strong> from {% include price.html key="windows-reinstall-data-backup" bare=true %}</li>
+          <li><strong>Windows reinstall with data backup:</strong> {% include price.html key="windows-reinstall-data-backup" bare=true %}</li>
           <li><strong>Gaming PC build/upgrade (labour):</strong> {% include price.html key="essential-assembly" bare=true %} Essential, {% include price.html key="performance-assembly" bare=true %} Performance, {% include price.html key="elite-assembly" bare=true %} Elite, all with a free Windows 11 key</li>
           <li><strong>Complete PC Overhaul Package:</strong> {% include price.html key='complete-pc-overhaul' bare=true raw=true %}, combining virus removal, a Windows 11 reinstall, cable management, thermal paste, driver updates, performance tuning and a benchmark report</li>
           <li><strong>Used Laptop Revival Package:</strong> {% include price.html key='used-laptop-revival' bare=true raw=true %}, a 15-point service for second-hand laptops: a full hardware health check, battery test, secure wipe of the previous owner's data, a clean Windows 11 reinstall and fresh thermal paste</li>
@@ -973,7 +973,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
             How much does computer & laptop repair cost in Perth?
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a" id="faq-a-1"><p>Most computer repairs at FixMyPC Perth are a flat {% include price.html key="diagnostic-repair-all-in" bare=true raw=true %} covering diagnosis and repair, with no hourly rate. If you would rather not drive to us, on-site visits are a flat {% include price.html key="on-site-call-out" bare=true raw=true %} call-out. Virus removal starts from {% include price.html key="virus-malware-removal" bare=true raw=true %}, full diagnostic and repair from {% include price.html key="diagnostic-repair-all-in" bare=true raw=true %}, data recovery from {% include price.html key="data-recovery-failing-drive" bare=true raw=true %}, SSD upgrades from {% include price.html key="ssd-upgrade-labour-only" bare=true raw=true %}, our Complete PC Overhaul Package is {% include price.html key='complete-pc-overhaul' bare=true raw=true %} and our Used Laptop Revival Package is {% include price.html key='used-laptop-revival' bare=true raw=true %}. All prices include GST, you get a written quote before we start.</p></div>
+          <div class="faq-a" id="faq-a-1"><p>Most computer repairs at FixMyPC Perth are a flat {% include price.html key="diagnostic-repair-all-in" bare=true raw=true %} covering diagnosis and repair, with no hourly rate. If you would rather not drive to us, on-site visits are a flat {% include price.html key="on-site-call-out" bare=true raw=true %} call-out. Virus removal is {% include price.html key="virus-malware-removal" bare=true raw=true %}, diagnostic and repair is {% include price.html key="diagnostic-repair-all-in" bare=true raw=true %} all-in, data recovery starts at {% include price.html key="data-recovery-failing-drive" bare=true raw=true %}, fitting an SSD is {% include price.html key="ssd-upgrade-labour-only" bare=true raw=true %} labour, our Complete PC Overhaul Package is {% include price.html key='complete-pc-overhaul' bare=true raw=true %} and our Used Laptop Revival Package is {% include price.html key='used-laptop-revival' bare=true raw=true %}. All prices include GST, you get a written quote before we start.</p></div>
         </div>
 
         <div class="faq-item" role="listitem">

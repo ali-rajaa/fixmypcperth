@@ -1,5 +1,8 @@
 {%- comment -%}
-  FAQPage JSON-LD for /reviews, built from _data/reviews.yml.
+  FAQPage JSON-LD, built from a list of q/a entries. /reviews uses the
+  default, the faqs in _data/reviews.yml; /pricing passes its own front
+  matter list (faqs=page.faqs), so its visible FAQ and this schema are
+  built from the same entries and cannot disagree.
 
   It lives in an include rather than inline for one practical reason:
   editors parse <script type="application/ld+json"> as JSON and validate
@@ -24,7 +27,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {%- for f in site.data.reviews.faqs -%}
+    {%- assign _faq_list = include.faqs | default: site.data.reviews.faqs -%}
+    {%- for f in _faq_list -%}
     {%- capture _q %}{% include resolve-prices.html text=f.q %}{% endcapture -%}
     {%- capture _a %}{% include resolve-prices.html text=f.a %}{% endcapture -%}
     {%- unless forloop.first %},{% endunless %}

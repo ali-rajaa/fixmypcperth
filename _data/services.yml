@@ -24,7 +24,10 @@
 #     prefix:   "from"      renders as "from $150"
 #     plus:     true        renders as "+$40"
 #     suffix:   "all-in"    renders as "$120 all-in"
-#     alt:      second line under the price
+#     alt:      second line under the price, for what the price
+#               does not include ("panel not included")
+#     covers:   what an add-on is, shown on /pricing only (a service
+#               page shows desc, so covers leaves those pages alone)
 #     badge:    small label beside the name
 #     text:     use instead of price for "Free" or "Custom"
 #     chips:    list of symptom words, shown as tags
@@ -65,13 +68,7 @@
 
 meta:
   currency: AUD
-  gst_included: true
-  callout_fee: 35
-  same_day_cutoff: 2pm
-  priority_fee: 20
   warranty_days: 30
-  quote_valid_months: 6
-  competitor_hourly: 205   # what a typical Perth mobile tech charges, used in the comparison
 categories:
   - id: repairs
     label: PC & Laptop Repairs
@@ -130,8 +127,9 @@ services:
     category: repairs
     group: Most common faults
     name: Diagnostic & Repair, All-In
-    desc: One flat fee covering the full diagnostic, all repair labour and a 30-day warranty. If we need to find the fault before we can fix it, this is the price.
+    desc: One flat fee covering the full diagnostic, all repair labour and a 30-day labour warranty. If we need to find the fault before we can fix it, this is the price.
     price: 120
+    alt: parts extra
     suffix: all-in
     badge: Most Popular
     chips:
@@ -177,6 +175,7 @@ services:
     # the panel is quoted for the exact model and type, never listed.
     desc: Labour to fit a new screen, tested for brightness, colour and dead pixels. The panel is quoted for your exact model and type before we order it.
     price: 145
+    alt: panel not included
     prefix: from
   - key: laptop-battery-replacement
     category: repairs
@@ -184,6 +183,7 @@ services:
     name: Laptop Battery Replacement
     desc: Labour only. Battery quoted separately, most major brands supported. Tested after fitting.
     price: 89
+    alt: battery not included
   - key: laptop-keyboard-replacement
     category: repairs
     group: Laptop hardware
@@ -221,6 +221,7 @@ services:
     name: Liquid Spill Clean & Repair
     desc: Full strip down, internal clean and corrosion treatment after a spill. Component-level repair quoted separately if needed.
     price: 129
+    alt: board repair extra
     prefix: from
     badge: Specialist
   - key: data-recovery-failing-drive
@@ -229,14 +230,14 @@ services:
     name: Data Recovery, Failing Drive
     desc: Recover files from slow, clicking or partially accessible drives. The sooner you bring it in, the better the odds.
     price: 149
-    badge: No fix no fee
+    badge: No fix, no fee
   - key: data-recovery-dead-drive
     category: repairs
     group: Data services
     name: Data Recovery, Dead Drive
     desc: Advanced recovery from drives that will not spin or mount. You pay nothing if we cannot recover your files.
     price: 249
-    badge: No Fix No Fee
+    badge: No fix, no fee
   - key: external-drive-usb-recovery
     category: repairs
     group: Data services
@@ -284,6 +285,7 @@ services:
     # same job without the drive's price in it.
     desc: We fit the SSD and carry Windows, your programs and your files across. Bring your own drive, or we supply the right SATA or NVMe SSD and quote it before we order.
     price: 65
+    alt: SSD not included
   - key: ram-upgrade-labour-only
     category: upgrades
     group: Storage and memory
@@ -292,6 +294,7 @@ services:
     # its 8GB to 64GB prices are gone; the RAM is quoted, never listed.
     desc: We fit the RAM, DDR4 or DDR5, and set XMP or EXPO in BIOS for full rated speed. Bring your own, or we source the right RAM and quote it before we order.
     price: 55
+    alt: RAM not included
   - key: gpu-install-driver-setup
     category: upgrades
     group: Components and cooling
@@ -317,6 +320,7 @@ services:
     name: Case Fan Installation, Per Fan
     desc: Labour only, you supply the fans. Mounted, connected and routed for clean airflow.
     price: 40
+    alt: fans not included
   - key: windows-11-upgrade
     category: upgrades
     group: Software and advice
@@ -334,7 +338,7 @@ services:
     category: gaming
     group: Build tiers
     name: Essential Assembly
-    desc: Full assembly, basic cable tidy, OS and driver install, benchmark check, 30-day warranty and a free Windows 11 key.
+    desc: Full assembly, basic cable tidy, OS and driver install, benchmark check, 30-day labour warranty and a free Windows 11 key.
     price: 149
   - key: performance-assembly
     category: gaming
@@ -353,7 +357,7 @@ services:
     category: gaming
     group: Case swaps
     name: Case Swap
-    desc: Your whole PC moved into a new case. Fit checked before you book, cooler refitted with fresh paste, cables tidied, stress tested, 30-day warranty.
+    desc: Your whole PC moved into a new case. Fit checked before you book, cooler refitted with fresh paste, cables tidied, stress tested, 30-day labour warranty.
     price: 129
     prefix: from
     page: gaming-pc-build-perth
@@ -544,14 +548,17 @@ services:
 addons:
   - key: antivirus-setup-1-year
     name: Antivirus setup, 1 year
+    covers: A year's paid antivirus installed and set up, so there is nothing to renew or configure for the first year.
     price: 40
     plus: true
   - key: usb-windows-recovery-drive
     name: USB Windows recovery drive
+    covers: A small USB stick that can start the computer and repair or reinstall Windows if it ever will not boot.
     price: 15
     plus: true
   - key: follow-up-check-3-month
     name: 3 month follow-up check
+    covers: We check the computer again three months later, to make sure it has stayed fast.
     price: 25
     plus: true
   # The priority same-day booking fee is gone (owner, November 2026). In its
@@ -566,12 +573,9 @@ addons:
     plus: true
   - key: on-site-call-out
     name: On-site call-out fee
+    covers: Added to the service price for each visit to your home or business across the southern suburbs. The service itself costs the same as a drop-off.
     price: 35
     suffix: per visit
-  - key: home-pc-care-plan
-    name: Home PC Care Plan, monthly
-    price: 35
-    plus: true
 
 # ----------------------------------------------------------
 # BUSINESS IT BOLT-ONS
@@ -584,29 +588,33 @@ addons:
 # ----------------------------------------------------------
   - key: biz-backup-audit
     name: Backup audit and restore test
+    covers: A full test and review of your backup systems, to confirm your data can really be restored.
     price: 99
     suffix: per year
   - key: biz-extra-onsite
     name: Extra on-site visit
+    covers: Site attendance beyond what your plan includes, booked on demand at short notice.
     price: 89
     suffix: per visit
   - key: biz-afterhours-callout
     name: After-hours emergency call-out
+    covers: On-site emergency response outside standard hours, on evenings and weekends.
     price: 99
     suffix: flat
   - key: biz-cyber-training
     name: Staff cyber security training
+    covers: A practical session for your whole team on phishing, password hygiene and safe workplace practices.
     price: 299
     suffix: per session
 packages:
   - key: complete-pc-overhaul
     name: Complete PC Overhaul
     price: 180
-    desc: For a desktop that has slowed down, overheats or has not been serviced in years. Labour only, parts supplied by you.
+    desc: For a desktop that has slowed down or overheats. Full malware removal, a Windows 11 reinstall with your data backed up, cable management, fresh thermal paste, all drivers updated, PBO tuning and a benchmark report. Labour only, parts supplied by you.
   - key: used-laptop-revival
     name: Used Laptop Revival
     price: 140
-    desc: Just bought a second-hand laptop, or dusting off an old one? The full health check and clean slate it needs. 15 checks and services included.
+    desc: A 15-point service for a second-hand laptop. Hardware health check, battery test, secure wipe of the previous owner's data, a clean Windows 11 reinstall, malware and drive health scans, fresh thermal paste, driver updates, port and hinge inspection and bloatware removal.
 offers:
   # Offer figures and thresholds. Not services, but still the business's
   # own dollar amounts, so they live here and pages read them through
