@@ -189,8 +189,8 @@ faqs:
 </svg>
     </div>
     <div class="pr-popular">
-      <h2 class="pr-popular-h">Popular prices</h2>
-      <div class="pr-cards">
+      <p class="pr-popular-h" id="pr-popular-h">Popular prices</p>
+      <div class="pr-cards" role="group" aria-labelledby="pr-popular-h">
         <a class="pr-card" href="#diagnostic-repair-all-in">
           <span class="pr-card-name">Diagnostic and repair</span>
           <span class="pr-card-price">{% include price.html key="diagnostic-repair-all-in" bare=true %}<span class="pr-card-unit">all-in</span></span>

@@ -9,8 +9,6 @@ const BASE = process.env.SITE || 'https://www.fixmypcperth.com';
 // Measured on purpose and left as they are (see STATUS.md).
 const EXEMPT = [
   /^gutter-(left|right) main>\.pr-tools /,   // search field: text sits after the icon
-  /^card \.pr-quick>\.pr-quick-item /,       // chips keep chip padding
-  /^gap \.pr-hero-top>\.pr-quick /,          // chips: 8 gap
   /^gap \.page>\.faq-wrap /,                 // FAQ rows spaced by margin, 10
 ];
 (async () => {
