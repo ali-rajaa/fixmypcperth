@@ -11,9 +11,10 @@
 {%- capture _href %}{% include svc-page-href.html s=_s %}{% endcapture -%}
 {%- assign _href = _href | strip -%}
 {%- assign _about = _s.covers | default: _s.desc -%}
+{%- assign _shown = _s.name | escape | replace: "-", "&#8209;" -%}
 <div class="pr-row" id="{{ _s.key }}" data-name="{{ _s.name | downcase | escape }}" data-key="{{ _s.key }}">
   <div class="pr-row-main">
-    <h3 class="pr-name">{% if _href != "" %}<a class="pr-name-link" href="{{ _href }}">{{ _s.name | escape }}</a>{% else %}{{ _s.name | escape }}{% endif %}{% if _s.badge %} <span class="pr-badge">{{ _s.badge | escape }}</span>{% endif %}</h3>
+    <h3 class="pr-name">{% if _href != "" %}<a class="pr-name-link" href="{{ _href }}">{{ _shown }}</a>{% else %}{{ _shown }}{% endif %}{% if _s.badge %} <span class="pr-badge">{{ _s.badge | escape }}</span>{% endif %}</h3>
     {%- if _about %}
     <p class="pr-desc">{{ _about | escape }}</p>
     {%- endif %}

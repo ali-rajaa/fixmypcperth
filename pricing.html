@@ -542,7 +542,18 @@ faqs:
      chips wrap in under 1000px), so it is measured rather than guessed;
      pricing.css adds it to scroll-padding-top. */
   var tools = document.getElementById('prTools');
-  function setToolsH() { if (tools) document.documentElement.style.setProperty('--pr-tools-h', tools.offsetHeight + 'px'); }
+  var chips = document.getElementById('prChips');
+  var phone = window.matchMedia('(max-width: 720px)');
+  /* On phones the bar sticks with only its chips showing, so it also needs
+     the height above the chips (the search box), which the stylesheet uses
+     as --pr-tools-hide. */
+  function setToolsH() {
+    if (!tools) return;
+    var root = document.documentElement;
+    root.style.setProperty('--pr-tools-h', tools.offsetHeight + 'px');
+    var hide = (phone.matches && chips && chips.offsetParent) ? chips.offsetTop : 0;
+    root.style.setProperty('--pr-tools-hide', hide + 'px');
+  }
   setToolsH();
   if (window.ResizeObserver && tools) new ResizeObserver(setToolsH).observe(tools);
 

@@ -172,7 +172,7 @@ a    { color:inherit; }
 .mq-notice-time { font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
 .mq-trust { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:11px; padding-top:11px; border-top:1px solid var(--border); }
 .mq-trust-item { display:flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:600; color:var(--ink2); }
-.mq-trust-item svg { width:13px; height:13px; color:var(--wa-dk); flex-shrink:0; }
+.mq-trust-item svg { width:14px; height:14px; color:var(--blue); stroke-width:2.5; flex-shrink:0; }
 /* Google rating badge on the quote card (desktop and tablet; phones show
    the rating in the hero instead). Laid out like Google's own: the G, the
    score, gold stars in Google's star yellow and the review count, with a
@@ -236,8 +236,10 @@ a    { color:inherit; }
 .how-promises-sub { font-size:0.9375rem; color:var(--muted); line-height:1.7; max-width:62ch; margin-bottom:1.25rem; }
 .promise-list { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 2.5rem; }
 .promise { display:flex; gap:12px; align-items:flex-start; font-size:0.9375rem; color:var(--ink2); line-height:1.65; }
-.promise-icon { flex:0 0 26px; width:26px; height:26px; margin-top:1px; border-radius:50%; background:rgba(34,197,94,0.12); border:1px solid rgba(34,197,94,0.3); color:var(--wa-dk); display:inline-flex; align-items:center; justify-content:center; }
-.promise-icon svg { width:13px; height:13px; }
+/* The one tick (every page): a plain brand-blue check, 2.5 stroke, no circle
+   or tinted badge behind it. Owner, December 2026. */
+.promise-icon { flex:0 0 20px; width:20px; height:20px; margin-top:2px; color:var(--blue); display:inline-flex; align-items:center; justify-content:center; }
+.promise-icon svg { width:17px; height:17px; stroke-width:2.5; }
 .promise-title { display:block; font-family:var(--display); font-size:1.05rem; font-weight:700; letter-spacing:-0.01em; color:var(--ink); margin-bottom:2px; }
 .offer-tag { font-size:0.6875rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#00CFFF; margin-bottom:0.4rem; }
 .offer-text { flex:1; min-width:230px; position:relative; z-index:1; }
@@ -256,10 +258,10 @@ a    { color:inherit; }
 .his-divider { width:1px; align-self:stretch; background:var(--border2); }
 .his-checks { list-style:none; display:grid; grid-template-columns:repeat(2,auto); gap:0.5rem 1.5rem; flex:1; min-width:220px; }
 .his-checks li:where(:not([class])) { display:flex; align-items:center; gap:7px; font-size:0.78125rem; color:var(--ink2); font-weight:500; white-space:nowrap; }
-.his-check-icon { width:16px; height:16px; border-radius:50%; background:rgba(34,197,94,0.12); border:1px solid rgba(34,197,94,0.3); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--wa-dk); }
+.his-check-icon { width:16px; height:16px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--blue); }
 /* Ticks are SVG, not the text glyph: DM Sans has no U+2713, so the browser
    was borrowing one from a fallback system font. */
-.his-check-icon svg { width:9px; height:9px; }
+.his-check-icon svg { width:15px; height:15px; stroke-width:2.5; }
 /* Trust bar, second row: the parts and brands we work with, as quiet grey
    wordmarks under the facts (it used to be its own bordered band). */
 .his-brands { text-align:center; margin-top:2.5rem; }
@@ -708,11 +710,6 @@ body { padding-top:var(--mob-nav-h); }
   .mq-rating:active, .map-chip:active { scale:none; }
   html { scroll-behavior:auto; }
 }
-/* Reduced transparency. The homepage's own translucent surfaces go solid. */
-@media (prefers-reduced-transparency: reduce) {
-  .his-check-icon { background:var(--bg3); border-color:var(--border2); }
-}
-
 /* High contrast. Muted greys darkened to carry real contrast, and the
    tinted panels given a defined border rather than relying on fill alone. */
 @media (prefers-contrast: more) {

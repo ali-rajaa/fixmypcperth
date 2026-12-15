@@ -118,6 +118,14 @@ the sections named in brackets.
 - Still open, needs the owner: whether keyboard, charging port, hinge,
   trackpad, GPU install, CPU cooler and console prices include the part;
   whether external drive and USB recovery is no fix, no fee. [Pricing page]
+- One tick across the site (owner, December 2026): a plain brand-blue check,
+  2.5 stroke, no circle, tint or badge behind it, as on the Business IT page.
+  Only the red warning markers on the industry pages keep a circle. Form
+  "sent" ticks and the health check's step and option marks are states, not
+  list ticks, and are unchanged. [Ticks]
+- Pricing rows on phones: name and price on one line, the text and tags full
+  width, Book at the bottom; the sticky bar keeps only the category chips
+  once the list scrolls (--pr-tools-hide). [Pricing page]
 
 **What changed, in order**
 1. New phone number sitewide, including WhatsApp links and share images.

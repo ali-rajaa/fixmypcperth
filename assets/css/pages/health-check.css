@@ -395,8 +395,8 @@ a { color: inherit; }
    item stranded on its own line. */
 .result-trust-row { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 0.6rem 2rem; margin-top: 1.25rem; padding: 1.1rem; background: var(--bg2); border: 1.5px solid var(--border); border-radius: 16px; }
 .rt-item { display: flex; align-items: center; gap: 7px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; color: var(--muted); }
-.rt-icon { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--blue-lt); border: 1px solid var(--blue-mid); color: var(--blue); }
-.rt-icon svg { width: 10px; height: 10px; }
+.rt-icon { width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--blue); }
+.rt-icon svg { width: 16px; height: 16px; stroke-width: 2.5; }
 
 /* ==========================================================
    Offer banner

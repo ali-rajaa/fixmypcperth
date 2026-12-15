@@ -130,7 +130,7 @@ body:has(.sv-page) { overflow-x: clip; }
 .sv-promise { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0 0 2rem; padding: 0 0 1.5rem; border-bottom: 1.5px solid var(--border); }
 .sv-glance-list { flex-direction: column; gap: 0.55rem; margin: 1.1rem 0 0.5rem; padding: 1.1rem 0 0; border-bottom: 0; border-top: 1px solid var(--border); }
 .sv-promise > li { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 600; color: var(--ink3); }
-.sv-promise svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--wa-dk); }
+.sv-promise svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--blue); stroke-width: 2.5; }
 
 /* ---------- buttons (normal rounded button shape) ---------- */
 .sv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 1.5rem; border-radius: 50px; font-family: var(--body); font-size: 0.9375rem; font-weight: 700; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color 0.15s var(--ease-settle), transform 0.1s var(--ease-press); }
