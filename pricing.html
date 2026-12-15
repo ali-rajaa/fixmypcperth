@@ -303,6 +303,10 @@ faqs:
       {%- endfor %}
       </div>
     </section>
+    <div class="pr-end" id="prEnd" hidden>
+      <p class="pr-end-text" id="prEndText"></p>
+      <button type="button" class="pr-end-btn" id="prEndAll">Show all prices</button>
+    </div>
   </div>
 </div>
 
@@ -421,6 +425,13 @@ faqs:
   if (!input || !main) return;
 
   var rows = [].slice.call(main.querySelectorAll('[data-key]'));
+  /* While a category or a search is on, the business plans section (not a
+     filter category) is hidden and an end line closes the results, so what
+     follows is not read as part of them (owner: Performance "shows Business
+     plans"). */
+  var bizit = document.getElementById('bizit');
+  var end = document.getElementById('prEnd');
+  var endText = document.getElementById('prEndText');
   var secs = [].slice.call(main.querySelectorAll('.pr-sec'));
 
   /* What people actually type, mapped to what the row is called. */
@@ -494,6 +505,17 @@ faqs:
       count.hidden = true;
     }
     clear.hidden = !term;
+    var filtered = !!term || activeCat !== 'all';
+    if (bizit) bizit.hidden = filtered;
+    if (end) {
+      end.hidden = !filtered || shown === 0;
+      if (filtered && shown) {
+        var chip = document.querySelector('#prChips [data-cat="' + activeCat + '"]');
+        endText.textContent = term
+          ? 'That is everything matching "' + term + '".'
+          : 'That is all the ' + (chip ? chip.textContent.trim() : '') + ' prices.';
+      }
+    }
   }
 
   var t;
@@ -537,6 +559,9 @@ faqs:
       var b = e.target.closest('[data-cat]');
       if (b) { setCat(b.getAttribute('data-cat')); showResults(); }
     });
+  });
+  document.getElementById('prEndAll').addEventListener('click', function () {
+    input.value = ''; term = ''; setCat('all'); showResults();
   });
 
   /* The popular-price cards jump to a row. If a search or a category

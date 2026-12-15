@@ -186,6 +186,19 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 
 .pr-count { font-size:0.84375rem; font-weight:600; color:var(--muted); margin:0 0 1.25rem; }
 .pr-count[hidden] { display:none; }
+/* Closes filtered results, so the section after the list is not read as
+   part of them. Shown only while a category or search is on. */
+.pr-end { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px; margin:0.25rem 0 1.5rem; padding:0.9rem 1.1rem; border:1px dashed var(--border2); border-radius:13px; }
+.pr-end[hidden] { display:none; }
+.pr-end-text { margin:0; font-size:0.875rem; font-weight:600; color:var(--muted); }
+.pr-end-btn {
+  font-family:var(--body); font-size:0.8125rem; font-weight:700; color:var(--blue);
+  background:var(--bg); border:1px solid var(--blue-mid); border-radius:50px; padding:0 18px; min-height:44px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; transition:background 0.18s, border-color 0.18s, transform 0.1s var(--ease-press);
+}
+@media (hover: hover) { .pr-end-btn:hover { background:var(--blue-lt); border-color:var(--blue); } }
+.pr-end-btn:active { transform:scale(0.95); }
+.pr-end-btn:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
 
 /* ==========================================================
    Two-column layout: sticky category rail plus the price list.
@@ -382,7 +395,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 
 @media (prefers-reduced-motion: reduce) {
   .pr-chips, .pr-side-item { transition:none; scroll-behavior:auto; }
-  .pr-chip:active, .pr-book:active, .pr-side-cta:active, .btn-outline:active, .pr-search-clear:active, .pr-wa-btn:active, .pr-card:active { transform:none; }
+  .pr-chip:active, .pr-book:active, .pr-side-cta:active, .btn-outline:active, .pr-search-clear:active, .pr-wa-btn:active, .pr-card:active, .pr-end-btn:active { transform:none; }
   html { scroll-behavior:auto; }
 }
 
@@ -542,6 +555,8 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
   .pr-book, .btn-outline, .pr-wa-btn { min-height: var(--m-btn); padding-top: 0; padding-bottom: 0; }
   .pr-close-box { padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
   .pr-close-act, .pr-hero-cta { flex-direction: column; align-items: stretch; gap: var(--m-gap-rows); }
+  .pr-end { flex-direction: column; align-items: stretch; padding: var(--m-row-pad); border-radius: var(--m-card-radius); }
+  .pr-end-btn { min-height: var(--m-btn); width: 100%; font-size: var(--m-text-min); }
   .pr-wa-btn { width: 100%; }
   .pr-book { font-size: var(--m-text-min); min-width: 0; padding-left: 18px; padding-right: 18px; }
   .pr-sec .btn-outline { width: 100%; justify-content: center; }
