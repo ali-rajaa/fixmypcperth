@@ -195,7 +195,7 @@
 @media (hover: hover) { .hub-sub:hover { border-color: var(--blue-mid); } .hub-sub:hover > svg { color: var(--blue); } }
 
 /* ---------- closing band ---------- */
-.hub-close { background: radial-gradient(700px 300px at 10% 0%, rgba(21,96,255,0.35), transparent 70%), var(--ink); color: #fff; padding: 3.5rem 0; }
+.hub-close { background: var(--ink); color: #fff; padding: 3.5rem 0; }
 .hub-close-inner { display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 1.5rem 3rem; align-items: center; }
 .hub-close-h { margin: 0 0 0.6rem; font-family: var(--display); font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
 .hub-close-p { margin: 0; font-size: 0.9375rem; line-height: 1.7; color: rgba(255,255,255,0.78); max-width: 62ch; }

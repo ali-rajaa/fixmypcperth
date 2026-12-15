@@ -189,7 +189,6 @@ img { max-width: 100%; height: auto; }
   transition: transform 0.3s var(--ease-settle), background-color 0.2s var(--ease-settle);
 }
 .post-featured::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--teal), var(--wa)); }
-.post-featured::after { content: ''; position: absolute; bottom: -60px; right: -60px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(21,96,255,0.15) 0%, transparent 70%); pointer-events: none; }
 .post-featured:active { transform: scale(0.985); transition: transform 0.1s var(--ease-press); }
 
 .feat-eyebrow { display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem; font-size: 0.6875rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.09em; text-transform: uppercase; color: #7FA9FF; }

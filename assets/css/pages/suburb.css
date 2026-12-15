@@ -71,7 +71,6 @@ a { color: inherit; }
 .price-row { display: grid; grid-template-columns: 1fr 110px; align-items: center; gap: 1rem; padding: 0.95rem 1.35rem; border: 1.5px solid var(--border); border-radius: 12px; background: var(--bg); transition: background 0.15s var(--ease-settle); }
 @media (hover: hover) { .price-row:hover { background: var(--blue-lt); } }
 .price-row-val { font-family: var(--display); font-size: 0.90625rem; font-weight: 800; color: var(--blue); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
-.sub-cta::after { content: ''; position: absolute; top: -70px; right: -70px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(21,96,255,0.22) 0%, transparent 70%); pointer-events: none; }
 .sub-cta-btns { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
 @media (hover: hover) { .sub-cta-btn:hover { background: var(--blue-dk); } }
 
@@ -337,7 +336,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--b
 /* ---------- @media (prefers-reduced-transparency: reduce) ---------- */
 @media (prefers-reduced-transparency: reduce) {
   .sub-cta { background: var(--ink); }
-  .sub-cta::after { display: none; }
   .sub-cta-btn-outline { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.4); }
 }
 

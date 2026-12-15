@@ -348,8 +348,6 @@ img { max-width: 100%; height: auto; }
 /* ─── VALUE (dark band) ──────────────────────────────────────── */
 .results-band { padding: 5.5rem 2rem; background: var(--ink); position: relative; overflow: hidden; }
 .results-band > .wrap { position: relative; }
-.results-glow-a { position: absolute; top: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(21,96,255,0.12) 0%, transparent 70%); pointer-events: none; }
-.results-glow-b { position: absolute; bottom: -80px; right: -80px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%); pointer-events: none; }
 .res-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .res-card { --hov-accent: rgb(var(--tone-rgb) / 0.3); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 1.5rem; position: relative; overflow: hidden; }
 .res-card.tone-blue { --hov-accent: rgba(21,96,255,0.35); }
@@ -389,7 +387,6 @@ img { max-width: 100%; height: auto; }
 .cs-h { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #60A5FA; margin-bottom: 0.6rem; }
 .cs-story { font-size: 0.875rem; color: rgba(255,255,255,0.75); line-height: 1.75; }
 .cs-right { padding: 2.25rem 2.5rem; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
-.cs-glow { position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; background: radial-gradient(circle, rgba(21,96,255,0.12) 0%, transparent 70%); pointer-events: none; }
 .cs-stars { display: flex; gap: 3px; margin-bottom: 1.25rem; }
 .cs-star { color: #F59E0B; font-size: 1.125rem; }
 .cs-quote { font-size: 0.9375rem; color: rgba(255,255,255,0.88); line-height: 1.8; font-style: italic; margin-bottom: 1.75rem; position: relative; }

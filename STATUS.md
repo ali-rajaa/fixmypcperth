@@ -130,6 +130,12 @@ the sections named in brackets.
   the list once a category or search narrows it. No numbers beside headings
   or in the desktop rail. Packages are their own section, so they get the
   normal section gap and hide on a search that matches none. [Pricing page]
+- No glow anywhere (owner): the soft blue/green radial blobs behind dark panels
+  are gone (homepage CTA, Business IT results and case study, health check
+  offer and result card, services hub close, suburb CTA, tech tips featured
+  post). The very faint 6-8% tint behind light hero sections stays. [Glow]
+- Step numbers (01, 02...) are one style site-wide: small, bold, brand blue,
+  as on the pricing page. The homepage ones were 1.1:1 on white. [Steps]
 
 **What changed, in order**
 1. New phone number sitewide, including WhatsApp links and share images.

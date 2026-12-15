@@ -324,7 +324,9 @@ a    { color:inherit; }
 .how-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin-top:2.5rem; }
 .how-card { background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius); padding:1.75rem 1.5rem; transition:border-color 0.2s,transform 0.3s var(--ease-settle),box-shadow 0.3s var(--ease-settle); }
 @media (hover: hover) { .how-card:hover { border-color:var(--blue); } }
-.how-num   { font-family:var(--display); font-size:3rem; font-weight:800; color:var(--blue-lt); letter-spacing:-0.042em; line-height:1; margin-bottom:0.75rem; border-bottom:2px solid var(--border); padding-bottom:0.75rem; }
+/* Step numbers match the pricing page: small brand blue. The old 3rem numeral
+   in --blue-lt was 1.1:1 on white and all but invisible. */
+.how-num   { font-family:var(--display); font-size:0.875rem; font-weight:800; color:var(--blue); letter-spacing:0.02em; line-height:1; margin-bottom:0.75rem; border-bottom:2px solid var(--border); padding-bottom:0.75rem; }
 .how-title { font-family:var(--display); font-size:1.05rem; font-weight:700; line-height:1.3; letter-spacing:-0.01em; color:var(--ink); margin-bottom:0.4rem; margin-top:0.75rem; }
 .how-desc  { font-size:0.8125rem; font-weight:500; color:var(--muted); line-height:1.5; }
 .pkg-swipe-hint { display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; font-weight:600; color:var(--muted); }
@@ -434,7 +436,6 @@ a.nap-value { padding:11px 0; margin:-11px 0; }
 .map-chip:active { scale:0.97; transition:scale 0.1s var(--ease-press),transform 0.1s var(--ease-press); }
 .cta-section { background:linear-gradient(135deg,var(--ink) 0%,#1B2A4A 100%); padding:5rem 2rem; position:relative; overflow:hidden; }
 /* Main call to action: the one dark band on the page. */
-.cta-section::after { content:''; position:absolute; top:-120px; right:-80px; width:420px; height:420px; background:radial-gradient(circle,rgba(21,96,255,0.25) 0%,transparent 70%); pointer-events:none; }
 .cta-inner, .cta-offer { position:relative; z-index:1; }
 .cta-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr auto; gap:3rem; align-items:center; }
 .cta-title { font-family:var(--display); font-size:1.45rem; font-weight:800; color:#fff; letter-spacing:-0.02em; line-height:1.2; margin-bottom:0.6rem; }
