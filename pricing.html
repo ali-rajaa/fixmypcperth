@@ -81,16 +81,15 @@ faqs:
 {%- comment -%}
   Every price, count and category on this page comes from _data/services.yml.
   Nothing here is a hardcoded figure. To change a price, add a service or add
-  a category, edit that file. The counts, the rail, the groups and the JSON-LD
-  offers below are all derived, so they cannot fall out of step with the list.
+  a category, edit that file. The rail, the groups and the JSON-LD offers
+  below are all derived, so they cannot fall out of step with the list.
+  A count shows in one place only: the "N services" line above the list,
+  once a category or search narrows it. Counts beside the headings and in
+  the rail repeated it and disagreed with it on Add-ons (owner).
 {%- endcomment -%}
 {%- assign D = site.data.services -%}
 {%- comment -%} Business add-ons (keys starting biz-) belong to the Business IT
   plans and are listed on that page, so this page leaves them out. {%- endcomment -%}
-{%- assign biz_n = D.addons | where_exp: "a", "a.key contains 'biz-'" | size -%}
-{%- assign addons_n = D.addons.size | minus: biz_n -%}
-{%- assign extras_n = addons_n | plus: D.packages.size -%}
-{%- assign all_n = D.services.size | plus: extras_n -%}
 
 {% include business-schema.html %}
 <script type="application/ld+json">
@@ -243,12 +242,11 @@ faqs:
         <span class="pr-side-title">Full price list</span>
       </div>
       <nav class="pr-side-nav" id="prSide">
-        <button type="button" class="pr-side-item is-active" data-cat="all"><span class="pr-side-accent"></span><span class="pr-side-ico">{% include svc-icon.html id="repairs" %}</span><span class="pr-side-label">All</span><span class="pr-side-n">{{ all_n }}</span></button>
+        <button type="button" class="pr-side-item is-active" data-cat="all"><span class="pr-side-accent"></span><span class="pr-side-ico">{% include svc-icon.html id="repairs" %}</span><span class="pr-side-label">All</span></button>
         {%- for c in D.categories %}
-        {%- assign n = D.services | where: "category", c.id | size %}
-        <button type="button" class="pr-side-item" data-cat="{{ c.id }}"><span class="pr-side-accent"></span><span class="pr-side-ico">{% include svc-icon.html id=c.icon %}</span><span class="pr-side-label">{{ c.nav | escape }}</span><span class="pr-side-n">{{ n }}</span></button>
+        <button type="button" class="pr-side-item" data-cat="{{ c.id }}"><span class="pr-side-accent"></span><span class="pr-side-ico">{% include svc-icon.html id=c.icon %}</span><span class="pr-side-label">{{ c.nav | escape }}</span></button>
         {%- endfor %}
-        <button type="button" class="pr-side-item" data-cat="extras"><span class="pr-side-accent"></span><span class="pr-side-ico">{% include svc-icon.html id="extras" %}</span><span class="pr-side-label">Add-ons &amp; packages</span><span class="pr-side-n">{{ extras_n }}</span></button>
+        <button type="button" class="pr-side-item" data-cat="extras"><span class="pr-side-accent"></span><span class="pr-side-ico">{% include svc-icon.html id="extras" %}</span><span class="pr-side-label">Add-ons &amp; packages</span></button>
       </nav>
     </div>
     <a class="pr-side-cta" href="{% include wa-href.html text="Hi! I need a price for something that is not on your list." %}" target="_blank" rel="noopener noreferrer" onclick="trackWAClick()">Not listed? Ask us</a>
@@ -258,13 +256,13 @@ faqs:
     {%- for c in D.categories %}
     {%- assign inCat = D.services | where: "category", c.id %}
     <section class="pr-sec" id="{{ c.id }}" data-cat="{{ c.id }}">
-      <h2 class="pr-sec-title">{{ c.label | escape }} <span class="pr-sec-count">{{ inCat | size }}</span></h2>
+      <h2 class="pr-sec-title">{{ c.label | escape }}</h2>
       <p class="pr-sec-blurb">{{ c.blurb | escape }}</p>
       {%- if c.groups and c.groups.size > 0 %}
       {%- for g in c.groups %}
       {%- assign inGroup = inCat | where: "group", g %}
       {%- if inGroup.size > 0 %}
-      <h3 class="pr-group">{{ g | escape }} <span class="pr-group-n">{{ inGroup | size }}</span></h3>
+      <h3 class="pr-group">{{ g | escape }}</h3>
       <div class="pr-rows">
       {%- for s in inGroup %}
       {%- include pr-row.html s=s %}
@@ -282,14 +280,19 @@ faqs:
     </section>
     {%- endfor %}
     <section class="pr-sec" id="extras" data-cat="extras">
-      <h2 class="pr-sec-title">Add-ons <span class="pr-sec-count">{{ addons_n }}</span></h2>
+      <h2 class="pr-sec-title">Add-ons</h2>
       <p class="pr-sec-blurb">Added to a job rather than booked on their own. The on-site call-out is charged per visit, on top of the service price. Business IT plan extras are on the <a href="/business-it-support">business IT support</a> page.</p>
       <div class="pr-rows">
       {%- for s in D.addons %}{% unless s.key contains "biz-" %}
       {%- include pr-row.html s=s %}
       {%- endunless %}{% endfor %}
       </div>
-      <h2 class="pr-sec-title">Fixed-price packages <span class="pr-sec-count">{{ D.packages.size }}</span></h2>
+    </section>
+    {%- comment -%} Packages are their own section (same extras category), so the
+      section gap separates them from the add-on cards and a search that
+      matches no package hides the heading too. {%- endcomment %}
+    <section class="pr-sec" id="packages" data-cat="extras">
+      <h2 class="pr-sec-title">Fixed-price packages</h2>
       <p class="pr-sec-blurb">Everything bundled for one price, rather than a list of separate jobs.</p>
       <div class="pr-packs">
       {%- for p in D.packages %}

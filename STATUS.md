@@ -126,6 +126,10 @@ the sections named in brackets.
 - Pricing rows on phones: name and price on one line, the text and tags full
   width, Book at the bottom; the sticky bar keeps only the category chips
   once the list scrolls (--pr-tools-hide). [Pricing page]
+- Pricing counts show in one place only (owner): the "N services" line above
+  the list once a category or search narrows it. No numbers beside headings
+  or in the desktop rail. Packages are their own section, so they get the
+  normal section gap and hide on a search that matches none. [Pricing page]
 
 **What changed, in order**
 1. New phone number sitewide, including WhatsApp links and share images.
