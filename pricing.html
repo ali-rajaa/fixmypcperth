@@ -522,10 +522,20 @@ faqs:
     });
     apply();
   }
+  /* After a category tap, bring the first result up to just under the
+     sticky bar. Left where it was, the list shrank or grew around the
+     reader and the results could sit behind the bar or off screen
+     (owner). scroll-padding-top already allows for the header, the
+     open-now bar and the sticky bar, so a plain scrollIntoView lands right. */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function showResults() {
+    var first = count.hidden ? main.querySelector('.pr-sec:not([hidden])') : count;
+    if (first) first.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  }
   groups.forEach(function (g) {
     g.addEventListener('click', function (e) {
       var b = e.target.closest('[data-cat]');
-      if (b) setCat(b.getAttribute('data-cat'));
+      if (b) { setCat(b.getAttribute('data-cat')); showResults(); }
     });
   });
 
