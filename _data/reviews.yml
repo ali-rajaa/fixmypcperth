@@ -44,92 +44,93 @@ meta:
   note: Rating and count are the live Google Business Profile figures. Update them here only; every page reads from
     this file.
 # Real Google reviews, copied word for word (owner supplied, October 2026;
-# Griffin to Jonathan added December 2026, the longer ones first).
+# six more added December 2026). The first is the featured review on
+# /reviews: the one with the most depth. The rest run longest first.
 # First names only, per the privacy policy. No dates: Google's "3 months
-# ago" goes stale. The first one is the featured review on /reviews.
+# ago" goes stale.
 # The homepage row and /reviews both show every entry.
 reviews:
-- name: "Griffin"
-  initials: G
-  service: Gaming PC
-  stars: 5
-  text: "great service, fast responder and helps find a solution as soon as possible. Turn around is super quick and affordable"
-- name: "Nengah"
-  initials: N
-  service: Battery Replacement
-  stars: 5
-  text: "Great service from the team at FixMyPC. Very proactive in organising and ordering the original replacement battery for my work laptop. The battery replacement only took around 20-30 minutes. Really happy to have my laptop back to life again without having to keep it plugged in all the time. Great customer service, quick and efficient. Highly recommend these guys!"
-- name: "Rick"
-  initials: R
-  service: Battery Replacement
-  stars: 5
-  text: "Good price and fast service replacing the battery on my aging but perfectly fine laptop. Hopefully get another 5 years out of it!"
-- name: "Siphephelo"
-  initials: S
-  service: Laptop Repair
-  stars: 5
-  text: "I had a really great experience with Fix My PC! The customer service was excellent, with clear communication throughout the entire process. They were incredibly helpful, patient and understanding, especially when I had additional questions. My laptop was repaired much quicker than I expected, and I really appreciated the extra effort and support he provided. Overall, a smooth and stress-free experience. Highly recommend! Definitely a well-deserved 5 stars!"
-- name: "Daniel"
-  initials: D
-  service: SSD Upgrade
-  stars: 5
-  text: "Very professional in the way he handled any issues with my PC. His pricing was extremely fair, and he's genuinely a good dude who goes out of his way to help people in need. Couldn't recommend him enough!"
-- name: "Jonathan"
-  initials: J
-  service: PC Repair
-  stars: 5
-  text: "Repaired my daughter's PC in 24 hours. Fast and reliable."
 - name: "Karl-Kristjan"
   initials: KK
   service: Laptop Repair
   stars: 5
   text: "Excellent service! They quickly found the problem with my laptop and fixed the loud fan noise that had been driving me crazy. The staff were friendly, professional, and explained everything clearly. My laptop is now running much quieter and works perfectly again. The repair was completed faster than I expected, and the price was fair. I would definitely recommend them to anyone who needs computer repairs. Thank you!"
+- name: "Siphephelo"
+  initials: S
+  service: Laptop Repair
+  stars: 5
+  text: "I had a really great experience with Fix My PC! The customer service was excellent, with clear communication throughout the entire process. They were incredibly helpful, patient and understanding, especially when I had additional questions. My laptop was repaired much quicker than I expected, and I really appreciated the extra effort and support he provided. Overall, a smooth and stress-free experience. Highly recommend! Definitely a well-deserved 5 stars!"
+- name: "Nengah"
+  initials: N
+  service: Battery Replacement
+  stars: 5
+  text: "Great service from the team at FixMyPC. Very proactive in organising and ordering the original replacement battery for my work laptop. The battery replacement only took around 20-30 minutes. Really happy to have my laptop back to life again without having to keep it plugged in all the time. Great customer service, quick and efficient. Highly recommend these guys!"
 - name: "Vertific Web Designs"
   initials: V
   service: Display Fix
   stars: 5
   text: "Great service, 10/10 highly recommend. I needed my display issue fixed on my PC. I had tried for many days but was not working. I came here and it was fixed the same day. They sent the quote within an hour and I dropped it the next day. Very professional communication and the price was much more affordable than other PC repairers in the area."
-- name: "Claire"
-  initials: C
-  service: PC Diagnostic
-  stars: 5
-  text: "Very quick turnaround (next day) to figure out what was wrong with my PC. Turns out it was a faulty RAM stick. Happy with the service"
 - name: "Dipen"
   initials: D
   service: Laptop Fan Clean
   stars: 5
   text: "A very smart technician is at work. He is honest and sincere. I am happy with the work he has done on my computer. I had my laptop fans cleaned and thermal paste applied. Stay rest assured any service you get from him will satisfy your wants."
-- name: "Harrison"
-  initials: H
-  service: PC Repair
+- name: "Daniel"
+  initials: D
+  service: SSD Upgrade
   stars: 5
-  text: "Can't thank Ali enough. My PC had a few problems but he sorted them all and kept me updated throughout the whole process through WhatsApp. Will be coming back in the future."
-- name: "Kevin"
-  initials: K
-  service: Laptop Repair
-  stars: 5
-  text: "Great bloke to deal with and sorted my laptop issue within the hour! A pleasure dealing with you!"
+  text: "Very professional in the way he handled any issues with my PC. His pricing was extremely fair, and he's genuinely a good dude who goes out of his way to help people in need. Couldn't recommend him enough!"
 - name: "Shanti"
   initials: S
   service: Computer Repair
   stars: 5
   text: "Excellent service. Very efficient & informative. Definitely a go to person to get your computer problem sorted. Very approachable & helpful. Thanks heaps for a job well done. Awesome."
-- name: "Shah"
-  initials: S
-  service: Laptop Repair
+- name: "Harrison"
+  initials: H
+  service: PC Repair
   stars: 5
-  text: "I lost all hope for my fav laptop. Then i found him on Google search! Wow! He have done a pretty satisfying job with my laptop. Thank you brother."
+  text: "Can't thank Ali enough. My PC had a few problems but he sorted them all and kept me updated throughout the whole process through WhatsApp. Will be coming back in the future."
 - name: "Rob"
   initials: R
   service: Cleaning
   stars: 5
   text: "Best price around!!! Flexible to your budget!!! And can perform both important cleaning tasks any user needs!!! I happily recommend this place to Everyone!!!"
+- name: "Shah"
+  initials: S
+  service: Laptop Repair
+  stars: 5
+  text: "I lost all hope for my fav laptop. Then i found him on Google search! Wow! He have done a pretty satisfying job with my laptop. Thank you brother."
+- name: "Claire"
+  initials: C
+  service: PC Diagnostic
+  stars: 5
+  text: "Very quick turnaround (next day) to figure out what was wrong with my PC. Turns out it was a faulty RAM stick. Happy with the service"
+- name: "Rick"
+  initials: R
+  service: Battery Replacement
+  stars: 5
+  text: "Good price and fast service replacing the battery on my aging but perfectly fine laptop. Hopefully get another 5 years out of it!"
+- name: "Griffin"
+  initials: G
+  service: Gaming PC
+  stars: 5
+  text: "great service, fast responder and helps find a solution as soon as possible. Turn around is super quick and affordable"
+- name: "Kevin"
+  initials: K
+  service: Laptop Repair
+  stars: 5
+  text: "Great bloke to deal with and sorted my laptop issue within the hour! A pleasure dealing with you!"
 - name: "Craig"
   initials: C
   service: PC Upgrade
   stars: 4
   text: "Easy helpful process to upgrade my Dell desktop. Appreciate the recommendations for upgrade."
 
+- name: "Jonathan"
+  initials: J
+  service: PC Repair
+  stars: 5
+  text: "Repaired my daughter's PC in 24 hours. Fast and reliable."
 faqs:
 - q: How much does a repair cost?
   a: Most jobs are a flat [[diagnostic-repair-all-in]] diagnostic and repair fee. That covers finding the problem,
