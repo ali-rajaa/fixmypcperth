@@ -136,6 +136,12 @@ the sections named in brackets.
   post). The very faint 6-8% tint behind light hero sections stays. [Glow]
 - Step numbers (01, 02...) are one style site-wide: small, bold, brand blue,
   as on the pricing page. The homepage ones were 1.1:1 on white. [Steps]
+- Pricing spacing is one rhythm (owner): every full-width band is padded the
+  same top and bottom on .pr-sec.pr-wide, so any two sit 96px apart on phones
+  (as the homepage) and 112px on tablet and desktop; the list and the
+  "That is all" box end on the same gap; the list starts 24px below the
+  sticky bar; a heading (or heading and blurb) sits 20px above its content.
+  Set the band padding in one place; do not pad single sections. [Pricing page]
 
 **What changed, in order**
 1. New phone number sitewide, including WhatsApp links and share images.

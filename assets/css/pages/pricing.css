@@ -1,5 +1,11 @@
 /* ==========================================================
-   pricing.css   VERSION 8
+   pricing.css   VERSION 9
+   v9: one spacing rhythm. Every full-width band (business IT, rules, steps,
+   FAQ, closing box) is padded the same top and bottom, set once on
+   .pr-sec.pr-wide, so the gap between any two is identical (112px desktop,
+   96px phone, as the homepage). The list ends on the same gap. An intro
+   (heading, or heading and blurb) sits 20px above what it introduces. The
+   list no longer starts flush under the sticky bar on phones.
    v8: counts in one place. The "N services" line above the list is the
    only count; the rail badges and the numbers beside headings are gone.
    v7: pricing brief. Hero gets the quote and WhatsApp actions, four checked
@@ -105,7 +111,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 .pr-hero-inner {
   max-width:1100px; margin:0 auto; display:grid;
   grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);
-  grid-template-rows:auto auto; column-gap:2.75rem; row-gap:1.9rem;
+  grid-template-rows:auto auto; column-gap:2.75rem; row-gap:1.5rem;
   align-items:start;
 }
 .pr-hero-top      { grid-column:1; grid-row:1; min-width:0; }
@@ -116,7 +122,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 
 /* The two actions and four checked facts under the headline. Plain ticks,
    no circles or pills behind them. */
-.pr-hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 1.4rem; }
+.pr-hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 1.25rem; }
 .pr-trust { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,max-content)); gap:0.55rem 1.75rem; }
 .pr-trust-item { display:flex; align-items:flex-start; gap:8px; font-size:0.875rem; font-weight:600; color:var(--ink2); line-height:1.45; }
 .pr-tick { width:16px; height:16px; flex-shrink:0; margin-top:2px; color:var(--blue); stroke-width:2.5; }
@@ -143,7 +149,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
   font-family:var(--display); font-size:clamp(1.9rem,3.6vw,2.85rem); font-weight:800;
   line-height:1.1; letter-spacing: -0.03em; color:var(--ink); margin:0 0 1.1rem;
 }
-.pr-lede { font-size:1.0625rem; color:var(--muted); line-height:1.65; max-width:52ch; margin:0 0 1.4rem; }
+.pr-lede { font-size:1.0625rem; color:var(--muted); line-height:1.65; max-width:52ch; margin:0 0 1.25rem; }
 
 /* ---------- search and category bar ---------- */
 /* The desktop header sits 3px down (the reading progress bar is above it),
@@ -190,7 +196,9 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 .pr-count[hidden] { display:none; }
 /* Closes filtered results, so the section after the list is not read as
    part of them. Shown only while a category or search is on. */
-.pr-end { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px; margin:0.25rem 0 1.5rem; padding:0.9rem 1.1rem; border:1px dashed var(--border2); border-radius:13px; }
+/* Spaced like one more list section: the last section's padding above it,
+   the same again below, so the band after it keeps the standard gap. */
+.pr-end { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px; margin:0 0 2.5rem; padding:0.9rem 1.1rem; border:1px dashed var(--border2); border-radius:13px; }
 .pr-end[hidden] { display:none; }
 .pr-end-text { margin:0; font-size:0.875rem; font-weight:600; color:var(--muted); }
 .pr-end-btn {
@@ -205,7 +213,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 /* ==========================================================
    Two-column layout: sticky category rail plus the price list.
    ========================================================== */
-.pr-layout { display:grid; grid-template-columns:300px 1fr; gap:2.5rem; align-items:start; padding-top:2.25rem; }
+.pr-layout { display:grid; grid-template-columns:300px 1fr; gap:2.5rem; align-items:start; padding-top:1.5rem; }
 .pr-side { position:sticky; top:calc(var(--nav-h) + var(--oc-h, 0px) + 96px); }
 .pr-side-card { background:var(--bg); border:1.5px solid var(--border); border-radius:18px; overflow:hidden; }
 .pr-side-head { background:var(--ink); padding:1.15rem 1.35rem; position:relative; }
@@ -241,16 +249,19 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 .pr-side-cta:active { transform:scale(0.97); }
 
 /* ---------- sections ---------- */
-.pr-main { min-width:0; padding-bottom:2rem; }
+/* With the last list section's own bottom padding (2.5rem, 2rem on phones)
+   this ends the list on exactly the band padding below. */
+.pr-main { min-width:0; padding-bottom:1rem; }
 .pr-sec { padding:0 0 2.5rem; }
 .pr-sec:first-of-type { padding-top:0; }
 /* The full-width sections below the price list (business IT, rules,
    service pages, FAQ). Two classes so it outranks .pr-sec's padding
    shorthand and :first-of-type, which had reset this to zero and left
-   each heading pressed against the section above. */
-.pr-sec.pr-wide { padding-top:3.25rem; }
-.pr-sec-title { font-family:var(--display); font-size:clamp(1.25rem,2.4vw,1.6rem); font-weight:800; line-height:1.2; letter-spacing:-0.027em; color:var(--ink); margin:0 0 0.4rem; display:flex; align-items:center; gap:10px; }
-.pr-sec-blurb { font-size:0.90625rem; color:var(--muted); line-height:1.65; max-width:64ch; margin:0 0 1.2rem; }
+   each heading pressed against the section above. Top and bottom are the
+   same and set only here, so every band sits the same distance apart. */
+.pr-sec.pr-wide { padding-top:3.5rem; padding-bottom:3.5rem; }
+.pr-sec-title { font-family:var(--display); font-size:clamp(1.25rem,2.4vw,1.6rem); font-weight:800; line-height:1.2; letter-spacing:-0.027em; color:var(--ink); margin:0 0 0.75rem; display:flex; align-items:center; gap:10px; }
+.pr-sec-blurb { font-size:0.90625rem; color:var(--muted); line-height:1.65; max-width:64ch; margin:0 0 1.25rem; }
 .pr-sec-blurb a:where(:not([class])) { color:var(--blue); font-weight:600; text-decoration:none; border-bottom:1px solid var(--blue-mid); }
 @media (hover: hover) { .pr-sec-blurb a:where(:not([class])):hover { color:var(--blue-dk); border-bottom-color:var(--blue-dk); } }
 
@@ -338,14 +349,15 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 .pr-plan-who { font-size:0.8125rem; color:var(--muted); line-height:1.6; margin:0; }
 
 /* ---------- rules ---------- */
-.pr-rules-sec { background:var(--bg2); padding:3.75rem 0; margin-top:3.5rem; }
-.pr-rules { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem 2.5rem; margin-top:1.5rem; }
+.pr-rules-sec { background:var(--bg2); }
+/* 1.25rem, not 0.5rem: the heading's 12px margin collapses into this one
+   (the larger wins), so this is the whole 20px gap under the heading. */
+.pr-rules { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem 2.5rem; margin-top:1.25rem; }
 .pr-rule h3:where(:not([class])) { font-family:var(--display); font-size:1.02rem; font-weight:700; color:var(--ink); margin:0 0 0.45rem; }
 .pr-rule p a:where(:not([class])) { color: var(--blue); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--blue-mid); }
 @media (hover: hover) { .pr-rule p a:where(:not([class])):hover { color: var(--blue-dk); border-bottom-color: var(--blue-dk); } }
 
 /* ---------- closing call to action ---------- */
-.pr-sec.pr-close { padding-top:0; padding-bottom:4rem; }
 .pr-close-box { background:var(--bg2); border:1.5px solid var(--border); border-radius:16px; padding:2rem 2.25rem; }
 .pr-close-box .pr-sec-blurb { margin-bottom:1.5rem; }
 .pr-close-act { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
@@ -382,9 +394,8 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 .pr-step-p { font-size:0.875rem; color:var(--muted); line-height:1.6; margin:0; }
 
 /* ---------- faq ---------- */
-.pr-faq-sec { padding:3.75rem 0 4rem; }
 /* Two columns like the homepage FAQ; one on phones. */
-.pr-faq { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin-top:1.5rem; align-items:start; }
+.pr-faq { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin-top:1.25rem; align-items:start; }
 .pr-faq .faq-col { display:flex; flex-direction:column; gap:10px; }
 
 /* A touch of overshoot on the rotation (Apple's own spec value for rotation
@@ -422,16 +433,14 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 @media (max-width:1000px) {
   /* Single column. The illustration is decoration, so it goes here rather
      than pushing the popular prices below the first screen. */
-  .pr-hero-inner { grid-template-columns:1fr; grid-template-rows:none; row-gap:1.75rem; }
+  .pr-hero-inner { grid-template-columns:1fr; grid-template-rows:none; row-gap:1.5rem; }
   .pr-hero-top, .pr-popular { grid-column:1; grid-row:auto; }
   .pr-hero-art { display:none; }
   .pr-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
   /* Not enough width for a rail and a readable list side by side. */
-  .pr-layout { grid-template-columns:1fr; gap:0; padding-top:1.5rem; }
+  .pr-layout { grid-template-columns:1fr; gap:0; }
   .pr-side { display:none; }
   .pr-chips { display:flex; }
-  .pr-sec.pr-wide { padding-top:2.5rem; }
-  .pr-sec.pr-close { padding-top:0; }
 }
 
 @media (max-width:900px) {
@@ -487,6 +496,9 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
   .pr-desc { grid-area:desc; min-width:0; margin-top:0.4rem; max-width:none; font-size:0.84375rem; }
   .pr-symptoms { grid-area:chips; min-width:0; }
   .pr-book { grid-area:book; justify-self:end; margin-top:0.75rem; }
+  /* That top margin is for the row grid; a package card already spaces its
+     button with the price's own margin. */
+  .pr-book-wide { margin-top:0; }
   .pr-price { font-size:1.15rem; }
   /* Screen panel tiers: one line each (name, price) with the note under
      it, rather than three tall boxes. */
@@ -500,7 +512,6 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
      step below it rather than matching it. */
   .pr-pack-title { font-size:1.0625rem; }
   .pr-pack-price { font-size:1.7rem; }
-  .pr-rules-sec, .pr-faq-sec { padding:2.75rem 0; }
   .pr-faq { grid-template-columns:1fr; gap:10px; }
 
 }
@@ -532,7 +543,9 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
   /* Section rhythm */
   .pr-hero { padding-top: var(--m-hero-top); padding-bottom: var(--m-section); }
   .pr-sec.pr-wide { padding-top: var(--m-section); padding-bottom: var(--m-section); margin-top: 0; }
-  .pr-sec.pr-close { padding-top: 0; }
+  /* The list starts a block below the sticky bar. .wrap's padding shorthand
+     above had zeroed this, leaving the first heading flush under it. */
+  .pr-layout { padding-top: var(--m-block); }
 
   /* Cards, rows and the boxes inside them */
   .pr-pack, .pr-plan { padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
@@ -555,7 +568,7 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
   .pr-book, .btn-outline, .pr-wa-btn { min-height: var(--m-btn); padding-top: 0; padding-bottom: 0; }
   .pr-close-box { padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
   .pr-close-act, .pr-hero-cta { flex-direction: column; align-items: stretch; gap: var(--m-gap-rows); }
-  .pr-end { flex-direction: column; align-items: stretch; padding: var(--m-row-pad); border-radius: var(--m-card-radius); }
+  .pr-end { flex-direction: column; align-items: stretch; padding: var(--m-row-pad); border-radius: var(--m-card-radius); margin-bottom: 2rem; }
   .pr-end-btn { min-height: var(--m-btn); width: 100%; font-size: var(--m-text-min); }
   .pr-wa-btn { width: 100%; }
   .pr-book { font-size: var(--m-text-min); min-width: 0; padding-left: 18px; padding-right: 18px; }
