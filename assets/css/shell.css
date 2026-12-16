@@ -88,6 +88,9 @@
 .logo-name--mob { font-size: 0.875rem; }
 .logo-name em:where(:not([class])) { color: #1560FF; font-style: normal; }
 .nav-right { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+/* Hairline between the page links and the call and WhatsApp actions, so the
+   two groups read apart. The site border colour, 24px tall. */
+.nav-sep { display:block; flex:0 0 1px; width:1px; height:24px; margin:0 12px; background:#E2E8F0; }
 /* Plain text links, no pill borders: the WhatsApp button is the only filled
    shape in the header, so it reads as the one action. */
 .nav-link { display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:0 10px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:0.875rem; font-weight:600; color:#0F172A; background:transparent; border:0; border-radius:8px; text-decoration:none; white-space:nowrap; cursor:pointer; transition:color 0.15s ease, background 0.15s ease; }
@@ -150,9 +153,9 @@
 @media (hover: hover) { .nav-cta--form:hover { background:#0A3ACC; } }
 .nav-cta:active { transform:scale(0.96); transition:transform 0.1s cubic-bezier(0.4,0,0.2,1); }
 /* Header phone link, just before the WhatsApp button: the number with a
-   phone icon, folding to the icon alone below 1121px so the row still fits
-   at 901px. 44px tall either way. */
-.nav-call { display:none; align-items:center; justify-content:center; gap:6px; min-width:44px; min-height:44px; padding:0 8px; margin-left:4px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:0.84375rem; font-weight:700; color:#0F172A; text-decoration:none; white-space:nowrap; border-radius:50px; -webkit-tap-highlight-color:transparent; transition:color .15s, background-color .15s; }
+   phone icon, folding to the icon alone below 1024px so the row still fits
+   at 901px. 44px tall either way. The divider before it does the spacing. */
+.nav-call { display:none; align-items:center; justify-content:center; gap:6px; min-width:44px; min-height:44px; padding:0 8px; margin-left:0; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:0.84375rem; font-weight:700; color:#0F172A; text-decoration:none; white-space:nowrap; border-radius:50px; -webkit-tap-highlight-color:transparent; transition:color .15s, background-color .15s; }
 .nav-call svg { width:16px; height:16px; flex-shrink:0; color:#1560FF; }
 @media (hover: hover) { .nav-call:hover { color:#1560FF; background:#EEF3FF; } }
 .nav-call:active { transform:scale(0.96); transition:transform 0.1s cubic-bezier(0.4,0,0.2,1); }
@@ -163,7 +166,9 @@
   .nav-cta { display:inline-flex; }
   .nav-call { display:inline-flex; }
 }
-@media (max-width:1120px) {
+/* The number shows from 1024px: measured, the logo, five links, divider,
+   number and WhatsApp button still leave 50px spare there. */
+@media (max-width:1023px) {
   .nav-call-num { display:none; }
 }
 .mob-link:focus-visible,
@@ -171,6 +176,14 @@
 .mob-nav { display:none; position:fixed; top:0; left:0; right:0; z-index:300; height:60px; background:rgba(255,255,255,0.97); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); padding:0 1.25rem; align-items:center; justify-content:space-between; box-shadow:0 4px 20px rgba(0,0,0,0.07); }
 .mob-hamburger { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:44px; height:44px; background:#F1F5F9; border:1.5px solid #CBD5E1; border-radius:10px; cursor:pointer; flex-shrink:0; transition:background 0.15s,border-color 0.15s,transform 0.2s cubic-bezier(0.16,1,0.3,1); }
 .mob-hamburger:active { transform:scale(0.9); transition:transform 0.1s cubic-bezier(0.4,0,0.2,1); }
+/* Phone header: logo left, then a call button and the menu button, the same
+   44px size and shape so they read as a pair. */
+.mob-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.mob-call { display:flex; align-items:center; justify-content:center; width:44px; height:44px; background:#F1F5F9; border:1.5px solid #CBD5E1; border-radius:10px; color:#1560FF; text-decoration:none; flex-shrink:0; transition:background 0.15s,border-color 0.15s,transform 0.2s cubic-bezier(0.16,1,0.3,1); }
+.mob-call svg { width:18px; height:18px; }
+.mob-call:active { transform:scale(0.9); transition:transform 0.1s cubic-bezier(0.4,0,0.2,1); }
+@media (hover: hover) { .mob-call:hover { background:#EEF3FF; border-color:#C7D8FF; } }
+.mob-call:focus-visible { outline: 2px solid #1560FF; outline-offset: 2px; }
 @media (hover: hover) { .mob-hamburger:hover { background:#EEF3FF; border-color:#C7D8FF; } }
 .mob-hamburger span:where(:not([class])) { display:block; width:16px; height:2px; background:#0F172A; border-radius:2px; transition:transform 0.3s cubic-bezier(0.16,1,0.3,1),opacity 0.3s cubic-bezier(0.16,1,0.3,1); }
 .mob-hamburger.open span:where(:not([class])):nth-child(1) { transform:translateY(7px) rotate(45deg); }
@@ -422,6 +435,7 @@ button.is-sent, button.is-sent:disabled { opacity:1; cursor:default; transform:n
 .desk-nav-inner { gap: 10px; }
 .nav-right { gap: 2px; }
 .nav-link { font-size: 0.84375rem; padding: 0 8px; }
+.nav-sep { margin: 0 8px; }
 }
 @media (max-width:900px) {
 .desk-nav { display:none; }
@@ -703,7 +717,7 @@ footer {
   .nav-dd-panel, .nav-dd-panel.open { transform:none; }
   .mob-sub-wrap { transition:none; }
   .nav-link:active, .nav-dd-list a:active,
-  .mob-hamburger:active,
+  .mob-hamburger:active, .mob-call:active,
   .mob-link:active,
   .sticky-cta a:active, .mob-btn:active,
   .wa-bubble:active, .nav-cta:active, .nav-call:active,
@@ -769,7 +783,7 @@ footer {
 /* The grey iOS tap flash paints over the press-scale feedback defined above,
    so the two fight each other. Suppressed on the chrome's tappable elements;
    the scale and colour change are the feedback now. */
-.nav-link, .nav-dd-list a, .mob-link, .mob-hamburger,
+.nav-link, .nav-dd-list a, .mob-link, .mob-hamburger, .mob-call,
 .sticky-cta a, .wa-bubble, .nav-cta, .footer-social a:where(:not([class])), .footer-phone, .footer-col a, .footer-area-link {
   -webkit-tap-highlight-color:transparent;
 }
