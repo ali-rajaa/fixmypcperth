@@ -25,7 +25,15 @@
 .rv-name { font-family:var(--display); font-size:0.9375rem; font-weight:700; color:var(--ink); line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .rv-src { font-size:0.8125rem; color:var(--muted); line-height:1.4; }
 .rv-head .rv-g { flex:0 0 20px; width:20px; height:20px; }
-.rv-text { font-size:0.875rem; line-height:1.65; color:var(--ink2); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:7; line-clamp:7; overflow:hidden; }
+/* Stars: one size on every page that shows the row (the page sheets drew
+   them at 13px on the homepage and 14px on /reviews), a touch larger than
+   the text. align-self keeps the box the width of the five stars, so a
+   part rating clips against the stars rather than the whole card. */
+.rv-card .stars { align-self:flex-start; }
+.rv-card .star { width:16px; height:16px; }
+/* margin:0 because /reviews does not reset paragraph margins: the browser's
+   default pushed the text 24px below the stars instead of the card's 10. */
+.rv-text { margin:0; font-size:0.875rem; line-height:1.65; color:var(--ink2); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:7; line-clamp:7; overflow:hidden; }
 @media (max-width: 720px) {
   .rv-bar { flex-wrap:nowrap; margin-top:1.5rem; }
   .rv-badge { padding:8px 14px; gap:8px; min-width:0; min-height:48px; }
