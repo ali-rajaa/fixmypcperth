@@ -529,14 +529,21 @@ function formShow(el) {
       return ok;
     }
 
+    const card = form.closest('.hero-card');
     function goStep(n) {
       const two = (n === 2);
+      if (card) card.classList.toggle('is-step2', two);
       step1.classList.toggle('active', !two);
       step2.classList.toggle('active', two);
       fill.style.transform = two ? 'scaleX(1)' : 'scaleX(0.5)';
       label.textContent = 'Step ' + n + ' of 2';
       if (two) {
         $('mqSelectedName').textContent = selected();
+        /* On a short desktop screen step 2 can run past the bottom; bring the
+           whole card into view (below the fixed header) once it has grown. */
+        if (card && window.matchMedia('(min-width: 901px)').matches && card.getBoundingClientRect().bottom > window.innerHeight) {
+          card.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
         const first = form.querySelector('input[name="Device Type"]:checked') || form.querySelector('input[name="Device Type"]');
         if (first) first.focus({ preventScroll: true });
       } else {

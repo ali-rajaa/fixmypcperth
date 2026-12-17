@@ -447,11 +447,15 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
 
           <!-- STEP 2, the machine, then where to reply -->
           <div class="mq-step" id="mqStep2">
-            <button type="button" class="mq-back" id="mqBackBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-              Change service
-            </button>
-            <div class="mq-selected-note">Quote for: <strong id="mqSelectedName"></strong></div>
+            <!-- The change link and the chosen service share one row on wider
+                 screens, to keep the card short (index.css). -->
+            <div class="mq-step2-head">
+              <button type="button" class="mq-back" id="mqBackBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Change service
+              </button>
+              <div class="mq-selected-note">Quote for: <strong id="mqSelectedName"></strong></div>
+            </div>
 
             <fieldset class="tq-group" id="mq-device" aria-describedby="mq-device-err">
               <legend class="tq-label">What kind of computer?</legend>
