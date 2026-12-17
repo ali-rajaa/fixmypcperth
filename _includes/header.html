@@ -105,7 +105,8 @@
       {%- for _v in _navsvc %}
       <li><a href="{{ '/' | append: _v.slug | relative_url }}" class="mob-link mob-link--sub">{{ _v.nav_label | default: _v.label }}</a></li>
       {%- endfor %}
-      <li><a href="{{ '/services' | relative_url }}" class="mob-link mob-link--sub mob-link--all">All repair services</a></li>
+      <li><a href="{{ '/services' | relative_url }}" class="mob-link mob-link--sub mob-link--more">All repair services</a></li>
+      <li class="mob-sub-last"><a href="{{ '/tech-tips' | relative_url }}" class="mob-link mob-link--sub mob-link--more">Tech Tips</a></li>
     </ul>
     </div>
     <a href="{{ '/pricing' | relative_url }}" class="mob-link">Pricing</a>
