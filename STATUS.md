@@ -142,6 +142,12 @@ the sections named in brackets.
   "That is all" box end on the same gap; the list starts 24px below the
   sticky bar; a heading (or heading and blurb) sits 20px above its content.
   Set the band padding in one place; do not pad single sections. [Pricing page]
+- Phone menu is a right-side drawer (owner, December 2026): slides in over a
+  dimmed page, logo and close button on top, the desktop header's five links
+  in large rows (Reviews is back on phones), Call / WhatsApp / Get a quote
+  stacked at the bottom with Call the one solid button. FixMyPC's own links
+  and wording only. Focus stays inside while open; the page does not
+  scroll behind it. Phone header also has a call button. [Header]
 
 **What changed, in order**
 1. New phone number sitewide, including WhatsApp links and share images.

@@ -118,6 +118,8 @@ function formShow(el) {
   /* ---- Mobile Hamburger ---- */
   const hamburger = document.getElementById('mob-hamburger');
   const mobMenu   = document.getElementById('mob-menu');
+  const mobScrim  = document.getElementById('mob-scrim');
+  const mobClose  = document.getElementById('mob-close');
 
   if (hamburger && mobMenu) {
 
@@ -126,17 +128,39 @@ function formShow(el) {
      same four lines, and a fourth path (Escape) was missing entirely. */
   function setMenu(isOpen) {
     mobMenu.classList.toggle('open', isOpen);
+    if (mobScrim) mobScrim.classList.toggle('open', isOpen);
+    /* The page behind the panel does not scroll while it is open. */
+    document.documentElement.classList.toggle('mob-open', isOpen);
     hamburger.classList.toggle('open', isOpen);
     hamburger.setAttribute('aria-expanded', String(isOpen));
     hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     /* Fold Repairs once the panel has faded out, not while it is visible. */
     if (!isOpen) setTimeout(function() {
       if (!mobMenu.classList.contains('open') && typeof setRep === 'function') setRep(false);
-    }, 240);
+    }, 340);
   }
 
+  /* The panel covers the menu button, so it carries its own close button.
+     Opening moves focus to it; closing with it, or with Escape, hands focus
+     back to the menu button. */
   hamburger.addEventListener('click', function() {
-    setMenu(!mobMenu.classList.contains('open'));
+    var open = !mobMenu.classList.contains('open');
+    setMenu(open);
+    if (open && mobClose) requestAnimationFrame(function() { mobClose.focus({ preventScroll: true }); });
+  });
+  if (mobClose) mobClose.addEventListener('click', function() { setMenu(false); hamburger.focus({ preventScroll: true }); });
+
+  /* Tab and Shift+Tab stay inside the open panel (it is a modal dialog), so
+     keyboard focus cannot wander onto the dimmed page behind it. */
+  mobMenu.addEventListener('keydown', function(e) {
+    if (e.key !== 'Tab' || !mobMenu.classList.contains('open')) return;
+    var f = Array.prototype.filter.call(mobMenu.querySelectorAll('a[href], button:not([disabled])'), function(el) {
+      return !el.closest('[inert]') && el.getClientRects().length > 0;
+    });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
   mobMenu.querySelectorAll('a').forEach(function(link) {

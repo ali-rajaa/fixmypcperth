@@ -189,56 +189,53 @@
 .mob-hamburger.open span:where(:not([class])):nth-child(1) { transform:translateY(7px) rotate(45deg); }
 .mob-hamburger.open span:where(:not([class])):nth-child(2) { opacity:0; }
 .mob-hamburger.open span:where(:not([class])):nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
-/* Anchored to the hamburger that opens it, per the spatial-consistency rule:
-   a menu should emerge from the control that triggered it, so transform-origin
-   is the top-right corner where that button sits, not the element's centre.
-   The blur and scale animate together so the panel reads as a real material
-   arriving rather than a rectangle being cross-faded in. */
+/* Phone menu (owner, December 2026): a white panel that slides in from the
+   right edge, where the menu button sits, over a dimmed page, and slides
+   back out the same way. Its own top row repeats the logo with a close
+   button; the links scroll inside it and the actions stay pinned at the
+   bottom. It sits above every other fixed layer (bottom bar, WhatsApp
+   bubble) while open, and the page behind does not scroll. */
+.mob-scrim { position:fixed; inset:0; z-index:10000; background:rgba(15,23,42,0.45); opacity:0; visibility:hidden; -webkit-tap-highlight-color:transparent; transition:opacity 0.3s cubic-bezier(0.16,1,0.3,1), visibility 0s linear 0.3s; }
+.mob-scrim.open { opacity:1; visibility:visible; transition:opacity 0.3s cubic-bezier(0.16,1,0.3,1); }
 .mob-menu {
-  display:flex; position:fixed; top:60px; left:0; right:0; z-index:299;
-  background:rgba(255,255,255,0.98);
-  backdrop-filter:blur(0px); -webkit-backdrop-filter:blur(0px);
-  border-bottom:1.5px solid #E2E8F0; padding:0.75rem 1.25rem 1.5rem;
-  flex-direction:column; gap:4px; box-shadow:0 8px 30px rgba(0,0,0,0.1); border-radius:0 0 20px 20px;
-  max-height:calc(100vh - 60px); max-height:calc(100dvh - 60px); overflow-y:auto; overscroll-behavior:contain;
-  transform-origin:top right;
-  opacity:0; transform:translateY(-8px) scale(0.97); visibility:hidden; pointer-events:none;
-  transition:opacity 0.22s cubic-bezier(0.16,1,0.3,1),
-             transform 0.22s cubic-bezier(0.16,1,0.3,1),
-             backdrop-filter 0.22s cubic-bezier(0.16,1,0.3,1),
-             -webkit-backdrop-filter 0.22s cubic-bezier(0.16,1,0.3,1),
-             visibility 0s linear 0.22s;
+  display:flex; flex-direction:column; position:fixed; top:0; right:0; bottom:0; z-index:10001;
+  width:min(88vw, 400px); height:100vh; height:100dvh;
+  background:#FFFFFF; box-shadow:-12px 0 40px rgba(15,23,42,0.16);
+  transform:translateX(100%); visibility:hidden;
+  transition:transform 0.32s cubic-bezier(0.16,1,0.3,1), visibility 0s linear 0.32s;
 }
-.mob-menu.open {
-  opacity:1; transform:none; visibility:visible; pointer-events:auto;
-  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-  transition:opacity 0.22s cubic-bezier(0.16,1,0.3,1),
-             transform 0.22s cubic-bezier(0.16,1,0.3,1),
-             backdrop-filter 0.22s cubic-bezier(0.16,1,0.3,1),
-             -webkit-backdrop-filter 0.22s cubic-bezier(0.16,1,0.3,1);
-}
-.mob-link { font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:0.9375rem; font-weight:600; color:#0F172A; text-decoration:none; padding:0.9rem 1rem; border-radius:10px; display:block; transition:background 0.18s,color 0.18s,transform 0.25s cubic-bezier(0.16,1,0.3,1); }
+.mob-menu.open { transform:none; visibility:visible; transition:transform 0.32s cubic-bezier(0.16,1,0.3,1); }
+html.mob-open { overflow:hidden; }
+.mob-menu-top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex:0 0 60px; padding:0 1.25rem; border-bottom:1px solid #E2E8F0; }
+.mob-close { display:flex; align-items:center; justify-content:center; width:44px; height:44px; flex-shrink:0; background:#F1F5F9; border:1.5px solid #CBD5E1; border-radius:10px; color:#0F172A; cursor:pointer; transition:background 0.15s,border-color 0.15s,transform 0.2s cubic-bezier(0.16,1,0.3,1); }
+.mob-close svg { width:20px; height:20px; }
+.mob-close:active { transform:scale(0.9); transition:transform 0.1s cubic-bezier(0.4,0,0.2,1); }
+@media (hover: hover) { .mob-close:hover { background:#EEF3FF; border-color:#C7D8FF; } }
+.mob-close:focus-visible { outline:2px solid #1560FF; outline-offset:2px; }
+.mob-menu-links { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:2px; padding:0.75rem 0.5rem; }
+.mob-link { font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:1.125rem; font-weight:600; color:#0F172A; text-decoration:none; padding:0.8rem 0.75rem; min-height:52px; border-radius:10px; display:flex; align-items:center; transition:background 0.18s,color 0.18s,transform 0.25s cubic-bezier(0.16,1,0.3,1); }
 @media (hover: hover) { .mob-link:hover { background:#EEF3FF; color:#1560FF; } }
 .mob-link:active { background:#E4EEFF; transform:scale(0.98); transition:transform 0.1s cubic-bezier(0.4,0,0.2,1),background 0.1s; }
 .mob-link.active, .mob-link[aria-current="page"] { background:#EEF3FF; color:#0A3ACC; }
-/* The phone menu's last row: Call, WhatsApp, Get a quote, sized like the
-   bottom bar so all three fit a 320px phone; or the page's own action
-   alone on email-only pages. */
-.mob-cta { display:flex; gap:6px; margin-top:0.6rem; padding-top:0.9rem; border-top:1px solid #E2E8F0; }
-.mob-btn { flex:1; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:0 8px; text-align:center; line-height:1.15; border-radius:50px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:0.875rem; font-weight:700; text-decoration:none; white-space:normal; overflow-wrap:normal; -webkit-tap-highlight-color:transparent; transition:transform 0.1s cubic-bezier(0.4,0,0.2,1), filter 0.15s; }
-.mob-btn svg { width:17px; height:17px; flex-shrink:0; }
+/* The phone menu's actions, stacked full width and pinned to the bottom of
+   the panel: Call (the one solid button), WhatsApp and Get a quote; or the
+   page's own action alone on email-only pages. */
+.mob-cta { flex:0 0 auto; display:flex; flex-direction:column; gap:10px; padding:1rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); border-top:1px solid #E2E8F0; }
+.mob-btn { flex:0 0 auto; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 16px; text-align:center; line-height:1.15; border-radius:50px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:1rem; font-weight:700; text-decoration:none; white-space:normal; overflow-wrap:normal; -webkit-tap-highlight-color:transparent; transition:transform 0.1s cubic-bezier(0.4,0,0.2,1), filter 0.15s; }
+.mob-btn svg { width:18px; height:18px; flex-shrink:0; }
 .mob-btn:active { transform:scale(0.97); filter:brightness(0.95); }
 .mob-btn:focus-visible { outline:2px solid #1560FF; outline-offset:2px; }
 .mob-btn-solid { background:#1560FF; color:#fff; }
-.mob-btn-wa { background:#15803D; color:#fff; }
+/* WhatsApp is an outline button here with the logo in WhatsApp green, so
+   Call stays the one solid action. */
+.mob-btn-wa { background:#fff; color:#0F172A; border:1.5px solid #CBD5E1; }
+.mob-btn-wa svg { color:#15803D; }
 .mob-btn-line { background:#fff; color:#0F172A; border:1.5px solid #CBD5E1; }
-.mob-cta .mob-btn-call { flex:0.85; }
-.mob-cta .mob-btn-wa { flex:1.2; }
 /* Repairs opens expanded; its heading is a button that folds the list away.
    Eleven extra rows make the panel taller than a short phone, so it scrolls
-   inside itself (max-height on .mob-menu) rather than running off it. */
+   inside the panel (.mob-menu-links) rather than running off it. */
 .mob-head { display:flex; align-items:center; justify-content:space-between; width:100%; background:transparent; border:0; text-align:left; cursor:pointer; }
-.mob-head svg { width:14px; height:14px; flex-shrink:0; color:#64748B; transition:transform 0.28s cubic-bezier(0.16,1,0.3,1); }
+.mob-head svg { width:16px; height:16px; flex-shrink:0; color:#64748B; transition:transform 0.28s cubic-bezier(0.16,1,0.3,1); }
 .mob-head[aria-expanded="true"] svg { transform:rotate(180deg); }
 /* Unfolds in place: the row grows from 0 to its natural height (grid 0fr to
    1fr, so no fixed height to guess) while the links fade in. A tap mid-way
@@ -249,7 +246,7 @@
 .mob-sub { list-style:none; margin:0; padding:0; min-height:0; overflow:hidden; opacity:0; transition:opacity 0.2s ease; }
 .mob-sub-wrap.open .mob-sub { opacity:1; transition:opacity 0.25s ease 0.05s; }
 .mob-sub li:last-child { padding-bottom:6px; margin-bottom:4px; border-bottom:1px solid #E2E8F0; }
-.mob-link--sub { display:flex; align-items:center; min-height:44px; padding:0 1rem 0 1.5rem; font-size:0.90625rem; font-weight:500; color:#334155; }
+.mob-link--sub { display:flex; align-items:center; min-height:44px; padding:0 0.75rem 0 1.5rem; font-size:1rem; font-weight:500; color:#334155; }
 .mob-link--all { color:#1560FF; font-weight:600; }
 .sticky-cta {
   display:none; position:fixed; bottom:0; left:0; right:0; z-index:400;
@@ -447,7 +444,7 @@ button.is-sent, button.is-sent:disabled { opacity:1; cursor:default; transform:n
    with no control to dismiss it. Also stops an always-rendered blurred
    surface costing compositor work on desktop. */
 @media (min-width:901px) {
-.mob-menu { display:none; }
+.mob-menu, .mob-scrim { display:none; }
 }
 @media (max-width:720px) {
 .sticky-cta { display:flex; }
@@ -717,7 +714,7 @@ footer {
   .nav-dd-panel, .nav-dd-panel.open { transform:none; }
   .mob-sub-wrap { transition:none; }
   .nav-link:active, .nav-dd-list a:active,
-  .mob-hamburger:active, .mob-call:active,
+  .mob-hamburger:active, .mob-call:active, .mob-close:active,
   .mob-link:active,
   .sticky-cta a:active, .mob-btn:active,
   .wa-bubble:active, .nav-cta:active, .nav-call:active,
@@ -733,12 +730,10 @@ footer {
      held instead: a tap is still answered the moment it lands. The two
      logos (plain links home) are left as they are. */
   :is(a[href], button, summary, [role="tab"], label:has(input)):not(.nav-logo):not(.footer-logo):active { opacity:0.7; }
-  .mob-menu {
-    transform:none;
-    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-    transition:opacity 0.15s ease, visibility 0s linear 0.15s;
-  }
-  .mob-menu.open { transform:none; transition:opacity 0.15s ease; }
+  .mob-menu { transform:none; opacity:0; transition:opacity 0.15s ease, visibility 0s linear 0.15s; }
+  .mob-menu.open { transform:none; opacity:1; transition:opacity 0.15s ease; }
+  .mob-scrim { transition:opacity 0.15s ease, visibility 0s linear 0.15s; }
+  .mob-scrim.open { transition:opacity 0.15s ease; }
   /* Form states: the spinner breathes instead of turning, the tick is
      drawn at once, and the confirmation fades without the lift. */
   .btn-spin { border-right-color:currentColor; animation:btn-breathe 1.2s ease-in-out infinite alternate; }
@@ -757,7 +752,6 @@ footer {
     backdrop-filter:none;
     -webkit-backdrop-filter:none;
   }
-  .mob-menu.open { backdrop-filter:none; -webkit-backdrop-filter:none; }
 }
 
 /* High contrast. Near-solid backgrounds with a defined, contrasting border,
@@ -773,7 +767,6 @@ footer {
   .sticky-cta { border-bottom:0; border-top:1px solid #0F172A; }
   .mob-btn-line { border-color:#0F172A; }
   .mob-btn-solid, .mob-btn-wa { box-shadow:none; }
-  .mob-menu.open { backdrop-filter:none; -webkit-backdrop-filter:none; }
   .nav-dd-panel { border-color:#0F172A; }
   .footer-col a, .footer-area-link, .footer-contact address, .footer-copy, .footer-note { color:#334155; }
   .footer-hours { color:#475569; }
@@ -783,7 +776,7 @@ footer {
 /* The grey iOS tap flash paints over the press-scale feedback defined above,
    so the two fight each other. Suppressed on the chrome's tappable elements;
    the scale and colour change are the feedback now. */
-.nav-link, .nav-dd-list a, .mob-link, .mob-hamburger, .mob-call,
+.nav-link, .nav-dd-list a, .mob-link, .mob-hamburger, .mob-call, .mob-close,
 .sticky-cta a, .wa-bubble, .nav-cta, .footer-social a:where(:not([class])), .footer-phone, .footer-col a, .footer-area-link {
   -webkit-tap-highlight-color:transparent;
 }

@@ -80,24 +80,39 @@
   </div>
 </div>
 
-<nav class="mob-menu" id="mob-menu" aria-label="Mobile menu">
-  <button type="button" class="mob-link mob-head" id="mob-repairs-btn" aria-expanded="false" aria-controls="mob-repairs">Repairs<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="mob-sub-wrap" id="mob-repairs" inert>
-  <ul class="mob-sub">
-    {%- for _v in _navsvc %}
-    <li><a href="{{ '/' | append: _v.slug | relative_url }}" class="mob-link mob-link--sub">{{ _v.nav_label | default: _v.label }}</a></li>
-    {%- endfor %}
-    <li><a href="{{ '/services' | relative_url }}" class="mob-link mob-link--sub mob-link--all">All repair services</a></li>
-  </ul>
+<!-- Phone menu: a panel that slides in from the right over a dimmed page,
+     with the logo and its own close button at the top, the page links in
+     large rows, and the actions stacked at the bottom (owner, December 2026).
+     Links match the desktop header: Repairs, Pricing, Reviews, Free PC
+     Health Check, Business IT. The buttons are the bottom bar's three, Call,
+     WhatsApp, Get a quote; email-only pages get their own action instead,
+     as the desktop header does. -->
+<div class="mob-scrim" id="mob-scrim" aria-hidden="true"></div>
+<div class="mob-menu" id="mob-menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mob-menu-top">
+    <a href="{{ '/' | relative_url }}" class="nav-logo" aria-label="FixMyPC Perth Home">
+      <div class="logo-mark">
+        <img src="{{ '/logo-sm.png' | relative_url }}?v=3" alt="FixMyPC Perth Computer & Laptop Repair Logo" width="38" height="38" loading="lazy">
+      </div>
+      <span class="logo-name logo-name--mob">FixMyPC <em>Perth</em></span>
+    </a>
+    <button type="button" class="mob-close" id="mob-close" aria-label="Close navigation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <a href="{{ '/pricing' | relative_url }}" class="mob-link">Pricing</a>
-  <a href="{{ '/pc-health-check-perth' | relative_url }}" class="mob-link">Free PC Health Check</a>
-  <a href="{{ '/business-it-support' | relative_url }}" class="mob-link">Business IT</a>
-  <!-- Trimmed for phones (owner, October 2026): Reviews and Tech Tips live
-       in the footer. The menu ends with the same three buttons as the
-       bottom bar, Call, WhatsApp, Get a quote, so Call and WhatsApp stay
-       together. Email-only pages get their own action instead, as the
-       desktop header does. -->
+  <nav class="mob-menu-links" aria-label="Mobile menu">
+    <button type="button" class="mob-link mob-head" id="mob-repairs-btn" aria-expanded="false" aria-controls="mob-repairs">Repairs<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="mob-sub-wrap" id="mob-repairs" inert>
+    <ul class="mob-sub">
+      {%- for _v in _navsvc %}
+      <li><a href="{{ '/' | append: _v.slug | relative_url }}" class="mob-link mob-link--sub">{{ _v.nav_label | default: _v.label }}</a></li>
+      {%- endfor %}
+      <li><a href="{{ '/services' | relative_url }}" class="mob-link mob-link--sub mob-link--all">All repair services</a></li>
+    </ul>
+    </div>
+    <a href="{{ '/pricing' | relative_url }}" class="mob-link">Pricing</a>
+    <a href="{{ '/reviews' | relative_url }}" class="mob-link">Reviews</a>
+    <a href="{{ '/pc-health-check-perth' | relative_url }}" class="mob-link">Free PC Health Check</a>
+    <a href="{{ '/business-it-support' | relative_url }}" class="mob-link">Business IT</a>
+  </nav>
   <div class="mob-cta">
     {%- if page.contact == "email" %}
     <a href="{{ page.contact_href | replace: '[[email]]', site.email | default: page.contact_form | default: '#audit-section' }}" class="mob-btn mob-btn-solid">{{ page.contact_label | default: 'Book a free IT audit' }}</a>
@@ -107,4 +122,4 @@
     <a href="{{ '/quote-request' | relative_url }}" class="mob-btn mob-btn-line" data-quote-link>Get a quote</a>
     {%- endif %}
   </div>
-</nav>
+</div>
