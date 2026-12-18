@@ -148,6 +148,14 @@ the sections named in brackets.
   stacked at the bottom with Call the one solid button. FixMyPC's own links
   and wording only. Focus stays inside while open; the page does not
   scroll behind it. Phone header also has a call button. [Header]
+- Price update (owner, December 2026): 51 prices in _data/services.yml
+  changed to the owner's list, including SSD labour $65 to $89, and a new
+  package "SSD + Fresh Windows + Data Migration" at $179, labour only, SSD
+  supplied separately. Unchanged by instruction: Diagnostic $120, Windows
+  Reinstall $120, laptop screen labour $145. Not on the list, so unchanged:
+  console repair, Windows 11 no-key $70, plan per-device prices, Business IT
+  add-ons and offers. "Laptop repairs start from" now points at battery
+  labour ($89) and the homepage upgrade range starts at RAM labour. [Prices]
 
 **What changed, in order**
 1. New phone number sitewide, including WhatsApp links and share images.
