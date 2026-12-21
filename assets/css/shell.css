@@ -1,5 +1,8 @@
 /* ==========================================================
-   shell.css   VERSION 8
+   shell.css   VERSION 9
+   v9: phone menu fit. Full width under 720px, top row 60px to match the
+   header, links with hairline dividers, actions straight under the links,
+   the panel scrolls as one.
    v8: form feedback. Every quote and audit form now shares one submit
    button sequence, Send > Sending (spinner) > Sent (tick), set by
    formSending / formSent / formReset in scripts.html, and the confirmation
@@ -200,6 +203,7 @@
 .mob-menu {
   display:flex; flex-direction:column; position:fixed; top:0; right:0; bottom:0; z-index:10001;
   width:min(88vw, 400px); height:100vh; height:100dvh;
+  overflow-y:auto; overscroll-behavior:contain;
   background:#FFFFFF; box-shadow:-12px 0 40px rgba(15,23,42,0.16);
   transform:translateX(100%); visibility:hidden;
   transition:transform 0.32s cubic-bezier(0.16,1,0.3,1), visibility 0s linear 0.32s;
@@ -213,15 +217,18 @@ html.mob-open { overflow:hidden; }
 .mob-close:active { transform:scale(0.9); transition:transform 0.1s cubic-bezier(0.4,0,0.2,1); }
 @media (hover: hover) { .mob-close:hover { background:#F8FAFC; border-color:#CBD5E1; } }
 .mob-close:focus-visible { outline:2px solid #1560FF; outline-offset:2px; }
-.mob-menu-links { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:0; padding:0.75rem; }
+.mob-menu-links { flex:0 0 auto; display:flex; flex-direction:column; gap:0; padding:0.5rem 0.75rem; }
 .mob-link { font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:1.0625rem; font-weight:500; color:#0F172A; text-decoration:none; padding:0.8rem 0.75rem; min-height:52px; border-radius:12px; display:flex; align-items:center; transition:background 0.18s,color 0.18s,transform 0.25s cubic-bezier(0.16,1,0.3,1); }
 @media (hover: hover) { .mob-link:hover { background:#F1F5F9; } }
 .mob-link:active { background:#F1F5F9; transform:scale(0.98); transition:transform 0.1s cubic-bezier(0.4,0,0.2,1),background 0.1s; }
 .mob-link.active, .mob-link[aria-current="page"] { background:#EEF3FF; color:#0A3ACC; }
-/* The phone menu's actions, stacked full width and pinned to the bottom of
-   the panel: Call (the one solid button), WhatsApp and Get a quote; or the
+/* Hairline dividers on the top-level rows only (child combinator), so the
+   Repairs sub-links stay clean. */
+.mob-menu-links > .mob-link { border-bottom:1px solid #EEF2F7; border-radius:0; }
+/* The phone menu's actions, stacked full width and placed straight under
+   the links: Call (the one solid button), WhatsApp and Get a quote; or the
    page's own action alone on email-only pages. */
-.mob-cta { flex:0 0 auto; display:flex; flex-direction:column; gap:10px; padding:1rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); border-top:1px solid #E2E8F0; }
+.mob-cta { flex:0 0 auto; display:flex; flex-direction:column; gap:10px; padding:1rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); }
 .mob-btn { flex:0 0 auto; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 16px; text-align:center; line-height:1.15; border-radius:12px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:1rem; font-weight:600; text-decoration:none; white-space:normal; overflow-wrap:normal; -webkit-tap-highlight-color:transparent; transition:transform 0.1s cubic-bezier(0.4,0,0.2,1), filter 0.15s; }
 .mob-btn svg { width:18px; height:18px; flex-shrink:0; }
 .mob-btn:active { transform:scale(0.97); filter:brightness(0.95); }
@@ -452,6 +459,12 @@ button.is-sent, button.is-sent:disabled { opacity:1; cursor:default; transform:n
 }
 @media (max-width:720px) {
 .sticky-cta { display:flex; }
+/* Phone menu: full width (no strip of page or half logo beside it), the
+   top row the same 60px as .mob-nav so the logo and X land where the logo
+   and hamburger were, and the X in the hamburger's colours and radius. */
+.mob-menu { width:100%; box-shadow:none; }
+.mob-menu-top { flex:0 0 60px; }
+.mob-close { background:#F1F5F9; border-color:#CBD5E1; border-radius:10px; }
 }
 
 /* ==========================================================
