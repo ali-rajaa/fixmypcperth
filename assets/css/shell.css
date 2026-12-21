@@ -1,8 +1,9 @@
 /* ==========================================================
    shell.css   VERSION 9
-   v9: phone menu fit. Full width under 720px, top row 60px to match the
-   header, links with hairline dividers, actions straight under the links,
-   the panel scrolls as one.
+   v9: phone menu fit. Top row 60px to match the header, links with hairline
+   dividers, actions straight under the links, the panel scrolls as one. It
+   stays a side panel (88% wide) over the dimmed page, as on FixMyHome
+   (owner).
    v8: form feedback. Every quote and audit form now shares one submit
    button sequence, Send > Sending (spinner) > Sent (tick), set by
    formSending / formSent / formReset in scripts.html, and the confirmation
@@ -459,10 +460,10 @@ button.is-sent, button.is-sent:disabled { opacity:1; cursor:default; transform:n
 }
 @media (max-width:720px) {
 .sticky-cta { display:flex; }
-/* Phone menu: full width (no strip of page or half logo beside it), the
-   top row the same 60px as .mob-nav so the logo and X land where the logo
-   and hamburger were, and the X in the hamburger's colours and radius. */
-.mob-menu { width:100%; box-shadow:none; }
+/* Phone menu: the top row the same 60px as .mob-nav, so the X lands where
+   the hamburger was, and the X in the hamburger's colours and radius. The
+   panel stays 88% wide over the dimmed page (owner: like FixMyHome, not
+   full width). */
 .mob-menu-top { flex:0 0 60px; }
 .mob-close { background:#F1F5F9; border-color:#CBD5E1; border-radius:10px; }
 }
