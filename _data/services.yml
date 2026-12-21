@@ -25,7 +25,7 @@
 #     plus:     true        renders as "+$40"
 #     suffix:   "all-in"    renders as "$120 all-in"
 #     alt:      second line under the price, for what the price
-#               does not include ("panel not included")
+#               does not include ("labour only")
 #     covers:   what an add-on is, shown on /pricing only (a service
 #               page shows desc, so covers leaves those pages alone)
 #     badge:    small label beside the name
@@ -147,7 +147,7 @@ services:
     group: Most common faults
     name: Virus & Malware Removal
     desc: Full deep scan, complete threat removal, browser cleanup and antivirus setup. Most infections cleared same day.
-    price: 119
+    price: 109
     badge: Most Popular
   - key: windows-reinstall-data-backup
     category: repairs
@@ -172,18 +172,33 @@ services:
     group: Laptop hardware
     name: Laptop Screen Replacement
     # Labour only (owner, November 2026). The site shows labour prices only;
-    # the panel is quoted for the exact model and type, never listed.
+    # the panel is quoted for the exact model and type, never listed. Three
+    # labour tiers by panel type (owner, December 2026); each has its own key
+    # so a sentence can name one tier.
     desc: Labour to fit a new screen, tested for brightness, colour and dead pixels. The panel is quoted for your exact model and type before we order it.
     price: 145
-    alt: panel not included
+    alt: labour only
     prefix: from
+    options:
+      - key: laptop-screen-standard
+        name: Standard
+        price: 145
+        note: Non-touch, the most common panel type.
+      - key: laptop-screen-touchscreen
+        name: Touchscreen
+        price: 170
+        note: Touchscreen or gaming high-refresh panels.
+      - key: laptop-screen-oled-premium
+        name: OLED / Premium
+        price: 190
+        note: OLED or premium 2-in-1 displays.
   - key: laptop-battery-replacement
     category: repairs
     group: Laptop hardware
     name: Laptop Battery Replacement
     desc: Labour only. Battery quoted separately, most major brands supported. Tested after fitting.
     price: 89
-    alt: battery not included
+    alt: labour only
   - key: laptop-keyboard-replacement
     category: repairs
     group: Laptop hardware
@@ -285,7 +300,7 @@ services:
     # same job without the drive's price in it.
     desc: We fit the SSD and carry Windows, your programs and your files across. Bring your own drive, or we supply the right SATA or NVMe SSD and quote it before we order.
     price: 89
-    alt: SSD not included
+    alt: labour only
   - key: ram-upgrade-labour-only
     category: upgrades
     group: Storage and memory
@@ -294,7 +309,7 @@ services:
     # its 8GB to 64GB prices are gone; the RAM is quoted, never listed.
     desc: We fit the RAM, DDR4 or DDR5, and set XMP or EXPO in BIOS for full rated speed. Bring your own, or we source the right RAM and quote it before we order.
     price: 59
-    alt: RAM not included
+    alt: labour only
   - key: gpu-install-driver-setup
     category: upgrades
     group: Components and cooling
@@ -320,7 +335,7 @@ services:
     name: Case Fan Installation, Per Fan
     desc: Labour only, you supply the fans. Mounted, connected and routed for clean airflow.
     price: 40
-    alt: fans not included
+    alt: labour only
   - key: windows-11-upgrade
     category: upgrades
     group: Software and advice
@@ -609,7 +624,7 @@ addons:
 packages:
   - key: complete-pc-overhaul
     name: Complete PC Overhaul
-    price: 229
+    price: 279
     desc: For a desktop that has slowed down or overheats. Full malware removal, a Windows 11 reinstall with your data backed up, cable management, fresh thermal paste, all drivers updated, PBO tuning and a benchmark report. Labour only, parts supplied by you.
   - key: used-laptop-revival
     name: Used Laptop Revival
@@ -658,7 +673,7 @@ plans:
       - {t: "No lock-in contract", d: "Cancel or change plans with 14 days notice"}
   - key: business-it-business
     name: Business
-    price: 299
+    price: 249
     per: month
     covers: Up to 10 PCs
     extra_price: 45

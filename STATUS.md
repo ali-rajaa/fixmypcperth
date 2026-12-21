@@ -156,6 +156,12 @@ the sections named in brackets.
   console repair, Windows 11 no-key $70, plan per-device prices, Business IT
   add-ons and offers. "Laptop repairs start from" now points at battery
   labour ($89) and the homepage upgrade range starts at RAM labour. [Prices]
+- Price follow-up (owner, December 2026): virus removal $109, Complete PC
+  Overhaul $279, Business plan $249. Laptop screen labour shows three tiers in
+  its box: Standard $145, Touchscreen $170, OLED / Premium $190 (the original
+  site's tiers, now labour only). Price qualifiers read "labour only" instead
+  of "X not included"; Diagnostic keeps "parts extra" (it is "all-in") and
+  Liquid Spill keeps "board repair extra". [Prices]
 
 **What changed, in order**
 1. New phone number sitewide, including WhatsApp links and share images.
