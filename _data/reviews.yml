@@ -61,6 +61,16 @@ reviews:
   service: Laptop Repair
   stars: 5
   text: "I had a really great experience with Fix My PC! The customer service was excellent, with clear communication throughout the entire process. They were incredibly helpful, patient and understanding, especially when I had additional questions. My laptop was repaired much quicker than I expected, and I really appreciated the extra effort and support he provided. Overall, a smooth and stress-free experience. Highly recommend! Definitely a well-deserved 5 stars!"
+- name: "VDyoJunkie"
+  initials: V
+  service: Storage Upgrade
+  stars: 5
+  text: "Excellent service from start to finish! Very happy with the 2TB SD card and the installation. The team was professional, friendly and efficient, and everything was installed perfectly. They made the whole process quick, easy and hassle-free, and took the time to ensure everything was working properly. Great product, great service and excellent workmanship. Highly recommended! 👍"
+- name: "Charmaine"
+  initials: C
+  service: Computer Repair
+  stars: 5
+  text: "We were very happy with FixMyPC Perth's quick turnaround service and good pricing. The computer didn't need parts so it was under the very reasonable fixed price. Also, we appreciated your willingness to help even though you were out of the country. We dropped the computer in 8am and had it back by 4pm in the afternoon. We definitely recommend your service to others."
 - name: "Nengah"
   initials: N
   service: Battery Replacement
