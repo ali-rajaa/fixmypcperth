@@ -66,7 +66,7 @@
     </div>
 
     <div class="footer-col footer-contact">
-      <h2 class="footer-head">{% if page.contact == "email" %}Visit or Email{% else %}Visit, Call or Message{% endif %}</h2>
+      <h2 class="footer-head">{% if page.contact == "email" %}Visit or Email{% else %}Visit or Message{% endif %}</h2>
       <address>
         <a class="footer-map" href="https://www.google.com/maps/search/?api=1&amp;query=7+Barraberry+Retreat+Canning+Vale+WA+6155" target="_blank" rel="noopener noreferrer" aria-label="7 Barraberry Retreat, Canning Vale WA 6155, opens in Google Maps">7 Barraberry Retreat<br>Canning Vale WA 6155</a>
       </address>
@@ -74,7 +74,7 @@
       <a href="mailto:{{ site.email }}" class="footer-phone footer-email">{{ site.email }}</a>
       {%- else %}
       <div class="footer-reach">
-        <a href="tel:+61470308676" class="footer-phone">Call 0470 308 676</a>
+        {% if site.phone_calls %}<a href="tel:+61470308676" class="footer-phone">Call 0470 308 676</a>{% endif %}
         <a href="{% include wa-href.html %}" target="_blank" rel="noopener noreferrer" class="footer-phone" onclick="trackWAClick()">WhatsApp 0470 308 676</a>
         <a href="mailto:{{ site.email }}" class="footer-phone footer-email">{{ site.email }}</a>
       </div>
@@ -119,6 +119,6 @@
   <div class="footer-bar">
     <p class="footer-copy">&copy; 2026 FixMyPC Perth. All rights reserved. <span class="footer-abn">ABN 67 645 153 359.</span></p>
     <div class="footer-legal"><a href="{{ '/terms' | relative_url }}">Terms and Conditions</a><a href="{{ '/privacy' | relative_url }}">Privacy Policy</a><a href="{{ '/sitemap' | relative_url }}">Sitemap</a></div>
-    <p class="footer-note">All prices include GST. 30-day labour warranty on every repair.</p>
+    <p class="footer-note">30-day labour warranty on every repair.</p>
   </div>
 </footer>

@@ -102,7 +102,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "name": "How much does computer & laptop repair cost in Perth?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most computer repairs at FixMyPC Perth are a flat {% include price.html key='diagnostic-repair-all-in' bare=true raw=true %} covering diagnosis and repair, with no hourly rate. If you would rather not drive to us, on-site visits are a flat {% include price.html key='on-site-call-out' bare=true raw=true %} call-out. Virus removal is {% include price.html key='virus-malware-removal' bare=true raw=true %}, diagnostic and repair is {% include price.html key='diagnostic-repair-all-in' bare=true raw=true %} all-in, data recovery starts at {% include price.html key='data-recovery-failing-drive' bare=true raw=true %}, fitting an SSD is {% include price.html key='ssd-upgrade-labour-only' bare=true raw=true %} labour, our Complete PC Overhaul Package is {% include price.html key='complete-pc-overhaul' bare=true raw=true %} and our Used Laptop Revival Package is {% include price.html key='used-laptop-revival' bare=true raw=true %}. All prices include GST, you get a written quote before we start."
+        "text": "Most computer repairs at FixMyPC Perth are a flat {% include price.html key='diagnostic-repair-all-in' bare=true raw=true %} covering diagnosis and repair, with no hourly rate. If you would rather not drive to us, on-site visits are a flat {% include price.html key='on-site-call-out' bare=true raw=true %} call-out. Virus removal is {% include price.html key='virus-malware-removal' bare=true raw=true %}, diagnostic and repair is {% include price.html key='diagnostic-repair-all-in' bare=true raw=true %} all-in, data recovery starts at {% include price.html key='data-recovery-failing-drive' bare=true raw=true %}, fitting an SSD is {% include price.html key='ssd-upgrade-labour-only' bare=true raw=true %} labour, our Complete PC Overhaul Package is {% include price.html key='complete-pc-overhaul' bare=true raw=true %} and our Used Laptop Revival Package is {% include price.html key='used-laptop-revival' bare=true raw=true %}. You get a written quote before we start."
       }
     },
     {
@@ -166,7 +166,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "name": "What payment methods do you accept?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We accept card (Visa, Mastercard and debit cards, including Apple Pay and Google Pay), PayID, bank transfer and cash, with no surcharge on any of them. All prices include GST and you'll always get a fixed quote before any work starts."
+        "text": "We accept card (Visa, Mastercard and debit cards, including Apple Pay and Google Pay), PayID, bank transfer and cash, with no surcharge on any of them. You'll always get a fixed quote before any work starts."
       }
     },
     {
@@ -174,7 +174,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       "name": "Do I need an appointment to drop off my PC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No appointment needed. Just call or message us on WhatsApp beforehand for a free quote, then drop your PC or laptop off in Canning Vale any time, day or night. We're open 24 hours, seven days a week. Drop-offs before 2pm are usually ready for pickup by 6pm the same day."
+        "text": "No appointment needed. Just message us on WhatsApp beforehand for a free quote, then drop your PC or laptop off in Canning Vale any time, day or night. We're open 24 hours, seven days a week. Drop-offs before 2pm are usually ready for pickup by 6pm the same day."
       }
     }
   ]
@@ -320,10 +320,10 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
            desktop. The Call button carries the number. -->
       <div class="hero-actions">
         <div class="hero-btns">
-          <a href="tel:+61470308676" class="btn-blue" data-track="hero_call">
+          {% if site.phone_calls %}<a href="tel:+61470308676" class="btn-blue" data-track="hero_call">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Call 0470&nbsp;308&nbsp;676</span>
-          </a>
+          </a>{% endif %}
           <a href="https://wa.me/61470308676?text=Hi%21%20I%27d%20like%20a%20free%20quote%20for%20PC%20repair." target="_blank" rel="noopener noreferrer" class="btn-wa" onclick="trackWAClick()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><use href="#i-wa"/></svg>
             <span>WhatsApp Us</span>
@@ -474,8 +474,8 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
             <fieldset class="tq-group">
               <legend class="tq-label">How should we get back to you?</legend>
               <div class="tq-seg">
-                <label class="tq-seg-opt"><input type="radio" name="Preferred Contact" value="Call" checked><span>Call</span></label>
-                <label class="tq-seg-opt"><input type="radio" name="Preferred Contact" value="WhatsApp"><span>WhatsApp</span></label>
+                {% if site.phone_calls %}<label class="tq-seg-opt"><input type="radio" name="Preferred Contact" value="Call" checked><span>Call</span></label>{% endif %}
+                <label class="tq-seg-opt"><input type="radio" name="Preferred Contact" value="WhatsApp"{% unless site.phone_calls %} checked{% endunless %}><span>WhatsApp</span></label>
                 <label class="tq-seg-opt"><input type="radio" name="Preferred Contact" value="Email"><span>Email</span></label>
               </div>
             </fieldset>
@@ -499,8 +499,8 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
             </div>
 
             <button type="submit" class="tq-submit" id="mqSubmitBtn">Get my fixed price</button>
-            <p class="tq-err tq-err-form" id="mqErr" role="alert" hidden>That did not send. Please try again, or call or WhatsApp us on 0470 308 676.</p>
-            <p class="tq-trust">We usually reply {{ site.reply_time }}. In a hurry? Call <a class="tq-call" href="tel:+61470308676">0470&nbsp;308&nbsp;676</a>.</p>
+            <p class="tq-err tq-err-form" id="mqErr" role="alert" hidden>That did not send. Please try again, or WhatsApp us on 0470 308 676.</p>
+            <p class="tq-trust">We usually reply {{ site.reply_time }}. In a hurry? WhatsApp <a class="tq-call" href="{% include wa-href.html %}" target="_blank" rel="noopener noreferrer" onclick="trackWAClick()">0470&nbsp;308&nbsp;676</a>.</p>
           </div>
         </form>
 
@@ -514,7 +514,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
         <div class="audit-done" id="mqSuccess" role="status" aria-live="polite" hidden>
           <div class="audit-done-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
           <p class="audit-done-title">Quote request sent.</p>
-          <p class="audit-done-text">We will <span id="mqDoneHow">call you with</span> a fixed price, usually {{ site.reply_time }}. Want it sooner? Send us a photo of the problem on WhatsApp.</p>
+          <p class="audit-done-text">We will <span id="mqDoneHow">WhatsApp you</span> a fixed price, usually {{ site.reply_time }}. Want it sooner? Send us a photo of the problem on WhatsApp.</p>
           <a class="tq-done-wa" href="{% include wa-href.html text="Hi! I've just sent a quote request on your website. Here is a photo of the problem." %}" target="_blank" rel="noopener noreferrer" onclick="trackWAClick()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Send a photo on WhatsApp</a>
         </div>
 
@@ -737,7 +737,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       <div class="how-card fade-up">
         <div class="how-num" aria-hidden="true">01</div>
         <div class="how-title">Get a free quote</div>
-        <div class="how-desc">Call, message us on WhatsApp or fill out our quote form. Tell us what the PC is doing and we'll give you the exact cost before you bring it in.</div>
+        <div class="how-desc">Message us on WhatsApp or fill out our quote form. Tell us what the PC is doing and we'll give you the exact cost before you bring it in.</div>
       </div>
       <div class="how-card fade-up">
         <div class="how-num" aria-hidden="true">02</div>
@@ -784,14 +784,14 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
   <div class="cta-inner">
     <div class="fade-up">
       <h2 class="cta-title">Ready to get your tech sorted?<br>Get a free quote now.</h2>
-      <p class="cta-desc">Call, WhatsApp or use the quote form, and tell us the make, model and what it is doing. We usually reply {{ site.reply_time }}.</p>
+      <p class="cta-desc">WhatsApp us or use the quote form, and tell us the make, model and what it is doing. We usually reply {{ site.reply_time }}.</p>
       {% include rating-badge.html %}
     </div>
     <div class="cta-actions fade-up">
-      <a href="tel:+61470308676" class="btn-blue" data-track="close_call">
+      {% if site.phone_calls %}<a href="tel:+61470308676" class="btn-blue" data-track="close_call">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>Call 0470&nbsp;308&nbsp;676</span>
-      </a>
+      </a>{% endif %}
       <a href="https://wa.me/61470308676?text=Hi%21%20I%27d%20like%20a%20free%20quote%20for%20PC%20repair." target="_blank" rel="noopener noreferrer" class="btn-wa" onclick="trackWAClick()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><use href="#i-wa"/></svg>
         <span>WhatsApp Us</span>
@@ -954,7 +954,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
           <li><strong>Used Laptop Revival Package:</strong> {% include price.html key='used-laptop-revival' bare=true raw=true %}, a 15-point service for second-hand laptops: a full hardware health check, battery test, secure wipe of the previous owner's data, a clean Windows 11 reinstall and fresh thermal paste</li>
           <li><strong>SSD + Fresh Windows + Data Migration:</strong> {% include price.html key='ssd-windows-data-migration' bare=true raw=true %}, a new SSD fitted with a clean Windows install and your files moved across. Labour only, the SSD is supplied separately.</li>
         </ul>
-        <p>All prices include GST, and you get a fixed quote in writing before any work begins, so the price at collection is the one you agreed.</p>
+        <p>You get a fixed quote in writing before any work begins, so the price at collection is the one you agreed.</p>
 
         <h3>Computer repair near Canning Vale</h3>
         <p>We are based in Canning Vale (WA 6155), in the middle of the southern suburbs, so for most of the suburbs around it the trip is short. That includes <a href="{{ '/suburbs/cockburn' | relative_url }}">Cockburn</a>, <a href="{{ '/suburbs/willetton' | relative_url }}">Willetton</a>, <a href="{{ '/suburbs/huntingdale' | relative_url }}">Huntingdale</a>, <a href="{{ '/suburbs/jandakot' | relative_url }}">Jandakot</a>, <a href="{{ '/suburbs/thornlie' | relative_url }}">Thornlie</a>, <a href="{{ '/suburbs/cannington' | relative_url }}">Cannington</a>, <a href="{{ '/suburbs/harrisdale' | relative_url }}">Harrisdale</a>, Atwell, Piara Waters, Southern River, Riverton, Parkwood, Queens Park, Maddington, Leeming, Gosnells, Armadale and Byford.</p>
@@ -977,7 +977,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
             How much does computer & laptop repair cost in Perth?
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a" id="faq-a-1"><p>Most computer repairs at FixMyPC Perth are a flat {% include price.html key="diagnostic-repair-all-in" bare=true raw=true %} covering diagnosis and repair, with no hourly rate. If you would rather not drive to us, on-site visits are a flat {% include price.html key="on-site-call-out" bare=true raw=true %} call-out. Virus removal is {% include price.html key="virus-malware-removal" bare=true raw=true %}, diagnostic and repair is {% include price.html key="diagnostic-repair-all-in" bare=true raw=true %} all-in, data recovery starts at {% include price.html key="data-recovery-failing-drive" bare=true raw=true %}, fitting an SSD is {% include price.html key="ssd-upgrade-labour-only" bare=true raw=true %} labour, our Complete PC Overhaul Package is {% include price.html key='complete-pc-overhaul' bare=true raw=true %} and our Used Laptop Revival Package is {% include price.html key='used-laptop-revival' bare=true raw=true %}. All prices include GST, you get a written quote before we start.</p></div>
+          <div class="faq-a" id="faq-a-1"><p>Most computer repairs at FixMyPC Perth are a flat {% include price.html key="diagnostic-repair-all-in" bare=true raw=true %} covering diagnosis and repair, with no hourly rate. If you would rather not drive to us, on-site visits are a flat {% include price.html key="on-site-call-out" bare=true raw=true %} call-out. Virus removal is {% include price.html key="virus-malware-removal" bare=true raw=true %}, diagnostic and repair is {% include price.html key="diagnostic-repair-all-in" bare=true raw=true %} all-in, data recovery starts at {% include price.html key="data-recovery-failing-drive" bare=true raw=true %}, fitting an SSD is {% include price.html key="ssd-upgrade-labour-only" bare=true raw=true %} labour, our Complete PC Overhaul Package is {% include price.html key='complete-pc-overhaul' bare=true raw=true %} and our Used Laptop Revival Package is {% include price.html key='used-laptop-revival' bare=true raw=true %}. You get a written quote before we start.</p></div>
         </div>
 
         <div class="faq-item" role="listitem">
@@ -1060,7 +1060,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
             What payment methods do you accept?
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a" id="faq-a-11"><p>We accept card (Visa, Mastercard and debit cards, including Apple Pay and Google Pay), PayID, bank transfer and cash, with no surcharge on any of them. All prices include GST and you'll always get a fixed quote before any work starts.</p></div>
+          <div class="faq-a" id="faq-a-11"><p>We accept card (Visa, Mastercard and debit cards, including Apple Pay and Google Pay), PayID, bank transfer and cash, with no surcharge on any of them. You'll always get a fixed quote before any work starts.</p></div>
         </div>
 
         <div class="faq-item" role="listitem">
@@ -1068,7 +1068,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
             Do I need an appointment to drop off my PC?
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a" id="faq-a-12"><p>No appointment needed. Just call or message us on WhatsApp beforehand for a free quote, then drop your PC or laptop off in Canning Vale any time, day or night. We're open 24 hours, seven days a week. Drop-offs before 2pm are usually ready for pickup by 6pm the same day.</p></div>
+          <div class="faq-a" id="faq-a-12"><p>No appointment needed. Just message us on WhatsApp beforehand for a free quote, then drop your PC or laptop off in Canning Vale any time, day or night. We're open 24 hours, seven days a week. Drop-offs before 2pm are usually ready for pickup by 6pm the same day.</p></div>
         </div>
 
         </div>
@@ -1085,7 +1085,7 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
 <section class="section" id="contact" aria-label="Contact FixMyPC Perth, address and service areas">
   <div class="wrap contact-split">
     <div class="contact-info fade-up">
-      <h2 class="s-title">Call, WhatsApp or email us for <span class="accent">computer repair in Canning Vale</span></h2>
+      <h2 class="s-title">WhatsApp or email us for <span class="accent">computer repair in Canning Vale</span></h2>
 
       <address class="nap">
         <p class="nap-name">FixMyPC Perth</p>
@@ -1093,8 +1093,8 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
           <li class="nap-row">
             <span class="nap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
             <span class="nap-text">
-              <span class="nap-label">Call or WhatsApp</span>
-              <a class="nap-phone" href="tel:+61470308676">0470 308 676</a>
+              <span class="nap-label">WhatsApp</span>
+              <a class="nap-phone" href="{% include wa-href.html %}" target="_blank" rel="noopener noreferrer" onclick="trackWAClick()">0470 308 676</a>
             </span>
           </li>
           <li class="nap-row">

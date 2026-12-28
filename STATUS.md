@@ -104,7 +104,7 @@ the sections named in brackets.
   qualifiers under labour-only prices (alt: in services.yml, "panel not
   included"); row names link to their service page (svc-page-href.html,
   shared with /services); "How our pricing works" adds parts, warranty and
-  remote-support rules; "How a repair works" steps; FAQ (14) and its schema
+  remote-support rules; "How a repair works" steps; FAQ (15) and its schema
   built from one front matter list. Business IT add-ons (biz- keys) are
   listed on the Business IT page only. [Pricing page]
 - Cut (owner, December 2026): the Home PC Care Plan add-on, the "Read more
@@ -1136,7 +1136,25 @@ the footer number, quote-request ("I've just sent a quote request" on the
 confirmation), privacy and terms have their own, and the /pricing package
 buttons go through wa-href too. A bare wa.me link with no ?text= is a bug.
 
+## No GST wording (owner, December 2026)
+
+Never say prices include GST and never say "tax invoice", anywhere on the
+site. Just "invoice". The ABN is correct and stays.
+
+## Student and concession discount (owner, December 2026)
+
+10% off labour, card shown in person. The figure is
+`student-concession-discount` in the `offers:` list of services.yml. Kept
+low-key on purpose: one rule and one FAQ on /pricing, the rules in section 17
+of /terms, and a note in section 1 of /privacy. No banner, footer or homepage
+mention. We look at cards and never copy them, so do not ask for a photo by
+WhatsApp: /privacy says we do not collect identity documents.
+
 ## Contact order: Call, WhatsApp, Email (owner, October 2026)
+
+**Calls are switched off (owner, 28 December 2026):** `phone_calls: false` in
+`_config.yml` hides every Call button and the Call choice on the quote forms.
+WhatsApp and Email only. The order below applies when it is `true`.
 
 Wherever the site offers more than one way to get in touch, Call comes
 first, then WhatsApp, then Email. Call is a `tel:+61470308676` link (blue);

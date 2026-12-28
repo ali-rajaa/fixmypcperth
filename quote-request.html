@@ -45,15 +45,15 @@ quote_form: true
         <li>{{ D.meta.warranty_days }}-day labour warranty on every repair</li>
         <li>No fix, no fee on failing and dead drive recovery</li>
         <li>Most repairs done same day or next</li>
-        <li>Every price includes GST</li>
+        <li>The price is agreed before we start</li>
       </ul>
     </div>
     <div class="qr-card qr-card-alt">
-      <span class="qr-card-eyebrow">Call, WhatsApp or email</span>
-      <a class="qr-phone" href="tel:+61470308676">0470 308 676</a>
+      <span class="qr-card-eyebrow">WhatsApp or email</span>
+      <a class="qr-phone" href="{% include wa-href.html %}" target="_blank" rel="noopener noreferrer" onclick="trackWAClick()">0470 308 676</a>
       <p class="qr-addr">7 Barraberry Retreat<br>Canning Vale WA 6155</p>
       <div class="qr-reach">
-        <a class="qr-btn qr-btn-call qr-btn-wide" href="tel:+61470308676">Call us</a>
+        {% if site.phone_calls %}<a class="qr-btn qr-btn-call qr-btn-wide" href="tel:+61470308676">Call us</a>{% endif %}
         <a class="qr-btn qr-btn-wa qr-btn-wide" href="{% include wa-href.html %}" target="_blank" rel="noopener noreferrer" onclick="trackWAClick()">WhatsApp us</a>
         <a class="qr-btn qr-btn-mail qr-btn-wide" href="mailto:{{ site.email }}?subject=Quote%20request">Email us</a>
       </div>

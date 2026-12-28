@@ -15,7 +15,7 @@
       {%- capture a %}{% include resolve-prices.html text=f.a %}{% endcapture -%}
 
   Keys resolve against services, then add-ons, then packages, then plans,
-  the same order price.html uses, so any key in services.yml works. The
+  then offers, the same lists price.html uses, so any key in services.yml works. The
   price is bare, with no prefix or suffix, because a token is always sitting
   inside a sentence.
 
@@ -25,7 +25,7 @@
 {%- assign _t = include.text -%}
 {%- if _t contains '[[' -%}
   {%- assign _d = site.data.services -%}
-  {%- assign _all = _d.services | concat: _d.addons | concat: _d.packages | concat: _d.plans -%}
+  {%- assign _all = _d.services | concat: _d.addons | concat: _d.packages | concat: _d.plans | concat: _d.offers -%}
   {%- for _s in _all -%}
     {%- assign _tok = '[[' | append: _s.key | append: ']]' -%}
     {%- if _t contains _tok -%}

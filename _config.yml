@@ -24,6 +24,12 @@ reply_time: within 2 hours
 # "mailto:[[email]]" and header.html swaps the address in.
 email: contact@fixmypcperth.com
 
+# The one switch for phone calls. false hides every Call button and link on
+# the site and the Call choice on the quote forms, leaving WhatsApp and
+# Email (owner, December 2026: missed calls were costing jobs). true
+# brings the buttons and the form choice back.
+phone_calls: false
+
 # staging: true on staging.fixmypcperth.com, false on the live site. It is
 # the one switch between them: true adds noindex to every page, so staging
 # can never be indexed. robots.txt still lets crawlers in on staging, on

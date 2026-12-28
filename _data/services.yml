@@ -659,6 +659,12 @@ offers:
   - key: first-time-min-spend
     name: Minimum repair value for the first-time discount
     price: 99
+  # The student and concession discount, a percentage off labour. The rules
+  # are in section 17 of /terms. Change the figure here and /pricing, its
+  # FAQ and /terms all follow.
+  - key: student-concession-discount
+    name: Student and concession discount
+    text: "10%"
   - key: business-it-first-month
     name: First month on any Business IT plan
     price: 99

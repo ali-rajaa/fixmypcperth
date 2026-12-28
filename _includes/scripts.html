@@ -606,7 +606,7 @@ function formShow(el) {
           form.hidden = true;
           if (trust) trust.hidden = true;
           const how = form.querySelector('input[name="Preferred Contact"]:checked');
-          $('mqDoneHow').textContent = { Call: 'call you with', WhatsApp: 'WhatsApp you', Email: 'email you' }[how ? how.value : 'Call'];
+          $('mqDoneHow').textContent = { Call: 'call you with', WhatsApp: 'WhatsApp you', Email: 'email you' }[how ? how.value : 'WhatsApp'];
           formShow(success);
           success.setAttribute('tabindex', '-1');
           success.focus();
