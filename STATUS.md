@@ -162,6 +162,11 @@ the sections named in brackets.
   site's tiers, now labour only). Price qualifiers read "labour only" instead
   of "X not included"; Diagnostic keeps "parts extra" (it is "all-in") and
   Liquid Spill keeps "board repair extra". [Prices]
+- Overheating Fix & Deep Clean has two tiers (owner, December 2026): Standard
+  paste $99 and Premium Honeywell pad $119 (a Honeywell PTM7950 phase-change
+  pad in place of the paste). Keys overheating-standard / overheating-honeywell.
+  The premium tier is named on /pricing, in the laptop repair and slow
+  computer overheating sections and FAQ, and on the health check. [Prices]
 
 **What changed, in order**
 1. New phone number sitewide, including WhatsApp links and share images.

@@ -159,8 +159,21 @@ services:
     category: repairs
     group: Most common faults
     name: Overheating Fix & Deep Clean
-    desc: Full internal clean, thermal paste replaced, fan inspection and airflow optimised.
+    # Two tiers (owner, December 2026): standard paste, or a Honeywell
+    # PTM7950 phase-change pad in place of the paste. Each has its own key
+    # so a sentence or a service page cost table can name one tier.
+    desc: Full internal clean, fresh thermal paste, fan inspection and airflow optimised.
     price: 99
+    prefix: from
+    options:
+      - key: overheating-standard
+        name: Standard paste
+        price: 99
+        note: Full clean and fresh thermal paste.
+      - key: overheating-honeywell
+        name: Premium Honeywell pad
+        price: 119
+        note: Full clean with a Honeywell PTM7950 phase-change pad in place of the paste. It does not dry out the way paste does, so temperatures stay down for longer. Most laptops take one pad.
   - key: password-reset-account-recovery
     category: repairs
     group: Most common faults
