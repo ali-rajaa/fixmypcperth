@@ -104,7 +104,7 @@ the sections named in brackets.
   qualifiers under labour-only prices (alt: in services.yml, "panel not
   included"); row names link to their service page (svc-page-href.html,
   shared with /services); "How our pricing works" adds parts, warranty and
-  remote-support rules; "How a repair works" steps; FAQ (15) and its schema
+  remote-support rules; "How a repair works" steps; FAQ (16) and its schema
   built from one front matter list. Business IT add-ons (biz- keys) are
   listed on the Business IT page only. [Pricing page]
 - Cut (owner, December 2026): the Home PC Care Plan add-on, the "Read more
