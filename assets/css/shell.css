@@ -1,5 +1,9 @@
 /* ==========================================================
-   shell.css   VERSION 9
+   shell.css   VERSION 10
+   v10: calls switched off (owner, December 2026). With phone_calls false in
+   _config.yml, the phone header's call button carries WhatsApp instead
+   (.mob-call--wa) and WhatsApp is the solid button in the phone menu
+   (.mob-btn-wa--solid). Setting it back to true restores both.
    v9: phone menu fit. Top row 60px to match the header, links with hairline
    dividers, actions straight under the links, the panel scrolls as one. It
    stays a side panel (88% wide) over the dimmed page, as on FixMyHome
@@ -188,6 +192,10 @@
 .mob-call:active { transform:scale(0.9); transition:transform 0.1s cubic-bezier(0.4,0,0.2,1); }
 @media (hover: hover) { .mob-call:hover { background:#EEF3FF; border-color:#C7D8FF; } }
 .mob-call:focus-visible { outline: 2px solid #1560FF; outline-offset: 2px; }
+/* While calls are off (phone_calls in _config.yml) the same button carries
+   WhatsApp, with the logo in WhatsApp green. */
+.mob-call--wa { color:#15803D; }
+@media (hover: hover) { .mob-call--wa:hover { background:#F0FDF4; border-color:#BBF7D0; } }
 @media (hover: hover) { .mob-hamburger:hover { background:#EEF3FF; border-color:#C7D8FF; } }
 .mob-hamburger span:where(:not([class])) { display:block; width:16px; height:2px; background:#0F172A; border-radius:2px; transition:transform 0.3s cubic-bezier(0.16,1,0.3,1),opacity 0.3s cubic-bezier(0.16,1,0.3,1); }
 .mob-hamburger.open span:where(:not([class])):nth-child(1) { transform:translateY(7px) rotate(45deg); }
@@ -228,7 +236,8 @@ html.mob-open { overflow:hidden; }
 .mob-menu-links > .mob-link { border-bottom:1px solid #EEF2F7; border-radius:0; }
 /* The phone menu's actions, stacked full width and placed straight under
    the links: Call (the one solid button), WhatsApp and Get a quote; or the
-   page's own action alone on email-only pages. */
+   page's own action alone on email-only pages. While calls are off,
+   WhatsApp is the solid one. */
 .mob-cta { flex:0 0 auto; display:flex; flex-direction:column; gap:10px; padding:1rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); }
 .mob-btn { flex:0 0 auto; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 16px; text-align:center; line-height:1.15; border-radius:12px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:1rem; font-weight:600; text-decoration:none; white-space:normal; overflow-wrap:normal; -webkit-tap-highlight-color:transparent; transition:transform 0.1s cubic-bezier(0.4,0,0.2,1), filter 0.15s; }
 .mob-btn svg { width:18px; height:18px; flex-shrink:0; }
@@ -239,6 +248,10 @@ html.mob-open { overflow:hidden; }
    Call stays the one solid action. */
 .mob-btn-wa { background:#fff; color:#0F172A; border:1.5px solid #CBD5E1; }
 .mob-btn-wa svg { color:#15803D; }
+/* While calls are off there is no Call button, so WhatsApp becomes the one
+   solid action, in the same green as the bottom bar. */
+.mob-btn-wa--solid { background:#15803D; color:#fff; border-color:#15803D; }
+.mob-btn-wa--solid svg { color:#fff; }
 .mob-btn-line { background:#fff; color:#0F172A; border:1.5px solid #CBD5E1; }
 /* Repairs opens expanded; its heading is a button that folds the list away.
    Eleven extra rows make the panel taller than a short phone, so it scrolls

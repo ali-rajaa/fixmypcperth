@@ -1155,6 +1155,10 @@ WhatsApp: /privacy says we do not collect identity documents.
 **Calls are switched off (owner, 28 December 2026):** `phone_calls: false` in
 `_config.yml` hides every Call button and the Call choice on the quote forms.
 WhatsApp and Email only. The order below applies when it is `true`.
+While it is `false`, the phone header's call button carries WhatsApp
+(`.mob-call--wa`) and WhatsApp is the solid button in the phone menu
+(`.mob-btn-wa--solid`). The owner asked for calls off until 21 January
+2027; set it back to `true` then and push.
 
 Wherever the site offers more than one way to get in touch, Call comes
 first, then WhatsApp, then Email. Call is a `tel:+61470308676` link (blue);
