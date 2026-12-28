@@ -35,7 +35,7 @@
   {%- if _s.options %}
   <div class="pr-opts">
     {%- for o in _s.options %}
-    <div class="pr-opt"><span class="pr-opt-name">{{ o.name | escape }}</span><span class="pr-opt-price">{% if o.prefix %}{{ o.prefix | escape }} {% endif %}{% if o.text %}{{ o.text }}{% else %}${{ o.price }}{% endif %}</span><span class="pr-opt-desc">{{ o.note | escape }}</span></div>
+    <div class="pr-opt{% if o.featured %} pr-opt--featured{% endif %}"><span class="pr-opt-name">{{ o.name | escape }}</span><span class="pr-opt-price">{% if o.prefix %}{{ o.prefix | escape }} {% endif %}{% if o.text %}{{ o.text }}{% else %}${{ o.price }}{% endif %}</span><span class="pr-opt-desc">{{ o.note | escape }}</span></div>
     {%- endfor %}
   </div>
   {%- endif %}

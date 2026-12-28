@@ -329,6 +329,11 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 .pr-opt-name { display:block; font-family:var(--body); font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
 .pr-opt-price { display:block; font-family:var(--display); font-size:1.15rem; font-weight:800; color:var(--ink); letter-spacing: -0.03em; margin:2px 0 3px; }
 .pr-opt-desc { display:block; font-size:0.78125rem; color:var(--muted); line-height:1.5; }
+/* A featured tier (featured: true in services.yml, the Honeywell pad) stands
+   out in the brand blue, like the package cards; plain tiers stay grey. */
+.pr-opt--featured { background:var(--blue-lt); border:1.5px solid var(--blue); }
+.pr-opt--featured .pr-opt-name, .pr-opt--featured .pr-opt-price { color:var(--blue-dk); }
+.pr-opt--featured .pr-opt-desc { color:var(--ink2); }
 
 /* ---------- packages ---------- */
 .pr-packs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }

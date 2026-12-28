@@ -31,7 +31,8 @@
 #     badge:    small label beside the name
 #     text:     use instead of price for "Free" or "Custom"
 #     chips:    list of symptom words, shown as tags
-#     options:  list of tiers, each with name and price
+#     options:  list of tiers, each with name and price; featured: true
+#               on a tier gives it the brand-blue highlight on /pricing
 #     page:     service page slug /services links this row to, when
 #               the automatic match (see services.html) picks wrong
 #
@@ -173,6 +174,7 @@ services:
       - key: overheating-honeywell
         name: Premium Honeywell pad
         price: 119
+        featured: true
         note: Full clean with a Honeywell PTM7950 phase-change pad in place of the paste. It does not dry out the way paste does, so temperatures stay down for longer. Most laptops take one pad.
   - key: password-reset-account-recovery
     category: repairs
