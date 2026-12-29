@@ -1,5 +1,7 @@
 /* ==========================================================
-   tech-tip.css   VERSION 6
+   tech-tip.css   VERSION 7
+   v7: each guide's photo in the hero (.tip-figure, beside the headline
+   from 1101px) and photo cards under More Tech Tips (.tip-more-card).
    Page stylesheet for the /tech-tips/<slug> cluster
    (_layouts/tech-tip.html).
 
@@ -98,6 +100,10 @@ body:has(.tip-page) { overflow-x: clip; }
 .tip-hero > * { max-width: 820px; }
 .tip-hero .tip-h1 { font-size: clamp(2rem, 4vw, 3rem); }
 .tip-hero .tip-byline { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+/* The guide's photo: under the byline, full width, until 1101px, where it
+   moves beside the headline (min-width block below). */
+.tip-figure { margin: 2rem 0 0; }
+.tip-figure-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; background: var(--blue-lt); box-shadow: 0 20px 44px -22px rgba(15, 23, 42, 0.45); }
 .tip-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 4rem; align-items: start; }
 .tip-body { min-width: 0; }
 
@@ -182,12 +188,15 @@ body:has(.tip-page) { overflow-x: clip; }
 .tip-faq .tip-h2 { margin-bottom: 1.25rem; }
 .tip-faq-list { display: flex; flex-direction: column; gap: 10px; }
 
-/* ---------- more guides (renders only once another is built) ---------- */
-.tip-more ul:where(:not([class])) { list-style: none; margin: 1rem 0 0; padding: 0; }
-.tip-more li:where(:not([class])) { border-bottom: 1px solid var(--border); }
-.tip-more a:where(:not([class])) { display: block; padding: 0.9rem 0; text-decoration: none; }
-.tip-more-cat { display: block; font-size: 0.78125rem; color: var(--muted); margin-bottom: 0.15rem; }
-.tip-more-title { font-family: var(--display); font-size: 1rem; font-weight: 700; color: var(--ink); }
+/* ---------- more guides (renders only once another is built) ----------
+   Three cards, each with its guide's photo; a row each on phones. */
+.tip-more-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.tip-more-item { display: flex; }
+.tip-more-card { display: flex; flex-direction: column; width: 100%; overflow: hidden; background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; text-decoration: none; transition: border-color 0.2s ease; }
+.tip-more-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.tip-more-text { display: block; }
+.tip-more-cat { display: block; font-size: 0.78125rem; color: var(--muted); margin: 0.85rem 1rem 0.2rem; }
+.tip-more-title { display: block; margin: 0 1rem 1rem; font-family: var(--display); font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
 
 /* The site's sticky quote bar (phones) steps aside while this page's own
    form is on screen, so two quote buttons never compete. Class is set by
@@ -202,7 +211,8 @@ body:has(.tip-page) { overflow-x: clip; }
   .tip-nudge a:where(:not([class])):hover { color: var(--lvl-3); text-decoration-thickness: 2px; }
   .tip-table td a:where(:not([class])):hover { color: var(--blue); }
 
-  .tip-more a:hover .tip-more-title { color: var(--blue); }
+  .tip-more-card:hover { border-color: var(--blue); }
+  .tip-more-card:hover .tip-more-title { color: var(--blue); }
 }
 
 /* ---------- phones ---------- */
@@ -211,6 +221,9 @@ body:has(.tip-page) { overflow-x: clip; }
   .tip-layout > .tip-index .tip-index-title { margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
   .tip-layout > .tip-index .tip-key { grid-template-columns: minmax(0, 1fr); }
   .tip-layout > .tip-index a[aria-current="location"] { color: var(--blue); font-weight: 700; }
+  .tip-hero.has-figure { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 3rem; align-items: center; }
+  .tip-hero.has-figure .tip-figure { margin: 0; }
+  .tip-hero.has-figure .tip-h1 { font-size: clamp(2rem, 3.3vw, 2.625rem); }
 }
 @media (max-width: 1100px) {
   .tip-page { max-width: 820px; }
@@ -284,11 +297,18 @@ body:has(.tip-page) { overflow-x: clip; }
 
   /* Text */
   .tip-prose > p { font-size: var(--m-text); }
-  .tip-more-cat { font-size: var(--m-text-min); }
+  .tip-more-cat { font-size: var(--m-text-min); margin: 0 0 0.2rem; }
+  .tip-more-list { grid-template-columns: minmax(0, 1fr); gap: var(--m-gap-rows); }
+  .tip-more-card { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--m-card-radius); }
+  .tip-more-img { flex: 0 0 104px; width: 104px; aspect-ratio: 4 / 3; border-radius: 12px; }
+  .tip-more-title { margin: 0; }
+  .tip-more-text { flex: 1; min-width: 0; }
+  .tip-figure { margin-top: var(--m-block); }
+  .tip-figure-img { border-radius: 14px; }
 
   /* Buttons */
   .tip-btn { min-height: var(--m-btn); padding-top: 0; padding-bottom: 0; width: 100%; justify-content: center; }
 
-  .tip-h2 + *, .tip-more .tip-h2 + ul:where(:not([class])) { margin-top: 0; }
+  .tip-h2 + * { margin-top: 0; }
   .tip-table > thead > tr > th, .tip-table > thead > tr > .tip-num { font-size: var(--m-text-min); }
 }

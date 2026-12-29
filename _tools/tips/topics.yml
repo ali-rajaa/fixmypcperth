@@ -1,0 +1,457 @@
+# Tech Tips topic list: the queue the daily guide is taken from.
+#
+# Every topic is a question people type when something is already wrong with
+# their computer, which is the moment they are closest to booking a repair.
+# Each one is picked so that:
+#   - its primary keyword is NOT the search term of a service page (service
+#     pages own "laptop repair perth", "virus removal perth", "data recovery
+#     perth", "laptop screen repair perth", "slow computer repair perth",
+#     "windows reinstall perth", "gaming pc build perth", "computer upgrades
+#     perth", "computer won't turn on"). A guide answers the question and
+#     links to the service page; it never competes with it.
+#   - no two guides target the same primary keyword (check `done` below and
+#     _data/techtips.yml before writing).
+#   - every cause it lists has a real price in _data/services.yml.
+#
+# Fields
+#   slug        the URL: /tech-tips/<slug>. Lower case, the main words of the
+#               primary keyword, no stop words where they can be dropped.
+#   heading     working H1. Question or "N signs/causes" form, under 65
+#               characters. Can be improved when writing.
+#   primary     the one search term the guide is built around (title, H1,
+#               short answer, first cause, description).
+#   secondary   close variants, used naturally in causes and FAQs.
+#   service     the service page slug it hands off to (service_page:).
+#   prices      price keys from services.yml the causes will use.
+#   photo       what the photo must show. Only a photo of this exact subject
+#               will do (owner rule): no generic laptop or stock office shots.
+#   why         why it brings work in (search intent, season, urgency).
+#   status      todo | done (with the date published).
+#
+# Order: most likely to bring a booking first, with Perth's summer (December
+# to March) pulling heat topics forward. The daily run takes the first todo.
+# When fewer than 14 todo topics remain, the run researches and adds new
+# ones at the end, following the same rules.
+
+topics:
+  - slug: why-is-my-laptop-overheating
+    heading: "Why Is My Laptop Overheating? 6 Causes and What They Cost"
+    primary: laptop overheating
+    secondary: [laptop getting hot, laptop shuts down when hot, laptop fan running constantly, laptop overheating and shutting down]
+    service: laptop-repair-perth
+    prices: [overheating-standard, overheating-honeywell, gaming-laptop-repaste-clean, laptop-battery-replacement, virus-malware-removal, diagnostic-repair-all-in]
+    photo: an opened laptop showing its cooling fan and heat pipe
+    why: Perth summer; people search it the day the laptop starts cutting out
+    status: done 2026-12-29
+
+  - slug: spilled-water-on-laptop
+    heading: "Spilled Water on Your Laptop? What Happens Next and the Cost"
+    primary: spilled water on laptop
+    secondary: [liquid damage laptop, spilled coffee on laptop, laptop water damage repair cost, spilled drink on keyboard]
+    service: laptop-repair-perth
+    prices: [liquid-spill-clean-repair, laptop-keyboard-replacement, data-recovery-failing-drive, diagnostic-repair-all-in]
+    photo: a drink spilled across a laptop keyboard
+    why: emergency search, booked within hours; time decides the outcome
+    status: todo
+
+  - slug: laptop-not-charging
+    heading: "Laptop Plugged In but Not Charging? The Real Causes"
+    primary: laptop plugged in not charging
+    secondary: [laptop won't charge, laptop charging port loose, laptop battery not charging, laptop only works plugged in]
+    service: laptop-repair-perth
+    prices: [charging-port-repair, laptop-battery-replacement, diagnostic-repair-all-in]
+    photo: a charger plugged into the side of a laptop
+    why: very common fault, high repair intent, the laptop is unusable away from the wall
+    status: todo
+
+  - slug: swollen-laptop-battery
+    heading: "Swollen Laptop Battery: How Dangerous Is It and What It Costs"
+    primary: swollen laptop battery
+    secondary: [laptop battery bulging, laptop trackpad pushed up, laptop case lifting, battery swelling]
+    service: laptop-repair-perth
+    prices: [laptop-battery-replacement, trackpad-replacement, diagnostic-repair-all-in]
+    photo: a laptop battery or laptop with a visibly swollen, bulging battery
+    why: safety worry, people book the same day
+    status: todo
+
+  - slug: tech-support-scam-pop-up
+    heading: "Got a Tech Support Scam Pop-Up or Call? What It Means"
+    primary: tech support scam pop up
+    secondary: [microsoft scam call, let scammer into my computer, fake virus warning, remote access scam]
+    service: virus-removal-perth
+    prices: [virus-malware-removal, password-reset-account-recovery, antivirus-setup-1-year]
+    photo: a laptop screen showing a fake warning or scam alert
+    why: urgent, frightened searchers; virus removal and account recovery bookings
+    status: todo
+
+  - slug: computer-keeps-restarting
+    heading: "Why Does My Computer Keep Restarting? 6 Causes"
+    primary: computer keeps restarting
+    secondary: [pc restarts randomly, laptop keeps rebooting, computer restarts by itself, restart loop]
+    service: computer-wont-turn-on-perth
+    prices: [overheating-standard, windows-reinstall-data-backup, data-recovery-failing-drive, virus-malware-removal, diagnostic-repair-all-in]
+    photo: a computer screen in the middle of restarting
+    why: disruptive fault with no self-diagnosis possible; strong diagnostic intent
+    status: todo
+
+  - slug: blue-screen-error
+    heading: "Blue Screen Error on Windows: What It Means and the Cost"
+    primary: blue screen error
+    secondary: [blue screen of death, bsod, windows crash blue screen, stop code]
+    service: windows-reinstall-perth
+    prices: [windows-reinstall-data-backup, ram-upgrade-labour-only, data-recovery-failing-drive, driver-updates-optimisation, diagnostic-repair-all-in]
+    photo: a computer showing a blue Windows error screen
+    why: alarming error, people want to know if their files are safe
+    status: todo
+
+  - slug: laptop-screen-flickering
+    heading: "Laptop Screen Flickering or Lines on the Screen? The Causes"
+    primary: laptop screen flickering
+    secondary: [lines on laptop screen, laptop screen glitching, laptop screen goes black and comes back, vertical lines on screen]
+    service: laptop-screen-repair-perth
+    prices: [screen-flicker-or-line-repair, laptop-screen-standard, laptop-hinge-repair, diagnostic-repair-all-in]
+    photo: a laptop screen with visible lines or flicker
+    why: different query from "cracked screen"; repair intent once it starts
+    status: todo
+
+  - slug: computer-turns-on-but-black-screen
+    heading: "Computer Turns On but the Screen Stays Black? The Causes"
+    primary: computer turns on but no display
+    secondary: [laptop black screen, black screen on startup, fans spin but no display, monitor no signal]
+    service: computer-wont-turn-on-perth
+    prices: [diagnostic-repair-all-in, laptop-screen-standard, ram-upgrade-labour-only, windows-reinstall-data-backup]
+    photo: a computer or laptop that is on, with a black screen
+    why: machine unusable, high booking intent
+    status: todo
+
+  - slug: laptop-keyboard-not-working
+    heading: "Laptop Keyboard Not Working? Why Keys Stop and the Cost"
+    primary: laptop keyboard not working
+    secondary: [some keys not working on laptop, laptop keys stuck, keyboard typing wrong letters]
+    service: laptop-repair-perth
+    prices: [laptop-keyboard-replacement, liquid-spill-clean-repair, driver-updates-optimisation, diagnostic-repair-all-in]
+    photo: a close-up of a laptop keyboard
+    why: common, clearly a repair, keyboard replacement bookings
+    status: todo
+
+  - slug: laptop-battery-draining-fast
+    heading: "Laptop Battery Draining Fast? Why, and When It Needs Replacing"
+    primary: laptop battery draining fast
+    secondary: [laptop battery life short, battery dies quickly, laptop battery health, how long should a laptop battery last]
+    service: laptop-repair-perth
+    prices: [laptop-battery-replacement, virus-malware-removal, basic-tune-up, diagnostic-repair-all-in]
+    photo: a laptop showing a low battery warning
+    why: steady year-round search, battery replacement bookings
+    status: todo
+
+  - slug: wifi-keeps-dropping-out
+    heading: "Wi-Fi Keeps Dropping Out at Home? The Real Causes in Perth"
+    primary: wifi keeps dropping out
+    secondary: [laptop wifi disconnecting, internet keeps cutting out, nbn dropping out, wifi dead spots]
+    service: pricing
+    prices: [wifi-dead-spot-diagnosis-fix, nbn-router-setup-optimisation, mesh-wifi-setup-per-node, diagnostic-repair-all-in]
+    photo: a home Wi-Fi router with its lights on
+    why: local NBN angle; home network bookings
+    status: todo
+
+  - slug: windows-10-end-of-support
+    heading: "Windows 10 End of Support: Is Your PC Still Safe to Use?"
+    primary: windows 10 end of support
+    secondary: [is windows 10 still safe, windows 10 no longer supported, upgrade to windows 11, can my pc run windows 11]
+    service: windows-reinstall-perth
+    prices: [windows-11-upgrade, ssd-upgrade-labour-only, upgrade-consultation, pc-to-pc-data-transfer]
+    photo: a laptop showing the Windows desktop or an update screen
+    why: millions of PCs still on Windows 10; upgrade and replacement work
+    status: todo
+
+  - slug: repair-or-replace-laptop
+    heading: "Repair or Replace Your Laptop? How to Decide on the Cost"
+    primary: repair or replace laptop
+    secondary: [is it worth repairing an old laptop, laptop repair worth it, when to replace a laptop, how long do laptops last]
+    service: laptop-repair-perth
+    prices: [diagnostic-repair-all-in, laptop-screen-standard, laptop-battery-replacement, ssd-upgrade-labour-only, used-laptop-revival]
+    photo: a technician assessing an opened laptop on a bench
+    why: decision-stage searcher with a broken laptop in hand
+    status: todo
+
+  - slug: gaming-laptop-overheating
+    heading: "Gaming Laptop Overheating? Why It Throttles and the Fix Cost"
+    primary: gaming laptop overheating
+    secondary: [gaming laptop thermal throttling, gaming laptop fans loud, gaming laptop shutting down in games, repaste gaming laptop]
+    service: gaming-pc-build-perth
+    prices: [gaming-laptop-repaste-clean, overheating-honeywell, diagnostic-repair-all-in]
+    photo: a gaming laptop, ideally opened to show its cooling
+    why: summer; gaming owners spend on performance
+    status: todo
+
+  - slug: gaming-pc-crashing
+    heading: "Gaming PC Crashing in Games? 6 Causes and What They Cost"
+    primary: gaming pc crashing
+    secondary: [pc crashes when gaming, game crashes to desktop, pc shuts down while gaming, gpu crashing]
+    service: gaming-pc-build-perth
+    prices: [cpu-thermal-paste-replacement, gpu-install-driver-setup, pbo-bios-performance-tuning, case-fan-installation-per-fan, diagnostic-repair-all-in]
+    photo: the inside of a gaming PC with its graphics card
+    why: high-value customers, upgrade and tuning work
+    status: todo
+
+  - slug: external-hard-drive-not-recognised
+    heading: "External Hard Drive Not Recognised? What It Means for Your Files"
+    primary: external hard drive not recognised
+    secondary: [external hard drive not showing up, usb drive not detected, external drive clicking, portable drive not working]
+    service: data-recovery-perth
+    prices: [external-drive-usb-recovery, data-recovery-failing-drive, data-recovery-dead-drive]
+    photo: an external hard drive plugged into a laptop
+    why: data at stake, urgent recovery bookings
+    status: todo
+
+  - slug: recover-deleted-files
+    heading: "Deleted Files by Mistake? What Decides If They Come Back"
+    primary: recover deleted files
+    secondary: [deleted photos recovery, emptied recycle bin, accidentally deleted folder, file recovery cost]
+    service: data-recovery-perth
+    prices: [data-recovery-failing-drive, external-drive-usb-recovery, cloud-backup-setup]
+    photo: a person at a laptop looking at an empty folder or files
+    why: panic search; using the machine more lowers the odds, so they book
+    status: todo
+
+  - slug: email-account-hacked
+    heading: "Email Account Hacked? What It Means and What It Costs"
+    primary: email account hacked
+    secondary: [someone hacked my email, email sending spam, locked out of email, password changed without me]
+    service: virus-removal-perth
+    prices: [password-reset-account-recovery, virus-malware-removal, email-setup-outlook-or-gmail]
+    photo: a laptop showing an email inbox
+    why: urgent, account recovery and virus check bookings
+    status: todo
+
+  - slug: ptm7950-vs-thermal-paste
+    heading: "PTM7950 vs Thermal Paste: Is the Honeywell Pad Worth It?"
+    primary: ptm7950 vs thermal paste
+    secondary: [honeywell ptm7950, phase change thermal pad, how often to replace thermal paste, laptop repaste]
+    service: laptop-repair-perth
+    prices: [overheating-standard, overheating-honeywell, gaming-laptop-repaste-clean]
+    photo: thermal paste or a thermal pad on a processor
+    why: growing search; sells the premium Honeywell tier
+    status: todo
+
+  - slug: how-much-ram-do-i-need
+    heading: "How Much RAM Do I Need? When an Upgrade Is Worth It"
+    primary: how much ram do i need
+    secondary: [is 8gb ram enough, ram upgrade worth it, 16gb vs 8gb laptop, laptop memory upgrade]
+    service: computer-upgrades-perth
+    prices: [ram-upgrade-labour-only, ssd-upgrade-labour-only, upgrade-consultation]
+    photo: a RAM stick being fitted into a laptop or motherboard
+    why: upgrade intent; pairs with the SSD guide
+    status: todo
+
+  - slug: dropped-laptop
+    heading: "Dropped Your Laptop? What Usually Breaks and the Repair Cost"
+    primary: dropped laptop
+    secondary: [dropped laptop won't turn on, dropped laptop screen, laptop fell off table, dropped laptop hard drive]
+    service: laptop-repair-perth
+    prices: [laptop-screen-standard, laptop-hinge-repair, data-recovery-failing-drive, diagnostic-repair-all-in]
+    photo: a laptop on the floor after a fall
+    why: accident search, repair booked straight away
+    status: todo
+
+  - slug: laptop-hinge-broken
+    heading: "Broken Laptop Hinge: Why It Gets Worse and What It Costs"
+    primary: laptop hinge broken
+    secondary: [laptop hinge loose, laptop screen wobbly, laptop case cracked at hinge]
+    service: laptop-repair-perth
+    prices: [laptop-hinge-repair, laptop-screen-standard, diagnostic-repair-all-in]
+    photo: a laptop with a damaged hinge or lid
+    why: clear repair, gets dearer if left
+    status: todo
+
+  - slug: printer-offline
+    heading: "Printer Says Offline? Why It Keeps Happening at Home"
+    primary: printer offline
+    secondary: [printer not connecting to wifi, wireless printer not printing, printer offline windows 11]
+    service: pricing
+    prices: [wireless-printer-setup, usb-printer-setup, nbn-router-setup-optimisation]
+    photo: a home printer next to a laptop
+    why: very common home frustration; printer setup bookings
+    status: todo
+
+  - slug: slow-internet-at-home-perth
+    heading: "Slow Internet at Home in Perth? It Is Not Always the NBN"
+    primary: slow internet at home
+    secondary: [nbn slow at night, wifi slow in one room, internet slow on laptop only, nbn speed]
+    service: pricing
+    prices: [nbn-router-setup-optimisation, mesh-wifi-setup-per-node, wifi-dead-spot-diagnosis-fix, full-home-network-setup]
+    photo: a home router or modem
+    why: local angle; home network bookings
+    status: todo
+
+  - slug: buying-a-used-laptop
+    heading: "Buying a Used Laptop? What Goes Wrong and What to Have Checked"
+    primary: buying a used laptop
+    secondary: [second hand laptop, used laptop marketplace, refurbished laptop worth it, used laptop inspection]
+    service: laptop-repair-perth
+    prices: [pre-purchase-used-pc-inspection, used-laptop-revival, ssd-upgrade-labour-only, laptop-battery-replacement]
+    photo: a used laptop being handed over or inspected
+    why: pre-purchase inspection bookings
+    status: todo
+
+  - slug: wipe-laptop-before-selling
+    heading: "Selling an Old Laptop? Why a Reset Is Not Enough"
+    primary: wipe laptop before selling
+    secondary: [factory reset before selling, erase hard drive, delete personal data from laptop, recycle old computer]
+    service: data-recovery-perth
+    prices: [secure-data-wipe-certified-erase, pc-to-pc-data-transfer]
+    photo: a laptop being packed or prepared for sale
+    why: certified wipe bookings, privacy worry
+    status: todo
+
+  - slug: small-business-it-support-cost-perth
+    heading: "What Does IT Support Cost a Small Business in Perth?"
+    primary: small business it support cost
+    secondary: [managed it services cost perth, it support plans, how much does it support cost per month]
+    service: business-it-support
+    prices: [business-it-essential, business-it-business, business-it-premium, on-site-call-out]
+    photo: a small office with staff at computers
+    why: high-value monthly plans
+    status: todo
+
+  - slug: ransomware-small-business
+    heading: "Ransomware and Small Businesses: What It Costs When It Hits"
+    primary: ransomware small business
+    secondary: [ransomware attack australia, business backup, cyber attack small business, files encrypted]
+    service: business-it-support
+    prices: [biz-backup-audit, biz-cyber-training, business-it-business, cloud-backup-setup]
+    photo: a business computer showing a locked or encrypted files warning
+    why: business IT leads
+    status: todo
+
+  - slug: build-or-buy-gaming-pc
+    heading: "Build or Buy a Gaming PC? What You Actually Get for the Money"
+    primary: build or buy gaming pc
+    secondary: [prebuilt vs custom pc, gaming pc build cost perth, should i build my own pc]
+    service: gaming-pc-build-perth
+    prices: [essential-assembly, performance-assembly, elite-assembly]
+    photo: a gaming PC being assembled
+    why: build bookings
+    status: todo
+
+  - slug: laptop-fan-loud
+    heading: "Laptop Fan Loud All the Time? What the Noise Means"
+    primary: laptop fan loud
+    secondary: [laptop fan noise, computer fan always running, laptop fan grinding, fan making noise]
+    service: laptop-repair-perth
+    prices: [overheating-standard, overheating-honeywell, virus-malware-removal, diagnostic-repair-all-in]
+    photo: a close-up of a laptop or computer fan
+    why: noise query, distinct from overheating; links to the overheating guide
+    status: todo
+
+  - slug: computer-beeping-on-startup
+    heading: "Computer Beeping on Startup and Not Booting? What It Means"
+    primary: computer beeping on startup
+    secondary: [pc beeps and won't start, beep codes, motherboard beeping]
+    service: computer-wont-turn-on-perth
+    prices: [ram-upgrade-labour-only, diagnostic-repair-all-in, gpu-install-driver-setup]
+    photo: the inside of a desktop PC with its memory visible
+    why: machine will not start, diagnostic bookings
+    status: todo
+
+  - slug: windows-update-stuck
+    heading: "Windows Update Stuck or Failing? What It Means for Your PC"
+    primary: windows update stuck
+    secondary: [stuck on working on updates, windows update failed, update loop, computer stuck updating]
+    service: windows-reinstall-perth
+    prices: [windows-reinstall-data-backup, data-recovery-failing-drive, diagnostic-repair-all-in]
+    photo: a computer screen showing an update in progress
+    why: stuck machine, reinstall bookings
+    status: todo
+
+  - slug: laptop-touchpad-not-working
+    heading: "Laptop Touchpad Not Working? The Causes and the Cost"
+    primary: laptop touchpad not working
+    secondary: [trackpad not working, touchpad clicking not working, cursor jumping]
+    service: laptop-repair-perth
+    prices: [trackpad-replacement, laptop-battery-replacement, driver-updates-optimisation, diagnostic-repair-all-in]
+    photo: a hand on a laptop touchpad
+    why: clear repair, links to swollen battery guide
+    status: todo
+
+  - slug: ps5-overheating
+    heading: "PS5 or Xbox Overheating and Shutting Off? What It Means"
+    primary: ps5 overheating
+    secondary: [ps5 loud fan, xbox overheating, console shutting off, ps5 dust clean]
+    service: pricing
+    prices: [console-repair-ps5-or-xbox]
+    photo: a games console
+    why: summer; console repair bookings
+    status: todo
+
+  - slug: how-to-back-up-computer
+    heading: "Is Your Computer Backed Up? What Most People Get Wrong"
+    primary: computer backup
+    secondary: [cloud backup, back up photos, onedrive backup, external drive backup]
+    service: data-recovery-perth
+    prices: [cloud-backup-setup, pc-to-pc-data-transfer, data-recovery-failing-drive]
+    photo: an external drive or backup next to a laptop
+    why: backup setup bookings, links to recovery guides
+    status: todo
+
+  # ---- Published before the daily programme (keywords tracked so no new
+  # guide competes with them) ----------------------------------------------
+  - slug: why-is-my-pc-so-slow
+    heading: "Why Is My PC So Slow? The 7 Real Causes"
+    primary: why is my pc so slow
+    secondary: [why is my computer so slow, computer running slow, laptop running slow]
+    service: slow-computer-repair-perth
+    prices: [basic-tune-up, ram-upgrade-labour-only, ssd-upgrade-labour-only]
+    photo: a person frustrated at a slow laptop
+    why: pillar guide for the speed cluster
+    status: done 2026-05-21
+
+  - slug: how-to-tell-if-pc-has-virus
+    heading: "9 Signs Your PC Has a Virus (And What It Costs)"
+    primary: signs your pc has a virus
+    secondary: [how to tell if your pc has a virus, computer virus symptoms, signs of malware]
+    service: virus-removal-perth
+    prices: [virus-malware-removal]
+    photo: a laptop with a security warning on screen
+    why: virus removal bookings
+    status: done 2026-05-10
+
+  - slug: signs-hard-drive-failing
+    heading: "5 Signs Your Hard Drive Is Failing in Perth"
+    primary: signs your hard drive is failing
+    secondary: [hard drive failure symptoms, clicking hard drive, is my hard drive dying]
+    service: data-recovery-perth
+    prices: [data-recovery-failing-drive]
+    photo: an opened hard drive
+    why: data recovery bookings
+    status: done 2026-04-12
+
+  - slug: how-much-does-pc-repair-cost-perth
+    heading: "How Much Does PC Repair Cost in Perth?"
+    primary: how much does pc repair cost
+    secondary: [how much does computer repair cost, hourly vs flat rate computer repair, laptop repair cost]
+    service: pricing
+    prices: [diagnostic-repair-all-in]
+    photo: a technician repairing a laptop
+    why: price-shopping searchers
+    status: done 2026-04-20
+
+  - slug: ssd-upgrade-perth-guide
+    heading: "SSD Upgrade Guide: How Much Faster Is It Really?"
+    primary: is an ssd upgrade worth it
+    secondary: [how much faster is an ssd, ssd vs hard drive speed, laptop ssd upgrade cost]
+    service: computer-upgrades-perth
+    prices: [ssd-upgrade-labour-only]
+    photo: an SSD in its slot
+    why: upgrade bookings
+    status: done 2026-05-05
+
+  - slug: laptop-screen-replacement-physical-repairs
+    heading: "Cracked Laptop Screen: What It Costs and How Urgent It Is"
+    primary: cracked laptop screen repair cost
+    secondary: [is it worth fixing a cracked laptop screen, laptop screen gone black, liquid on laptop screen]
+    service: laptop-screen-repair-perth
+    prices: [laptop-screen-standard]
+    photo: a laptop with a cracked screen
+    why: screen repair bookings
+    status: done 2026-03-16

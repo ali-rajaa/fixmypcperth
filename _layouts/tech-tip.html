@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- comment -%}
-  tech-tip.html   layout for the /tech-tips/<slug> cluster   VERSION 3
+  tech-tip.html   layout for the /tech-tips/<slug> cluster   VERSION 4
 
   Built to match the industry pages (single centred column, the same dark
   on-page form, the same type scale) so the site reads as one design.
@@ -21,6 +21,9 @@ layout: default
     Optional   service_page: slug of the service page that sells this
                job. Linked from the costs section only once its
                service_links entry in _data/suburbs.yml is built: true.
+    Photo      image_alt: what the guide's photo shows, as alt text. The
+               photo itself comes from _tools/tips/photos.json through
+               _tools/tips/render.js (hero, schema crops, share card).
 
   Editorial rule. A guide says what a cause is, why it happens, how urgent
   it is and what it costs. It never helps the reader diagnose their own
@@ -49,6 +52,12 @@ layout: default
 {%- assign _updated = page.updated | default: page.date -%}
 {%- assign _url = site.url | append: "/tech-tips/" | append: page.slug -%}
 {%- capture _desc -%}{% include resolve-prices.html text=page.description %}{%- endcapture -%}
+{%- comment -%} The guide's photo, made by _tools/tips/render.js from the
+  entry in _tools/tips/photos.json. It shows only once the files exist, so a
+  guide without one still builds (and falls back to the shared share card). {%- endcomment -%}
+{%- assign _img = "/assets/img/tech-tips/" | append: page.slug -%}
+{%- assign _imgpath = _img | append: ".webp" -%}
+{%- assign _hero = site.static_files | where: "path", _imgpath | first -%}
 
 <script type="application/ld+json">
 {
@@ -59,7 +68,11 @@ layout: default
   "headline": {{ page.heading | jsonify }},
   "description": {{ _desc | jsonify }},
   "url": "{{ _url }}",
-  "image": { "@type": "ImageObject", "url": "{{ site.url }}/og-tech-tips.png", "width": 1200, "height": 630 },
+  "image": {% if _hero %}[
+    { "@type": "ImageObject", "url": "{{ site.url }}{{ _img }}.webp", "width": 1600, "height": 900{% if page.image_alt %}, "caption": {{ page.image_alt | jsonify }}{% endif %} },
+    { "@type": "ImageObject", "url": "{{ site.url }}{{ _img }}-4x3.webp", "width": 1200, "height": 900 },
+    { "@type": "ImageObject", "url": "{{ site.url }}{{ _img }}-1x1.webp", "width": 1200, "height": 1200 }
+  ]{% else %}{ "@type": "ImageObject", "url": "{{ site.url }}/og-tech-tips.png", "width": 1200, "height": 630 }{% endif %},
   "inLanguage": "en-AU",
   "datePublished": "{{ page.date }}T09:00:00+08:00",
   "dateModified": "{{ _updated }}T09:00:00+08:00",
@@ -112,7 +125,8 @@ layout: default
 
 <article class="tip tip-page">
 
-  <header class="tip-head tip-hero">
+  <header class="tip-head tip-hero{% if _hero %} has-figure{% endif %}">
+    <div class="tip-hero-text">
     <nav class="tip-crumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
@@ -136,6 +150,12 @@ layout: default
       <span>{{ page.read_min }} minute read</span>
       {%- if _R.rating %}<span>Rated {{ _R.rating }} on Google</span>{%- endif %}
     </p>
+    </div>
+    {%- if _hero %}
+    <figure class="tip-figure">
+      <img class="tip-figure-img" src="{{ _img }}.webp" srcset="{{ _img }}-800.webp 800w, {{ _img }}.webp 1600w" sizes="(min-width: 1101px) 440px, (min-width: 821px) 780px, calc(100vw - 2.5rem)" width="1600" height="900" alt="{{ page.image_alt | escape }}" fetchpriority="high" decoding="async">
+    </figure>
+    {%- endif %}
   </header>
 
   {%- comment -%} Contents and urgency key in one box, like the contents
@@ -152,7 +172,7 @@ layout: default
     <dl class="tip-key">
       <div><dt class="tip-lvl-1"><span class="tip-dot tip-lvl-1" aria-hidden="true"></span>Can wait</dt><dd>Annoying rather than risky.</dd></div>
       <div><dt class="tip-lvl-2"><span class="tip-dot tip-lvl-2" aria-hidden="true"></span>Book this week</dt><dd>Gets worse, and dearer, with time.</dd></div>
-      <div><dt class="tip-lvl-3"><span class="tip-dot tip-lvl-3" aria-hidden="true"></span>Stop using it now</dt><dd>Files at risk that can still be saved.</dd></div>
+      <div><dt class="tip-lvl-3"><span class="tip-dot tip-lvl-3" aria-hidden="true"></span>Stop using it now</dt><dd>Files, or your safety, at risk.</dd></div>
     </dl>
   </nav>
 
@@ -187,9 +207,18 @@ layout: default
             <td class="tip-num">{% include price.html key="diagnostic-repair-all-in" %}</td>
           </tr>
           {%- for _c in page.causes %}
-          {%- assign _svc = _S.services | where: "key", _c.price_key | first %}
+          {%- assign _svc = _S.services | where: "key", _c.price_key | first -%}
+          {%- comment -%} A price tier (an options key such as
+            overheating-honeywell) is named "Service, Tier", as on /pricing. {%- endcomment -%}
+          {%- assign _rowname = _svc.name -%}
+          {%- unless _svc -%}
+            {%- for _sp in _S.services -%}{%- if _sp.options -%}
+              {%- assign _sopt = _sp.options | where: "key", _c.price_key | first -%}
+              {%- if _sopt %}{% capture _rowname %}{{ _sp.name }}, {{ _sopt.name }}{% endcapture %}{% endif -%}
+            {%- endif -%}{%- endfor -%}
+          {%- endunless %}
           <tr>
-            <th scope="row">{{ _svc.name | escape }}</th>
+            <th scope="row">{{ _rowname | escape }}</th>
             <td><a href="#{{ _c.id }}">{{ _c.title | escape }}</a></td>
             <td class="tip-num">{% include price.html key=_c.price_key %}</td>
           </tr>
@@ -231,7 +260,8 @@ layout: default
           {%- assign _o = site.data.techtips.posts | where: "slug", _rs | first -%}
           {%- if _o and _o.slug != page.slug and _n < 3 -%}
             {%- assign _n = _n | plus: 1 %}
-        <li><a href="/tech-tips/{{ _o.slug }}"><span class="tip-more-cat">{{ _o.category | escape }}</span><span class="tip-more-title">{{ _o.title | escape }}</span></a></li>
+        {%- assign _oi = "/assets/img/tech-tips/" | append: _o.slug | append: "-800.webp" -%}{%- assign _oif = site.static_files | where: "path", _oi | first %}
+        <li class="tip-more-item"><a class="tip-more-card" href="/tech-tips/{{ _o.slug }}">{% if _oif %}<img class="tip-more-img" src="{{ _oi }}" width="800" height="450" alt="" loading="lazy" decoding="async">{% endif %}<span class="tip-more-text"><span class="tip-more-cat">{{ _o.category | escape }}</span><span class="tip-more-title">{{ _o.title | escape }}</span></span></a></li>
           {%- endif -%}
         {%- endfor -%}
       {%- else -%}
@@ -239,7 +269,8 @@ layout: default
         {%- for _o in _built -%}
           {%- if _o.slug != page.slug and _n < 3 -%}
             {%- assign _n = _n | plus: 1 %}
-        <li><a href="/tech-tips/{{ _o.slug }}"><span class="tip-more-cat">{{ _o.category | escape }}</span><span class="tip-more-title">{{ _o.title | escape }}</span></a></li>
+        {%- assign _oi = "/assets/img/tech-tips/" | append: _o.slug | append: "-800.webp" -%}{%- assign _oif = site.static_files | where: "path", _oi | first %}
+        <li class="tip-more-item"><a class="tip-more-card" href="/tech-tips/{{ _o.slug }}">{% if _oif %}<img class="tip-more-img" src="{{ _oi }}" width="800" height="450" alt="" loading="lazy" decoding="async">{% endif %}<span class="tip-more-text"><span class="tip-more-cat">{{ _o.category | escape }}</span><span class="tip-more-title">{{ _o.title | escape }}</span></span></a></li>
           {%- endif -%}
         {%- endfor -%}
       {%- endif -%}
@@ -247,7 +278,7 @@ layout: default
     {%- if _n > 0 %}
     <section class="tip-more" aria-labelledby="more-h">
       <h2 class="tip-h2" id="more-h">More Tech Tips</h2>
-      <ul>{{ _items }}
+      <ul class="tip-more-list">{{ _items }}
       </ul>
     </section>
     {%- endif %}

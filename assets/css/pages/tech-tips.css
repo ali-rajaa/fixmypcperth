@@ -1,5 +1,8 @@
 /* ==========================================================
-   tech-tips.css   VERSION 4
+   tech-tips.css   VERSION 5
+   v5: photos. The newest guide leads as "Latest guide" with its photo
+   beside it, and every card opens with its guide's photo (.post-card-img)
+   instead of a plain block. Six cards show before Show more.
    Page stylesheet for /tech-tips, the article index.
 
    v4: rebuilt on the house CSS rules, same layout as v3.
@@ -183,12 +186,16 @@ img { max-width: 100%; height: auto; }
 .post-featured {
   grid-column: 1 / -1;
   position: relative; overflow: hidden;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center;
-  padding: 2.25rem 2.5rem; background: var(--ink); border-radius: 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch;
+  background: var(--ink); border-radius: 20px;
   text-decoration: none; -webkit-tap-highlight-color: transparent;
   transition: transform 0.3s var(--ease-settle), background-color 0.2s var(--ease-settle);
 }
-.post-featured::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--teal), var(--wa)); }
+.post-featured::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--teal), var(--wa)); }
+/* With its photo: the photo left, the words right (one column on phones). */
+.post-featured.has-img { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.feat-img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; background: var(--ink2); }
+.feat-body { display: flex; flex-direction: column; justify-content: center; padding: 2.25rem 2.5rem; }
 .post-featured:active { transform: scale(0.985); transition: transform 0.1s var(--ease-press); }
 
 .feat-eyebrow { display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem; font-size: 0.6875rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.09em; text-transform: uppercase; color: #7FA9FF; }
@@ -200,7 +207,7 @@ img { max-width: 100%; height: auto; }
 .feat-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; margin-top: 1.25rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.5; color: rgba(255,255,255,0.75); }
 .feat-cat { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #A9C5FF; }
 .feat-read-btn {
-  position: relative; z-index: 1; flex-shrink: 0;
+  position: relative; z-index: 1; flex-shrink: 0; align-self: flex-start; margin-top: 1.5rem;
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 50px;
   background: var(--blue); color: #fff;
   font-family: var(--body); font-size: 0.9375rem; font-weight: 700; line-height: 1; white-space: nowrap;
@@ -209,14 +216,17 @@ img { max-width: 100%; height: auto; }
 /* ---------- post cards ---------- */
 .post-card {
   position: relative; overflow: hidden;
-  display: flex; flex-direction: column; gap: 0.65rem;
-  padding: 1.5rem; background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px;
+  display: flex; flex-direction: column;
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px;
   text-decoration: none; -webkit-tap-highlight-color: transparent;
   transition: border-color 0.2s var(--ease-settle), transform 0.3s var(--ease-settle), box-shadow 0.3s var(--ease-settle);
 }
-.post-card-accent { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--cat-c, var(--blue)); opacity: 0; transition: opacity 0.2s var(--ease-settle); }
+.post-card-accent { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 3px; background: var(--cat-c, var(--blue)); opacity: 0; transition: opacity 0.2s var(--ease-settle); }
 .post-card:focus-visible .post-card-accent { opacity: 1; }
 .post-card:active { transform: scale(0.985); transition: transform 0.1s var(--ease-press); }
+/* Every card leads with its guide's photo, never a blank block. */
+.post-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--blue-lt); }
+.post-card-body { flex: 1; display: flex; flex-direction: column; gap: 0.65rem; padding: 1.25rem 1.5rem 1.5rem; }
 
 .post-cat { display: inline-block; margin-bottom: 0.5rem; font-size: 0.6875rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cat-c, var(--blue)); }
 .post-title { font-family: var(--display); font-size: 1.05rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
@@ -326,9 +336,12 @@ img { max-width: 100%; height: auto; }
 
   /* Cards, one column */
   .blog-grid { grid-template-columns: minmax(0, 1fr); gap: var(--m-gap-cards); }
-  .post-featured { grid-template-columns: minmax(0, 1fr); gap: var(--m-block); padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
-  .post-card { padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
-  .feat-read-btn { align-self: flex-start; }
+  .post-featured { border-radius: var(--m-card-radius); }
+  .post-featured.has-img { grid-template-columns: minmax(0, 1fr); }
+  .feat-img { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+  .feat-body { padding: var(--m-card-pad); }
+  .post-card { border-radius: var(--m-card-radius); }
+  .post-card-body { padding: var(--m-card-pad); }
 
   /* Headings */
   .page-title { font-size: var(--m-h1); }

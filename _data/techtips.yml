@@ -26,13 +26,28 @@
 meta:
   base: /tech-tips
 # built: true means the page exists at /tech-tips/<slug>. The hub lists
-# every post here whether or not it is built.
+# every post here whether or not it is built, newest first; the newest
+# leads the hub as "Latest guide". New guides go at the top of the list.
+# Each guide's photo is set in _tools/tips/photos.json (see
+# _tools/tips/PLAYBOOK.md).
 #
 # related: the three guides shown under "More Tech Tips" at the foot of
 # this guide, in order. Chosen by topic, not date, so every guide is linked
 # from at least two others (by date the oldest guide was never linked from
 # any). Without it the layout falls back to the three newest guides.
 posts:
+- slug: why-is-my-laptop-overheating
+  title: Why Is My Laptop Overheating? 6 Causes and What They Cost
+  excerpt: The six reasons laptops run hot and cut out, how urgent each one is, and what each fix costs
+    in Perth. The usual fix is a fixed-price clean.
+  category: Speed & Performance
+  date: '2026-12-29'
+  read_min: 8
+  built: true
+  related:
+    - why-is-my-pc-so-slow
+    - how-to-tell-if-pc-has-virus
+    - how-much-does-pc-repair-cost-perth
 - slug: why-is-my-pc-so-slow
   title: Why Is My PC So Slow? The 7 Real Causes
   excerpt: The seven real reasons a PC slows down, how urgent each one is, and what each costs to fix
@@ -40,12 +55,11 @@ posts:
   category: Speed & Performance
   date: '2026-05-21'
   read_min: 7
-  featured: true
   built: true
   related:
+    - why-is-my-laptop-overheating
     - how-to-tell-if-pc-has-virus
     - signs-hard-drive-failing
-    - ssd-upgrade-perth-guide
 - slug: how-to-tell-if-pc-has-virus
   title: 9 Signs Your PC Has a Virus (And What It Costs)
   excerpt: The nine warning signs of an infection, what each one means about how deep it has gone, and
@@ -53,7 +67,6 @@ posts:
   category: Virus & Security
   date: '2026-05-10'
   read_min: 8
-  featured: false
   built: true
   related:
     - why-is-my-pc-so-slow
@@ -66,7 +79,6 @@ posts:
   category: Data Recovery
   date: '2026-04-12'
   read_min: 6
-  featured: false
   built: true
   related:
     - ssd-upgrade-perth-guide
@@ -79,12 +91,11 @@ posts:
   category: Pricing & Advice
   date: '2026-04-20'
   read_min: 7
-  featured: false
   built: true
   related:
     - why-is-my-pc-so-slow
+    - why-is-my-laptop-overheating
     - laptop-screen-replacement-physical-repairs
-    - how-to-tell-if-pc-has-virus
 - slug: ssd-upgrade-perth-guide
   title: 'SSD Upgrade Guide: How Much Faster Is It Really?'
   excerpt: Real before and after numbers on boot times and app loading, which machines are worth upgrading,
@@ -92,7 +103,6 @@ posts:
   category: Upgrades
   date: '2026-05-05'
   read_min: 6
-  featured: false
   built: true
   related:
     - why-is-my-pc-so-slow
@@ -105,7 +115,6 @@ posts:
   category: Repairs
   date: '2026-03-16'
   read_min: 6
-  featured: false
   built: true
   related:
     - how-much-does-pc-repair-cost-perth

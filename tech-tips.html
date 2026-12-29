@@ -25,8 +25,12 @@ description: "Straight answers on slow computers, viruses, failing drives and wh
   it is, which is expected while the cluster is being built out.
 {%- endcomment -%}
 {%- assign posts = site.data.techtips.posts | sort: "date" | reverse -%}
-{%- assign featured = posts | where: "featured", true | first -%}
-{%- unless featured %}{% assign featured = posts | first %}{% endunless -%}
+{%- comment -%} The newest guide leads the page as "Latest guide" (a new
+  guide goes up most days, so the hub always opens on fresh work). Every
+  card shows its guide's photo, from assets/img/tech-tips/<slug>-800.webp,
+  made by _tools/tips/render.js. {%- endcomment -%}
+{%- assign featured = posts | first -%}
+{%- assign _imgdir = "/assets/img/tech-tips/" -%}
 {%- comment -%} "Updated" is the newest update across the guides, read from
   each guide's own front matter (updated, else date), so it moves when a
   guide is revised, not only when a new one is published. {%- endcomment -%}
@@ -67,6 +71,10 @@ description: "Straight answers on slow computers, viruses, failing drives and wh
       "description": {{ p.excerpt | jsonify }},
       "url": "{{ site.url }}/tech-tips/{{ p.slug }}",
       "datePublished": "{{ p.date }}",
+      {%- assign _bpi = _imgdir | append: p.slug | append: ".webp" -%}{%- assign _bpf = site.static_files | where: "path", _bpi | first -%}
+      {%- if _bpf %}
+      "image": "{{ site.url }}{{ _bpi }}",
+      {%- endif %}
       "articleSection": {{ p.category | jsonify }},
       "author": { "@type": "Organization", "name": "FixMyPC Perth" },
       "publisher": { "@id": "{{ site.url }}/#business" }
@@ -185,9 +193,13 @@ description: "Straight answers on slow computers, viruses, failing drives and wh
   <div class="blog-section">
     <div class="blog-grid" id="blog-grid">
 
-      <a href="/tech-tips/{{ featured.slug }}" class="post-featured">
-        <div>
-          <div class="feat-eyebrow">Featured guide</div>
+      {%- assign _fi = _imgdir | append: featured.slug -%}{%- assign _fip = _fi | append: "-800.webp" -%}{%- assign _fif = site.static_files | where: "path", _fip | first %}
+      <a href="/tech-tips/{{ featured.slug }}" class="post-featured{% if _fif %} has-img{% endif %}">
+        {%- if _fif %}
+        <img class="feat-img" src="{{ _fi }}-800.webp" srcset="{{ _fi }}-800.webp 800w, {{ _fi }}.webp 1600w" sizes="(max-width: 720px) calc(100vw - 2.5rem), 580px" width="800" height="450" alt="" decoding="async">
+        {%- endif %}
+        <div class="feat-body">
+          <div class="feat-eyebrow">Latest guide</div>
           <div class="feat-title">{{ featured.title | escape }}</div>
           <div class="feat-excerpt">{{ featured.excerpt | escape }}</div>
           <div class="feat-meta">
@@ -196,8 +208,8 @@ description: "Straight answers on slow computers, viruses, failing drives and wh
             <span aria-hidden="true">&middot;</span>
             <span>{{ featured.read_min }} min read</span>
           </div>
+          <div class="feat-read-btn">Read the guide</div>
         </div>
-        <div class="feat-read-btn">Read the guide</div>
       </a>
 
       {%- assign shown = 0 -%}
@@ -210,8 +222,13 @@ description: "Straight answers on slow computers, viruses, failing drives and wh
       {%- if p.category contains "Data" %}{% assign cc = "cat-data" %}{% endif -%}
       {%- if p.category contains "Upgrade" %}{% assign cc = "cat-upgrades" %}{% endif -%}
       {%- if p.category contains "Pricing" %}{% assign cc = "cat-pricing" %}{% endif -%}
-      <a href="/tech-tips/{{ p.slug }}" class="post-card {{ cc }}{% if shown > 3 %} tt-extra{% endif %}"{% if shown > 3 %} hidden{% endif %}>
+      {%- assign _pi = _imgdir | append: p.slug | append: "-800.webp" -%}{%- assign _pif = site.static_files | where: "path", _pi | first %}
+      <a href="/tech-tips/{{ p.slug }}" class="post-card {{ cc }}{% if shown > 6 %} tt-extra{% endif %}"{% if shown > 6 %} hidden{% endif %}>
         <div class="post-card-accent" aria-hidden="true"></div>
+        {%- if _pif %}
+        <img class="post-card-img" src="{{ _pi }}" width="800" height="450" alt="" loading="lazy" decoding="async">
+        {%- endif %}
+        <div class="post-card-body">
         <span class="post-cat">{{ p.category | escape }}</span>
         <div class="post-title">{{ p.title | escape }}</div>
         <div class="post-excerpt">{{ p.excerpt | escape }}</div>
@@ -222,13 +239,14 @@ description: "Straight answers on slow computers, viruses, failing drives and wh
           </span>
           <span class="post-read-more">Read the guide</span>
         </div>
+        </div>
       </a>
       {%- endunless %}
       {%- endfor %}
 
     </div>
 
-    {%- assign extra = posts | size | minus: 4 -%}
+    {%- assign extra = posts | size | minus: 7 -%}
     {%- if extra > 0 %}
     <div class="tt-show-wrap">
       <button type="button" class="tt-show-btn" id="ttShowMore" aria-expanded="false" aria-controls="blog-grid">

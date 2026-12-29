@@ -13,13 +13,16 @@ permalink: /sitemap.xml
   runs. Without that file (a local build) it falls back to the page's
   `updated` or `date`, and otherwise leaves lastmod out, rather than
   stamping every page with the build date, which tells Google nothing.
+
+  Each Tech Tips guide also lists its photo (image sitemap extension), so
+  Google Images finds the photos made by _tools/tips/render.js.
 {%- endcomment -%}
 {%- include site-pages.html -%}
 {%- assign _groups = "Main pages|Repair services|Business IT support|Suburbs|Tech Tips|Legal and site|Other" | split: "|" -%}
 {%- capture _nl %}
 {% endcapture -%}
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 {%- for _gname in _groups -%}
   {%- case forloop.index -%}
     {%- when 1 -%}{%- assign _g = _sm_main -%}
@@ -41,6 +44,13 @@ permalink: /sitemap.xml
     <loc>{{ site.url }}{{ _u }}</loc>
     {%- if _mod %}
     <lastmod>{{ _mod | date: "%Y-%m-%d" }}</lastmod>
+    {%- endif %}
+    {%- if _p.layout == "tech-tip" -%}
+    {%- assign _ti = "/assets/img/tech-tips/" | append: _p.slug | append: ".webp" -%}
+    {%- assign _tif = site.static_files | where: "path", _ti | first -%}
+    {%- if _tif %}
+    <image:image><image:loc>{{ site.url }}{{ _ti }}</image:loc></image:image>
+    {%- endif -%}
     {%- endif %}
   </url>
   {%- endfor -%}

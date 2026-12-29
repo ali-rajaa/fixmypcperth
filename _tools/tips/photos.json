@@ -1,0 +1,66 @@
+{
+  "_about": "One entry per Tech Tips guide. pexels: the photo id from its pexels.com/photo/<name>-<id>/ address. page: that address. shows: what the photo actually shows, which must be the guide's own subject (a cracked screen for the screen guide, an open drive for the drive guide), never a loosely related stock shot. focus: the point to keep in every crop, as [x, y] from 0 to 1. Render with: node _tools/tips/render.js <slug>",
+  "why-is-my-pc-so-slow": {
+    "pexels": 27177837,
+    "page": "https://www.pexels.com/photo/frustrated-woman-looking-at-laptop-screen-indoors-27177837/",
+    "shows": "A woman at a kitchen table, frustrated at her laptop",
+    "focus": [
+      0.48,
+      0.38
+    ]
+  },
+  "how-to-tell-if-pc-has-virus": {
+    "pexels": 5483248,
+    "page": "https://www.pexels.com/photo/laptop-in-close-up-shot-5483248/",
+    "shows": "A laptop with a cyber security warning in red on its screen",
+    "focus": [
+      0.4,
+      0.5
+    ]
+  },
+  "signs-hard-drive-failing": {
+    "pexels": 7370679,
+    "page": "https://www.pexels.com/photo/close-up-of-a-computer-drive-7370679/",
+    "shows": "An opened hard drive: the platters, spindle and read arm",
+    "focus": [
+      0.55,
+      0.45
+    ]
+  },
+  "how-much-does-pc-repair-cost-perth": {
+    "pexels": 7639373,
+    "page": "https://www.pexels.com/photo/hand-with-screwdriver-fixing-motherboard-7639373/",
+    "shows": "A technician's hand with a screwdriver repairing an opened laptop",
+    "focus": [
+      0.55,
+      0.55
+    ]
+  },
+  "ssd-upgrade-perth-guide": {
+    "pexels": 35984425,
+    "page": "https://www.pexels.com/photo/close-up-of-lexar-nvme-ssd-on-circuit-board-35984425/",
+    "shows": "An NVMe SSD fitted in its slot on a circuit board",
+    "focus": [
+      0.42,
+      0.45
+    ]
+  },
+  "laptop-screen-replacement-physical-repairs": {
+    "pexels": 28379996,
+    "page": "https://www.pexels.com/photo/a-person-is-using-a-laptop-with-a-broken-screen-28379996/",
+    "shows": "A laptop with a cracked, glitching screen on a desk",
+    "focus": [
+      0.45,
+      0.4
+    ]
+  },
+  "why-is-my-laptop-overheating": {
+    "pexels": 34514242,
+    "page": "https://www.pexels.com/photo/laptop-repair-and-maintenance-in-progress-34514242/",
+    "shows": "An opened laptop on a repair mat, its cooling fan and copper heat pipe in view",
+    "focus": [
+      0.55,
+      0.5
+    ]
+  }
+}

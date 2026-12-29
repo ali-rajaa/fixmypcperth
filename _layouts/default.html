@@ -44,8 +44,9 @@
   gets the large image. A page can name its own with "image:" (and
   "image_alt:") in front matter: the nine service pages, pricing and
   business IT do, from /assets/og/. Suburb pages share one card, so adding a
-  suburb never needs an image. The Tech Tips hub and every guide share a
-  second, which is also the BlogPosting image in the guide schema. Anything
+  suburb never needs an image. The Tech Tips hub shares a second; each
+  guide uses its own photo card (assets/img/tech-tips/<slug>-og.jpg) once
+  _tools/tips/render.js has made it, and the shared one until then. Anything
   else falls back to the default card. To make a new card, copy the style
   of the existing ones at 1200x630. {%- endcomment -%}
   {%- if page.image -%}
@@ -58,6 +59,16 @@
   {%- elsif page.layout == "tech-tip" or page.css == "tech-tips" -%}
     {%- assign _og_img = "/og-tech-tips.png" -%}
     {%- assign _og_alt = "FixMyPC Perth Tech Tips: computer and laptop repair guides, based in Canning Vale" -%}
+    {%- comment -%} A guide with its own photo has its own card too, made by
+      _tools/tips/render.js; until it exists the shared card stands in. {%- endcomment -%}
+    {%- if page.layout == "tech-tip" -%}
+      {%- assign _tip_og = "/assets/img/tech-tips/" | append: page.slug | append: "-og.jpg" -%}
+      {%- assign _tip_og_f = site.static_files | where: "path", _tip_og | first -%}
+      {%- if _tip_og_f -%}
+        {%- assign _og_img = _tip_og -%}
+        {%- capture _og_alt %}FixMyPC Perth Tech Tips: {{ page.heading }}{% endcapture -%}
+      {%- endif -%}
+    {%- endif -%}
   {%- else -%}
     {%- assign _og_img = "/assets/og/default.png" -%}
     {%- assign _og_alt = "FixMyPC Perth: computer and laptop repairs, based in Canning Vale" -%}

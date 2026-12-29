@@ -1238,6 +1238,19 @@ Every page scanned with axe-core (WCAG 2.2 AA plus best practice) at
 
 ## Tech Tips rules
 
+**Daily guides (owner, December 2026):** one new guide a day, each built
+around a real search term from `_tools/tips/topics.yml`, each with its own
+Pexels photo of the guide's exact subject (owner: photos must show the
+relevant thing, never a loose stock shot). The whole procedure is
+`_tools/tips/PLAYBOOK.md`; `_tools/tips/check.py` must pass before a push.
+Photos are recorded in `_tools/tips/photos.json` and rendered by
+`_tools/tips/render.js` into `assets/img/tech-tips/` (hero 16:9, hub card,
+4:3 and 1:1 for the BlogPosting schema, and a 1200x630 share card with the
+title). The guide layout shows the hero beside the headline from 1101px,
+the hub opens on the newest guide as "Latest guide" and every card shows
+its photo. The sitemap lists each guide's photo. images.pexels.com is
+allowed on the Default cloud environment for this.
+
 - Guides say what a symptom **means**, how urgent it is, and what it costs.
   **Never how to fix it.** No steps, no downloads, no settings to change.
   The live `/blog` versions break this and are rewritten, not ported.
