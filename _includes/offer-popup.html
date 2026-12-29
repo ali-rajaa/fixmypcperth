@@ -34,7 +34,7 @@
 <div class="op" id="offerPop" role="dialog" aria-modal="true" aria-labelledby="opTitle" aria-describedby="opDesc" hidden>
   <button type="button" class="op-close" id="opClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="op-side">
-    <p class="op-amt">{{ _op_amt }}<span class="op-amt-off">off</span></p>
+    <p class="op-amt"><span class="op-amt-num">{{ _op_amt_t | strip }}</span> <span class="op-amt-off">off</span></p>
     <p class="op-side-sub">your first repair with us</p>
     <ul class="op-points">
       <li class="op-point">{{ _op_tk }}<span>A fixed price before we start</span></li>
@@ -64,7 +64,7 @@
           </div>
           <div class="op-field">
             <label class="op-label" for="opPhone">Mobile number</label>
-            <input class="op-input" id="opPhone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="opPhoneErr">
+            <input class="op-input" id="opPhone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04XX XXX XXX" required aria-describedby="opPhoneErr">
             <p class="op-field-err" id="opPhoneErr" hidden>Please add a number we can message you on.</p>
           </div>
         </div>

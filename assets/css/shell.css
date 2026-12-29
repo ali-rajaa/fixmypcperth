@@ -499,9 +499,10 @@ html.op-open { overflow:hidden; }
 @media (hover: hover) { .op-close:hover { background:#E2E8F0; border-color:#CBD5E1; } }
 .op-close:focus-visible { outline:2px solid #1560FF; outline-offset:2px; }
 .op-side { display:flex; flex-direction:column; justify-content:center; padding:40px 32px; background:linear-gradient(160deg, #1560FF, #0A3ACC); color:#FFFFFF; }
-.op-amt { margin:0; font-family:'Sora', 'Sora Fallback', sans-serif; font-size:4.75rem; font-weight:800; line-height:1; letter-spacing:-0.04em; }
-.op-amt-off { display:block; margin-top:4px; font-size:1.75rem; letter-spacing:-0.02em; }
-.op-side-sub { margin:8px 0 28px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:1.0625rem; font-weight:600; color:rgba(255,255,255,0.92); }
+.op-amt { display:flex; align-items:baseline; gap:10px; margin:0; font-family:'Sora', 'Sora Fallback', sans-serif; font-weight:800; line-height:1; white-space:nowrap; }
+.op-amt-num { font-size:4.5rem; letter-spacing:-0.045em; }
+.op-amt-off { font-size:2.25rem; letter-spacing:-0.03em; }
+.op-side-sub { margin:10px 0 28px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:1.0625rem; font-weight:600; color:rgba(255,255,255,0.92); }
 .op-points { display:flex; flex-direction:column; gap:12px; margin:0; padding:0; list-style:none; }
 .op-point { display:flex; align-items:flex-start; gap:10px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:0.9375rem; line-height:1.45; color:#FFFFFF; }
 .op-tick { flex:0 0 18px; width:18px; height:18px; margin-top:2px; color:#FFFFFF; }
