@@ -493,7 +493,9 @@ button.is-sent, button.is-sent:disabled { opacity:1; cursor:default; transform:n
 .op { position:fixed; z-index:10011; top:50%; left:50%; transform:translate(-50%,-50%); width:min(820px, calc(100vw - 48px)); max-height:calc(100vh - 48px); overflow:auto; display:grid; grid-template-columns:290px minmax(0,1fr); background:#FFFFFF; border-radius:22px; box-shadow:0 40px 90px -30px rgba(15,23,42,0.6); animation:op-in 0.35s cubic-bezier(0.16,1,0.3,1) both; }
 .op[hidden], .op-scrim[hidden] { display:none; }
 @keyframes op-in { from { opacity:0; transform:translate(-50%,-47%) scale(0.98); } }
-html.op-open { overflow:hidden; }
+/* The scrollbar's space is kept while the page is locked, so nothing
+   behind the pop-up jumps sideways on Windows. */
+html.op-open { overflow:hidden; scrollbar-gutter:stable; }
 .op-close { position:absolute; top:14px; right:14px; z-index:1; display:flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; background:#F1F5F9; border:1.5px solid #E2E8F0; border-radius:10px; color:#0F172A; cursor:pointer; transition:background 0.15s, border-color 0.15s; }
 .op-close > svg { width:18px; height:18px; }
 @media (hover: hover) { .op-close:hover { background:#E2E8F0; border-color:#CBD5E1; } }
