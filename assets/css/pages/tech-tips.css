@@ -1,5 +1,8 @@
 /* ==========================================================
-   tech-tips.css   VERSION 5
+   tech-tips.css   VERSION 6
+   v6: topic filter buttons above the guides (.tt-chip, a swipeable row
+   on phones); on phones the hero photo steps aside and every guide after
+   the newest is a compact row (photo, topic, title, date).
    v5: photos. The newest guide leads as "Latest guide" with its photo
    beside it, and every card opens with its guide's photo (.post-card-img)
    instead of a plain block. Six cards show before Show more.
@@ -181,6 +184,15 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- article grid ---------- */
 .blog-section { padding: 3rem 2rem 3.5rem; }
+/* ---------- topic filter: one button per category, above the guides ---------- */
+.tt-chips { max-width: 1136px; margin: 0 auto 1.5rem; display: flex; flex-wrap: wrap; gap: 8px; }
+.tt-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 50px; font-family: var(--body); font-size: 0.875rem; font-weight: 600; line-height: 1; color: var(--ink2); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+.tt-chip-n { font-weight: 500; color: var(--muted); }
+.tt-chip.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tt-chip.is-on .tt-chip-n { color: rgba(255,255,255,0.72); }
+.tt-chip:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.tt-chip-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.post-featured[hidden] { display: none; }
 .blog-grid { max-width: 1136px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
 .post-card[hidden] { display: none; }
 
@@ -227,7 +239,7 @@ img { max-width: 100%; height: auto; }
 .post-card:focus-visible .post-card-accent { opacity: 1; }
 .post-card:active { transform: scale(0.985); transition: transform 0.1s var(--ease-press); }
 /* Every card leads with its guide's photo, never a blank block. */
-.post-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--blue-lt); }
+.post-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .post-card-body { flex: 1; display: flex; flex-direction: column; gap: 0.65rem; padding: 1.25rem 1.5rem 1.5rem; }
 
 .post-cat { display: inline-block; margin-bottom: 0.5rem; font-size: 0.6875rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cat-c, var(--blue)); }
@@ -283,6 +295,8 @@ img { max-width: 100%; height: auto; }
   .post-card:hover { border-color: var(--cat-c, var(--blue)); }
   .post-card:hover .post-card-accent { opacity: 1; }
   .tt-show-btn:hover { background: var(--bg2); border-color: var(--blue); color: var(--blue); }
+  .tt-chip:hover { border-color: var(--blue); color: var(--blue); }
+  .tt-chip.is-on:hover { color: #fff; }
   .cta-wa-link:hover { color: var(--wa-deep); text-decoration-color: currentColor; }
   .cta-call-link:hover { color: var(--blue-dk); text-decoration-color: currentColor; }
 }
@@ -330,14 +344,28 @@ img { max-width: 100%; height: auto; }
   .tip-crumbs { margin-bottom: 24px; }
   .tip-crumbs li:where(:not([class])):last-child { display: none; }
 
-  /* Cards, one column */
-  .blog-grid { grid-template-columns: minmax(0, 1fr); gap: var(--m-gap-cards); }
-  .post-featured { border-radius: var(--m-card-radius); }
+  /* Topic filter: one swipeable row, the first button on the 20px margin */
+  .tt-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--m-gutter)) var(--m-block); padding: 0 var(--m-gutter) 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tt-chips::-webkit-scrollbar { display: none; }
+  .tt-chip { flex: 0 0 auto; min-height: 44px; }
+
+  /* The hero photo steps aside on phones so the guides come sooner */
+  .tt-hero-art { display: none; }
+
+  /* Cards, one column. The newest guide keeps its big card; the rest
+     are compact rows (photo, topic, title, date) so more fit on screen. */
+  .blog-grid { grid-template-columns: minmax(0, 1fr); gap: var(--m-gap-rows); }
+  .post-featured { margin-bottom: 6px; border-radius: var(--m-card-radius); }
   .post-featured.has-img { grid-template-columns: minmax(0, 1fr); }
   .feat-img { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
   .feat-body { padding: var(--m-card-pad); }
-  .post-card { border-radius: var(--m-card-radius); }
-  .post-card-body { padding: var(--m-card-pad); }
+  .post-card { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--m-card-radius); }
+  .post-card-img { flex: 0 0 92px; width: 92px; aspect-ratio: 1 / 1; border-radius: 10px; }
+  .post-card-body { flex: 1; min-width: 0; gap: 4px; padding: 0; }
+  .post-cat { margin-bottom: 0; }
+  .post-excerpt { display: none; }
+  .post-footer { margin-top: 2px; padding-top: 0; border-top: 0; }
+  .post-read-more { display: none; }
 
   /* Headings */
   .page-title { font-size: var(--m-h1); }
@@ -348,7 +376,6 @@ img { max-width: 100%; height: auto; }
   .page-sub, .cta-bar-text { font-size: var(--m-text); }
   .hero-stats { gap: 0.35rem 1rem; }
   .hero-stats .dot { display: none; }
-  .post-read-more { font-size: var(--m-text-min); }
 
   /* Buttons: full width */
   .tt-hero-cta > .btn-blue, .tt-hero-cta > .btn-outline, .cta-btns > .btn-blue, .cta-btns > .btn-outline { width: 100%; }

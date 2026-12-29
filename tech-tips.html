@@ -155,10 +155,23 @@ description: "Straight answers on slow computers, viruses, failing drives and wh
 
   <!-- ══════════════ ARTICLES ══════════════ -->
   <div class="blog-section">
+    {%- comment -%} Topic filter (owner, December 2026): one button per
+      category, with its count, in the gap above the guides. It filters
+      the cards in place; without JavaScript every guide is still listed
+      and linked below. A swipeable row on phones. {%- endcomment -%}
+    {%- assign _cats = posts | map: "category" | uniq %}
+    <div class="tt-chips" id="ttCats" role="group" aria-label="Show guides by topic">
+      <button type="button" class="tt-chip is-on" data-cat="all" aria-pressed="true">All guides <span class="tt-chip-n">{{ posts.size }}</span></button>
+      {%- for _c in _cats %}
+      {%- assign _cn = posts | where: "category", _c | size %}
+      <button type="button" class="tt-chip" data-cat="{{ _c | slugify }}" aria-pressed="false">{{ _c | escape }} <span class="tt-chip-n">{{ _cn }}</span></button>
+      {%- endfor %}
+    </div>
+    <p class="tt-chip-status" id="ttCatStatus" aria-live="polite"></p>
     <div class="blog-grid" id="blog-grid">
 
       {%- assign _fi = _imgdir | append: featured.slug -%}{%- assign _fip = _fi | append: "-800.webp" -%}{%- assign _fif = site.static_files | where: "path", _fip | first %}
-      <a href="/tech-tips/{{ featured.slug }}" class="post-featured{% if _fif %} has-img{% endif %}">
+      <a href="/tech-tips/{{ featured.slug }}" class="post-featured{% if _fif %} has-img{% endif %}" data-cat="{{ featured.category | slugify }}">
         {%- if _fif %}
         <img class="feat-img" src="{{ _fi }}-800.webp" srcset="{{ _fi }}-800.webp 800w, {{ _fi }}.webp 1600w" sizes="(max-width: 720px) calc(100vw - 2.5rem), 580px" width="800" height="450" alt="" decoding="async">
         {%- endif %}
@@ -187,7 +200,7 @@ description: "Straight answers on slow computers, viruses, failing drives and wh
       {%- if p.category contains "Upgrade" %}{% assign cc = "cat-upgrades" %}{% endif -%}
       {%- if p.category contains "Pricing" %}{% assign cc = "cat-pricing" %}{% endif -%}
       {%- assign _pi = _imgdir | append: p.slug | append: "-800.webp" -%}{%- assign _pif = site.static_files | where: "path", _pi | first %}
-      <a href="/tech-tips/{{ p.slug }}" class="post-card {{ cc }}{% if shown > 6 %} tt-extra{% endif %}"{% if shown > 6 %} hidden{% endif %}>
+      <a href="/tech-tips/{{ p.slug }}" class="post-card {{ cc }}{% if shown > 6 %} tt-extra{% endif %}" data-cat="{{ p.category | slugify }}"{% if shown > 6 %} hidden{% endif %}>
         <div class="post-card-accent" aria-hidden="true"></div>
         {%- if _pif %}
         <img class="post-card-img" src="{{ _pi }}" width="800" height="450" alt="" loading="lazy" decoding="async">
@@ -257,6 +270,26 @@ description: "Straight answers on slow computers, viruses, failing drives and wh
       if (open) document.getElementById('blog-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
+
+  /* Topic filter: a topic shows every guide in it (Show more steps
+     aside); All guides puts the page back as it was. */
+  var cats = [].slice.call(document.querySelectorAll('.tt-chip'));
+  var cards = [].slice.call(document.querySelectorAll('#blog-grid > [data-cat]'));
+  var showWrap = document.querySelector('.tt-show-wrap');
+  var status = document.getElementById('ttCatStatus');
+  cats.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var c = chip.getAttribute('data-cat'), n = 0;
+      cats.forEach(function (x) { var on = x === chip; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+      var moreOpen = btn && btn.getAttribute('aria-expanded') === 'true';
+      cards.forEach(function (el) {
+        var hide = c === 'all' ? (el.classList.contains('tt-extra') && !moreOpen) : el.getAttribute('data-cat') !== c;
+        el.hidden = hide; if (!hide) n++;
+      });
+      if (showWrap) showWrap.hidden = c !== 'all';
+      if (status) status.textContent = c === 'all' ? '' : 'Showing ' + n + ' guide' + (n === 1 ? '' : 's') + ' on ' + chip.firstChild.textContent.trim();
+    });
+  });
 
   var t = document.getElementById('ttCopyToggle');
   var copy = document.getElementById('ttMoreCopy');

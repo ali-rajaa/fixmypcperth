@@ -1271,6 +1271,9 @@ always why to bring it to us (`diy_risk` paragraph plus the "Why bring it
 to us" box); the page runs causes, More Tech Tips, Why bring it to us,
 costs, the quote request, and the FAQ last. `topics.yml` holds the next
 100 days, spread across everything we sell, no type two days running.
+Hub on phones (owner): topic filter chips (.tt-chip) in the gap above the
+guides, the hero photo hidden, and every guide after the newest shown as a
+compact row. The chips filter in place; every guide stays a real link.
 
 - Guides say what a symptom **means**, how urgent it is, and what it costs.
   **Never how to fix it.** No steps, no downloads, no settings to change.
