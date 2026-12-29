@@ -3,6 +3,8 @@
    v5: photos. The newest guide leads as "Latest guide" with its photo
    beside it, and every card opens with its guide's photo (.post-card-img)
    instead of a plain block. Six cards show before Show more.
+   The hero drawing is replaced by a photo (.tt-hero-img, from the _hub
+   entry in _tools/tips/photos.json); on phones it sits under the intro.
    Page stylesheet for /tech-tips, the article index.
 
    v4: rebuilt on the house CSS rules, same layout as v3.
@@ -13,7 +15,7 @@
      48px tall. Tracking is in em throughout.
    - No element selectors inside a class scope: the hero stats and
      the closing text carry their own classes, icons are reached with
-     a child combinator (".tt-hero-art > svg").
+     a child combinator.
    - One definition per selector per media context: the two phone
      blocks (720px) are folded into the MOBILE STANDARD block, which
      stays last in the file.
@@ -151,7 +153,7 @@ img { max-width: 100%; height: auto; }
 
 /* Hero visual: inline SVG so there is no image request and nothing to lazy-load. */
 .tt-hero-art { display: flex; justify-content: center; align-items: center; }
-.tt-hero-art > svg { width: 100%; max-width: 330px; height: auto; }
+.tt-hero-img { display: block; width: 100%; max-width: 460px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; box-shadow: 0 22px 48px -24px rgba(15, 23, 42, 0.5); }
 
 /* ==========================================================
    Buttons: 15px, 700, 48px tall, the normal rounded shape.
@@ -288,8 +290,7 @@ img { max-width: 100%; height: auto; }
 /* ---------- tablet ---------- */
 @media (max-width: 880px) {
   .tt-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .tt-hero-art { order: -1; }
-  .tt-hero-art > svg { max-width: 220px; }
+  .tt-hero-img { max-width: none; aspect-ratio: 16 / 9; }
 }
 
 /* ---------- user preferences ---------- */
@@ -306,11 +307,6 @@ img { max-width: 100%; height: auto; }
   .tt-show-btn { border-color: #0A3ACC; }
   .cta-wa-link { color: #14532D; text-decoration-color: currentColor; }
   .cta-call-link { color: #0A3ACC; text-decoration-color: currentColor; }
-}
-/* The hero illustration is decorative. Reduced motion leaves it alone, but
-   forced-colors strips its thin strokes, so give it a floor. */
-@media (forced-colors: active) {
-  .tt-hero-art > svg { forced-color-adjust: none; }
 }
 
 /* ==========================================================

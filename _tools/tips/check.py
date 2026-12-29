@@ -43,7 +43,7 @@ DIY_FAIL = ['do it yourself', 'yourself at home', 'step-by-step', 'step by step'
 DIY = ['step 1', 'step one', 'click ', 'download', 'settings app', 'control panel', 'task manager',
        'device manager', 'command prompt', 'unscrew', 'press and hold', 'go to settings', 'run a scan',
        'open the case', 'try restarting', 'you can fix', 'fix it yourself', 'how to fix', 'regedit',
-       'safe mode', 'bios setting']
+       'safe mode', 'bios setting', 'yourself', 'myself', 'that can work', 'sometimes it works']
 CATEGORIES = ['Speed & Performance', 'Virus & Security', 'Data Recovery', 'Pricing & Advice', 'Upgrades',
               'Repairs', 'Home Network', 'Gaming', 'Business IT']
 URGENCY = {'can-wait', 'book-this-week', 'stop-now'}
@@ -193,23 +193,42 @@ def check(slug, ctx):
         W(f'read_min is {fm.get("read_min")}, the text reads in about {rm}')
 
     # ---- keyword placement --------------------------------------------------
+    # Where the primary keyword must appear, the way Google reads a page:
+    # the title tag, the H1, the meta description and the first sentence
+    # (the short answer opens the page). Close variants (secondary) should
+    # run through the causes and FAQs, an FAQ should ask a question people
+    # really search, and the exact phrase must not be stuffed in.
     topic = next((t for t in ctx['topics'] if t['slug'] == slug), None)
     if topic:
+        STOP = ('a', 'an', 'the', 'my', 'is', 'to', 'of', 'on', 'i', 'do', 'in', 'your', 'it', 'and', 'for', 'but')
+        def stems(phrase):
+            return [w[:max(4, len(w) - 3)] for w in re.findall(r"[a-z0-9']+", phrase.lower()) if w not in STOP]
+        def has(text, phrase):
+            t = str(text).lower()
+            return all(re.search(r'\b' + re.escape(st), t) for st in stems(phrase))
         prim = topic['primary'].lower()
-        pw = [w for w in re.findall(r"[a-z0-9']+", prim) if w not in ('a', 'the', 'my', 'is', 'to', 'of', 'on', 'i', 'do', 'in', 'your')]
-        def has(t):
-            # Each keyword word, by its stem ("overheating" matches "overheats").
-            t = t.lower()
-            return all(re.search(r'\b' + re.escape(w[:max(4, len(w) - 3)]), t) for w in pw)
-        for name, val in (('title', title), ('heading', heading), ('short_answer', fm.get('short_answer', '')), ('description', desc)):
-            (O if has(val) else W)(f'primary keyword "{prim}" {"in" if has(val) else "NOT in"} {name}')
+        sa = str(fm.get('short_answer', ''))
+        first = re.split(r'(?<=[.?!])\s', sa, maxsplit=1)[0]
+        for name, val in (('title', title), ('heading', heading), ('description', desc), ('first sentence', first)):
+            (O if has(val, prim) else STRICT)(f'primary keyword "{prim}" {"in" if has(val, prim) else "NOT in"} the {name}')
+        alltext = ' '.join([str(c.get('title', '')) + ' ' + str(c.get('text', '')) for c in causes] +
+                           [str(f.get('q', '')) + ' ' + str(f.get('a', '')) for f in faqs])
+        sec = topic.get('secondary') or []
+        used = [x for x in sec if has(alltext, x)]
+        need = min(2, len(sec))
+        (O if len(used) >= need else STRICT)(f'{len(used)} of {len(sec)} secondary keywords used in the causes and FAQs {used}; use at least {need}')
+        if not any(has(f.get('q', ''), k) for f in faqs for k in [prim] + sec):
+            W('no FAQ question uses the primary or a secondary keyword; ask at least one the way people search it')
+        n_exact = (title + heading + desc + sa + alltext).lower().count(prim)
+        if n_exact > 10:
+            W(f'the exact phrase "{prim}" appears {n_exact} times; that reads as stuffing, vary the wording')
         if not str(topic.get('status', '')).startswith('done'):
             W('topics.yml still says todo for this guide; set status: done YYYY-MM-DD')
         others = [t for t in ctx['topics'] if t['slug'] != slug and t['primary'].lower() == prim]
         if others:
             F(f'primary keyword also used by {[t["slug"] for t in others]}')
     else:
-        W('no entry in _tools/tips/topics.yml; add one (with status done) so the keyword is tracked')
+        STRICT('no entry in _tools/tips/topics.yml; every guide needs its keywords recorded there')
 
     # ---- wording rules ------------------------------------------------------
     body = raw

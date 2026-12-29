@@ -3,6 +3,7 @@
 //
 //   node _tools/tips/render.js <slug> [<slug> ...]
 //   node _tools/tips/render.js --all
+//   node _tools/tips/render.js --hub      (the hub's own photo, from the _hub entry)
 //
 // Reads  _tools/tips/photos.json   the guide's Pexels photo id, what it shows,
 //                                  and the crop focus (see PLAYBOOK.md)
@@ -131,8 +132,36 @@ async function renderOne(browser, slug, reg) {
   console.log(`${slug}: ${sizes.join(', ')}`);
 }
 
+// The Tech Tips hub's own photo (the _hub entry): a 4:3 image beside the
+// hub headline, no share card. node _tools/tips/render.js --hub
+async function renderHub(browser, rec) {
+  const dataUrl = 'data:image/jpeg;base64,' + fs.readFileSync(photoFile(rec.pexels)).toString('base64');
+  const jobs = [{ file: 'hub.webp', w: 1200, h: 900, q: 0.8 }, { file: 'hub-800.webp', w: 800, h: 600, q: 0.78 }];
+  const page = await browser.newPage();
+  await page.setContent('<html><body></body></html>');
+  const files = await page.evaluate(async ({ dataUrl, jobs, focus }) => {
+    const img = new Image(); img.src = dataUrl; await img.decode();
+    const W = img.naturalWidth, H = img.naturalHeight;
+    return jobs.map(j => {
+      const a = j.w / j.h; let cw = W, ch = H;
+      if (W / H > a) cw = H * a; else ch = W / a;
+      const cx = Math.min(Math.max(focus[0] * W - cw / 2, 0), W - cw), cy = Math.min(Math.max(focus[1] * H - ch / 2, 0), H - ch);
+      const c = document.createElement('canvas'); c.width = j.w; c.height = j.h;
+      const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, cx, cy, cw, ch, 0, 0, j.w, j.h);
+      return c.toDataURL('image/webp', j.q).split(',')[1];
+    });
+  }, { dataUrl, jobs, focus: rec.focus || [0.5, 0.5] });
+  fs.mkdirSync(OUT, { recursive: true });
+  jobs.forEach((j, i) => fs.writeFileSync(path.join(OUT, j.file), Buffer.from(files[i], 'base64')));
+  await page.close();
+  console.log('hub: ' + jobs.map(j => `${j.file} ${(fs.statSync(path.join(OUT, j.file)).size / 1024).toFixed(0)}KB`).join(', '));
+}
+
 (async () => {
   const reg = JSON.parse(fs.readFileSync(REG, 'utf8'));
+  if (process.argv[2] === '--hub') {
+    const b = await chromium.launch(); await renderHub(b, reg._hub); await b.close(); return;
+  }
   let slugs = process.argv.slice(2);
   if (slugs[0] === '--all') slugs = Object.keys(reg).filter(k => !k.startsWith('_'));
   if (!slugs.length) { console.error('usage: node _tools/tips/render.js <slug> [...] | --all'); process.exit(2); }
