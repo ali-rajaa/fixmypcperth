@@ -45,8 +45,8 @@ permalink: /sitemap.xml
     {%- if _mod %}
     <lastmod>{{ _mod | date: "%Y-%m-%d" }}</lastmod>
     {%- endif %}
-    {%- if _p.layout == "tech-tip" -%}
-    {%- assign _ti = "/assets/img/tech-tips/" | append: _p.slug | append: ".webp" -%}
+    {%- if _p.layout == "tech-tip" or _p.layout == "service" -%}
+    {%- if _p.layout == "service" %}{% assign _ti = "/assets/img/services/" | append: _p.slug | append: ".webp" %}{% else %}{% assign _ti = "/assets/img/tech-tips/" | append: _p.slug | append: ".webp" %}{% endif -%}
     {%- assign _tif = site.static_files | where: "path", _ti | first -%}
     {%- if _tif %}
     <image:image><image:loc>{{ site.url }}{{ _ti }}</image:loc></image:image>

@@ -1236,6 +1236,17 @@ Every page scanned with axe-core (WCAG 2.2 AA plus best practice) at
 
 ---
 
+## Service page photos (owner, December 2026)
+
+Each of the nine service pages has a Pexels photo of its exact service at
+the top of the At a glance card (16:9), listed in the Service schema (16:9,
+4:3, 1:1) and the sitemap. Source and crop: `_pages` in
+`_tools/tips/photos.json`; render with `node _tools/tips/render.js --pages`.
+Files in `assets/img/services/`. Alt text is `photo_alt` in each page's front
+matter (`image_alt` stays the share card's). Hands-only or product shots, so
+no stock person reads as our technician. The hero now lines up with the top
+of the card.
+
 ## Desktop offer pop-up (owner, December 2026)
 
 `_includes/offer-popup.html`, in `default.html` on every page except the

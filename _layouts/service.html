@@ -2,7 +2,9 @@
 layout: default
 ---
 {%- comment -%}
-  service.html   layout for the service page cluster   VERSION 1
+  service.html   layout for the service page cluster   VERSION 2
+  v2: each page's photo at the top of the At a glance card, in the Service
+  schema and in the sitemap (photo_alt in front matter).
   /laptop-repair-perth first, then the other eight in STATUS.md.
 
   Same design as the Tech Tips guides and the industry pages (one centred
@@ -58,6 +60,15 @@ layout: default
 {%- assign _url = site.url | append: "/" | append: page.slug -%}
 {%- capture _desc -%}{% include resolve-prices.html text=page.description %}{%- endcapture -%}
 {%- capture _wa -%}{% include wa-href.html %}{%- endcapture -%}
+{%- comment -%} The page's photo (owner, December 2026): it shows this exact
+  service, sits at the top of the At a glance card, and is listed in the
+  Service schema and the sitemap. Made by _tools/tips/render.js --pages from
+  the _pages entries in _tools/tips/photos.json; shows only once the files
+  exist. photo_alt in front matter describes it (image_alt stays the
+  share card's). {%- endcomment -%}
+{%- assign _simg = "/assets/img/services/" | append: page.slug -%}
+{%- assign _simgp = _simg | append: ".webp" -%}
+{%- assign _shero = site.static_files | where: "path", _simgp | first -%}
 
 {%- assign _groups = page.repairs | map: "group" | uniq -%}
 {%- assign _grouped = false -%}{%- if _groups.first -%}{%- assign _grouped = true -%}{%- endif -%}
@@ -84,6 +95,13 @@ schema catalogue. {%- endcomment -%}
   "serviceType": {{ page.service_name | jsonify }},
   "description": {{ _desc | jsonify }},
   "url": "{{ _url }}",
+  {%- if _shero %}
+  "image": [
+    { "@type": "ImageObject", "url": "{{ site.url }}{{ _simg }}-16x9.webp", "width": 1600, "height": 900{% if page.photo_alt %}, "caption": {{ page.photo_alt | jsonify }}{% endif %} },
+    { "@type": "ImageObject", "url": "{{ site.url }}{{ _simg }}.webp", "width": 1200, "height": 900 },
+    { "@type": "ImageObject", "url": "{{ site.url }}{{ _simg }}-1x1.webp", "width": 1200, "height": 1200 }
+  ],
+  {%- endif %}
   {%- assign _subs_all = site.pages | where: "layout", "suburb" %}
   "areaServed": [
     { "@type": "City", "name": "Perth", "containedInPlace": { "@type": "State", "name": "Western Australia" } }
@@ -202,7 +220,10 @@ schema catalogue. {%- endcomment -%}
     </div>
 
     </div>
-    <aside class="sv-glance" aria-label="At a glance">
+    <aside class="sv-glance{% if _shero %} has-img{% endif %}" aria-label="At a glance">
+      {%- if _shero %}
+      <img class="sv-glance-img" src="{{ _simg }}-800.webp" srcset="{{ _simg }}-800.webp 800w, {{ _simg }}-16x9.webp 1600w" sizes="(max-width: 900px) calc(100vw - 2.5rem), 440px" width="1200" height="900" alt="{{ page.photo_alt | escape }}" fetchpriority="high" decoding="async">
+      {%- endif %}
       <p class="sv-glance-k">At a glance</p>
       {%- if _sl.from_key %}
       <p class="sv-glance-price"><span class="sv-glance-from">From</span>{% include price.html key=_sl.from_key bare=true %}</p>

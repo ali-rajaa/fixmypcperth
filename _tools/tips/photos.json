@@ -71,5 +71,89 @@
       0.5,
       0.7
     ]
+  },
+  "_pages": {
+    "_about": "Service page photos, shown at the top of the At a glance card beside the headline and listed in the Service schema and the sitemap. Same rule: the photo shows that exact service. Render with: node _tools/tips/render.js --pages",
+    "laptop-repair-perth": {
+      "pexels": 7639360,
+      "page": "https://www.pexels.com/photo/a-person-holding-a-connector-tab-on-the-circuit-board-7639360/",
+      "shows": "A technician's hand working inside an opened laptop, beside its cooling fan",
+      "focus": [
+        0.38,
+        0.55
+      ]
+    },
+    "virus-removal-perth": {
+      "pexels": 2036656,
+      "page": "https://www.pexels.com/photo/man-holding-laptop-computer-with-both-hands-2036656/",
+      "shows": "A laptop held up showing a You've been hacked message",
+      "focus": [
+        0.5,
+        0.64
+      ]
+    },
+    "data-recovery-perth": {
+      "pexels": 6310044,
+      "page": "https://www.pexels.com/photo/close-up-of-a-hard-disk-drive-6310044/",
+      "shows": "An opened hard drive with its platters and read arm",
+      "focus": [
+        0.45,
+        0.55
+      ]
+    },
+    "laptop-screen-repair-perth": {
+      "pexels": 28379995,
+      "page": "https://www.pexels.com/photo/a-laptop-with-a-broken-screen-sitting-on-a-table-28379995/",
+      "shows": "A laptop with a cracked, glitching screen on a table",
+      "focus": [
+        0.5,
+        0.6
+      ]
+    },
+    "slow-computer-repair-perth": {
+      "pexels": 8374297,
+      "page": "https://www.pexels.com/photo/woman-irritated-at-laptop-8374297/",
+      "shows": "A woman frustrated at a slow laptop",
+      "focus": [
+        0.5,
+        0.42
+      ]
+    },
+    "windows-reinstall-perth": {
+      "pexels": 5882576,
+      "page": "https://www.pexels.com/photo/a-person-putting-a-usb-flash-drive-on-a-laptop-5882576/",
+      "shows": "A hand plugging a USB installer drive into a laptop, seen from above",
+      "focus": [
+        0.5,
+        0.42
+      ]
+    },
+    "gaming-pc-build-perth": {
+      "pexels": 10684919,
+      "page": "https://www.pexels.com/photo/illuminated-interior-of-pc-tower-10684919/",
+      "shows": "The lit-up inside of a gaming PC: fans, graphics card and cables",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "computer-upgrades-perth": {
+      "pexels": 6636474,
+      "page": "https://www.pexels.com/photo/green-and-black-computer-ram-stick-6636474/",
+      "shows": "RAM sticks fitted on a computer motherboard",
+      "focus": [
+        0.55,
+        0.6
+      ]
+    },
+    "computer-wont-turn-on-perth": {
+      "pexels": 11833898,
+      "page": "https://www.pexels.com/photo/gray-laptop-with-blank-screen-on-white-table-11833898/",
+      "shows": "A laptop on a desk with a dead black screen",
+      "focus": [
+        0.45,
+        0.6
+      ]
+    }
   }
 }

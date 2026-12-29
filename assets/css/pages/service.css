@@ -1,5 +1,7 @@
 /* ==========================================================
-   service.css   VERSION 1
+   service.css   VERSION 2
+   v2: the page photo at the top of the At a glance card (.sv-glance-img),
+   16:9, and the headline now lines up with the top of the card.
    Page stylesheet for the service page cluster
    (_layouts/service.html): /laptop-repair-perth and the other
    eight planned service pages.
@@ -97,11 +99,14 @@ body:has(.sv-page) { overflow-x: clip; }
    wider than the column, the content stays in it. */
 .sv-hero { position: relative; isolation: isolate; padding: 0 0 3rem; margin: 0 0 3rem; }
 .sv-hero::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * (var(--nav-h) + 3px + 2.5rem)); bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); background: radial-gradient(900px 420px at 85% 0%, rgba(21,96,255,0.08), transparent 70%), linear-gradient(180deg, var(--bg2), var(--bg)); border-bottom: 1px solid var(--border); }
-.sv-hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 3.5rem; align-items: center; }
+.sv-hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 3.5rem; align-items: start; }
 .sv-hero .sv-h1 { font-size: clamp(2rem, 4vw, 3rem); }
 .sv-hero .sv-act { margin-bottom: 0; }
 /* At a glance: the starting price and what every job carries */
 .sv-glance { background: var(--bg); border: 1.5px solid var(--border); border-radius: 20px; padding: 1.5rem 1.6rem 1.25rem; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 18px 48px rgba(15,23,42,0.08); }
+.sv-glance.has-img { overflow: hidden; padding-top: 0; }
+/* The page's photo, edge to edge across the top of the card. */
+.sv-glance-img { display: block; width: calc(100% + 3.2rem); height: auto; aspect-ratio: 16 / 9; margin: 0 -1.6rem 1.25rem; object-fit: cover; }
 .sv-glance-k { margin: 0 0 0.5rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--blue); }
 .sv-glance-price { display: flex; align-items: baseline; gap: 0.45rem; margin: 0; font-family: var(--display); font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--ink); }
 .sv-glance-from { font-family: var(--body); font-size: 0.875rem; font-weight: 700; letter-spacing: 0; color: var(--muted); }
@@ -379,6 +384,9 @@ body:has(.sv-page) { overflow-x: clip; }
 
   /* Cards and the boxes inside them */
   .sv-index, .sv-mid, .sv-price, .sv-repair, .sv-costs, .sv-glance { padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
+  /* Phones keep the card's 20px padding all round; the photo sits inside it. */
+  .sv-glance.has-img { padding-top: var(--m-card-pad); }
+  .sv-glance-img { width: 100%; margin: 0 0 var(--m-block); border-radius: 12px; }
   .sv-hero { padding-bottom: var(--m-section); }
   .sv-hero::before { top: calc(-1 * (var(--mob-nav-h) + var(--m-hero-top))); }
   .sv-repair, .sv-group .sv-repair { margin-bottom: var(--m-gap-cards); }

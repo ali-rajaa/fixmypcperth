@@ -4,6 +4,7 @@
 //   node _tools/tips/render.js <slug> [<slug> ...]
 //   node _tools/tips/render.js --all
 //   node _tools/tips/render.js --hub      (the hub's own photo, from the _hub entry)
+//   node _tools/tips/render.js --pages [slug ...]   (service page photos, from _pages)
 //
 // Reads  _tools/tips/photos.json   the guide's Pexels photo id, what it shows,
 //                                  and the crop focus (see PLAYBOOK.md)
@@ -157,8 +158,41 @@ async function renderHub(browser, rec) {
   console.log('hub: ' + jobs.map(j => `${j.file} ${(fs.statSync(path.join(OUT, j.file)).size / 1024).toFixed(0)}KB`).join(', '));
 }
 
+// Service page photos (the _pages entries): 4:3 for the At a glance card,
+// plus 16:9 and 1:1 for the Service schema. node _tools/tips/render.js --pages
+async function renderPages(browser, pages, only) {
+  const dir = path.join(ROOT, 'assets', 'img', 'services');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [slug, rec] of Object.entries(pages)) {
+    if (slug.startsWith('_') || (only.length && !only.includes(slug))) continue;
+    const dataUrl = 'data:image/jpeg;base64,' + fs.readFileSync(photoFile(rec.pexels)).toString('base64');
+    const jobs = [{ file: `${slug}.webp`, w: 1200, h: 900, q: 0.8 }, { file: `${slug}-800.webp`, w: 800, h: 600, q: 0.78 },
+                  { file: `${slug}-16x9.webp`, w: 1600, h: 900, q: 0.8 }, { file: `${slug}-1x1.webp`, w: 1200, h: 1200, q: 0.8 }];
+    const page = await browser.newPage();
+    await page.setContent('<html><body></body></html>');
+    const files = await page.evaluate(async ({ dataUrl, jobs, focus }) => {
+      const img = new Image(); img.src = dataUrl; await img.decode();
+      const W = img.naturalWidth, H = img.naturalHeight;
+      return jobs.map(j => {
+        const a = j.w / j.h; let cw = W, ch = H;
+        if (W / H > a) cw = H * a; else ch = W / a;
+        const cx = Math.min(Math.max(focus[0] * W - cw / 2, 0), W - cw), cy = Math.min(Math.max(focus[1] * H - ch / 2, 0), H - ch);
+        const c = document.createElement('canvas'); c.width = j.w; c.height = j.h;
+        const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, cx, cy, cw, ch, 0, 0, j.w, j.h);
+        return c.toDataURL('image/webp', j.q).split(',')[1];
+      });
+    }, { dataUrl, jobs, focus: rec.focus || [0.5, 0.5] });
+    jobs.forEach((j, i) => fs.writeFileSync(path.join(dir, j.file), Buffer.from(files[i], 'base64')));
+    await page.close();
+    console.log(slug + ': ' + jobs.map(j => `${j.file.replace(slug, '')} ${(fs.statSync(path.join(dir, j.file)).size / 1024).toFixed(0)}KB`).join(', '));
+  }
+}
+
 (async () => {
   const reg = JSON.parse(fs.readFileSync(REG, 'utf8'));
+  if (process.argv[2] === '--pages') {
+    const b = await chromium.launch(); await renderPages(b, reg._pages, process.argv.slice(3)); await b.close(); return;
+  }
   if (process.argv[2] === '--hub') {
     const b = await chromium.launch(); await renderHub(b, reg._hub); await b.close(); return;
   }
