@@ -1,5 +1,7 @@
 /* ==========================================================
-   shell.css   VERSION 10
+   shell.css   VERSION 11
+   v11: the desktop first-time offer pop-up (.op-*), from
+   _includes/offer-popup.html.
    v10: calls switched off (owner, December 2026). With phone_calls false in
    _config.yml, the phone header's call button carries WhatsApp instead
    (.mob-call--wa) and WhatsApp is the solid button in the phone menu
@@ -482,6 +484,60 @@ button.is-sent, button.is-sent:disabled { opacity:1; cursor:default; transform:n
 }
 
 /* ==========================================================
+   FIRST-TIME OFFER POP-UP (desktop only, _includes/offer-popup.html)
+   Opens when a desktop visitor moves to leave; never on phones or
+   tablets (Google penalises covering pop-ups there). The offer panel
+   on the left, the two-field claim form on the right.
+   ========================================================== */
+.op-scrim { position:fixed; inset:0; z-index:10010; background:rgba(15,23,42,0.55); }
+.op { position:fixed; z-index:10011; top:50%; left:50%; transform:translate(-50%,-50%); width:min(820px, calc(100vw - 48px)); max-height:calc(100vh - 48px); overflow:auto; display:grid; grid-template-columns:290px minmax(0,1fr); background:#FFFFFF; border-radius:22px; box-shadow:0 40px 90px -30px rgba(15,23,42,0.6); animation:op-in 0.35s cubic-bezier(0.16,1,0.3,1) both; }
+.op[hidden], .op-scrim[hidden] { display:none; }
+@keyframes op-in { from { opacity:0; transform:translate(-50%,-47%) scale(0.98); } }
+html.op-open { overflow:hidden; }
+.op-close { position:absolute; top:14px; right:14px; z-index:1; display:flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; background:#F1F5F9; border:1.5px solid #E2E8F0; border-radius:10px; color:#0F172A; cursor:pointer; transition:background 0.15s, border-color 0.15s; }
+.op-close > svg { width:18px; height:18px; }
+@media (hover: hover) { .op-close:hover { background:#E2E8F0; border-color:#CBD5E1; } }
+.op-close:focus-visible { outline:2px solid #1560FF; outline-offset:2px; }
+.op-side { display:flex; flex-direction:column; justify-content:center; padding:40px 32px; background:linear-gradient(160deg, #1560FF, #0A3ACC); color:#FFFFFF; }
+.op-amt { margin:0; font-family:'Sora', 'Sora Fallback', sans-serif; font-size:4.75rem; font-weight:800; line-height:1; letter-spacing:-0.04em; }
+.op-amt-off { display:block; margin-top:4px; font-size:1.75rem; letter-spacing:-0.02em; }
+.op-side-sub { margin:8px 0 28px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:1.0625rem; font-weight:600; color:rgba(255,255,255,0.92); }
+.op-points { display:flex; flex-direction:column; gap:12px; margin:0; padding:0; list-style:none; }
+.op-point { display:flex; align-items:flex-start; gap:10px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:0.9375rem; line-height:1.45; color:#FFFFFF; }
+.op-tick { flex:0 0 18px; width:18px; height:18px; margin-top:2px; color:#FFFFFF; }
+.op-main { padding:40px 40px 32px; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; }
+.op-eyebrow { margin:0 0 8px; font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#0A3ACC; }
+.op-title { margin:0 0 10px; padding-right:40px; font-family:'Sora', 'Sora Fallback', sans-serif; font-size:1.75rem; font-weight:800; line-height:1.15; letter-spacing:-0.03em; color:#0F172A; }
+.op-desc { margin:0 0 20px; font-size:0.9375rem; line-height:1.6; color:#334155; }
+.op-form { display:flex; flex-direction:column; gap:14px; }
+.op-row { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+.op-field { display:flex; flex-direction:column; gap:6px; }
+.op-label { font-size:0.8125rem; font-weight:700; color:#0F172A; }
+.op-optional { font-weight:500; color:#64748B; }
+.op-input { box-sizing:border-box; width:100%; min-height:46px; padding:0 14px; font-family:inherit; font-size:1rem; color:#0F172A; background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:10px; }
+.op-input:focus-visible { border-color:#1560FF; outline:2px solid #1560FF; outline-offset:1px; }
+.op-input[aria-invalid="true"] { border-color:#DC2626; }
+.op-select { cursor:pointer; }
+.op-field-err, .op-err { margin:0; font-size:0.8125rem; line-height:1.4; color:#B91C1C; }
+.op-hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.op-submit { display:inline-flex; align-items:center; justify-content:center; min-height:50px; margin-top:4px; padding:0 24px; border:0; border-radius:50px; background:#1560FF; color:#FFFFFF; font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:1rem; font-weight:700; cursor:pointer; transition:background 0.15s; }
+@media (hover: hover) { .op-submit:hover { background:#0A3ACC; } }
+.op-submit:focus-visible { outline:2px solid #0A3ACC; outline-offset:3px; }
+.op-wa { display:inline-flex; align-items:center; gap:8px; margin-top:16px; font-size:0.9375rem; font-weight:700; color:#15803D; text-decoration:none; }
+.op-wa > svg { width:18px; height:18px; }
+@media (hover: hover) { .op-wa:hover { color:#166534; text-decoration:underline; } }
+.op-wa:focus-visible { outline:2px solid #15803D; outline-offset:3px; border-radius:4px; }
+.op-fine { margin:10px 0 0; font-size:0.8125rem; color:#64748B; }
+.op-done { padding-top:28px; }
+.op-done:focus { outline:none; }
+.op-done-tick { display:flex; align-items:center; justify-content:center; width:52px; height:52px; margin-bottom:16px; border-radius:50%; background:#DCFCE7; color:#15803D; }
+.op-done-tick > svg { width:26px; height:26px; }
+.op-done-wa { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 22px; border-radius:50px; background:#15803D; color:#FFFFFF; font-weight:700; text-decoration:none; }
+.op-done-wa > svg { width:18px; height:18px; }
+@media (hover: hover) { .op-done-wa:hover { background:#166534; } }
+@media (max-width:1023px) { .op, .op-scrim { display:none; } }
+
+/* ==========================================================
    FOOTER
    Four columns: brand, repairs, company, contact.
    The contact column carries the full NAP block, which Google
@@ -742,6 +798,7 @@ footer {
    feedback rather than silence. */
 @media (prefers-reduced-motion: reduce) {
   .nav-dd-btn svg, .mob-head svg { transition:none; }
+  .op { animation:none; }
   .nav-dd-panel, .nav-dd-panel.open { transform:none; }
   .mob-sub-wrap { transition:none; }
   .nav-link:active, .nav-dd-list a:active,

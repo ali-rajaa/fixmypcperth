@@ -1236,6 +1236,21 @@ Every page scanned with axe-core (WCAG 2.2 AA plus best practice) at
 
 ---
 
+## Desktop offer pop-up (owner, December 2026)
+
+`_includes/offer-popup.html`, in `default.html` on every page except the
+quote request, the email-only business pages and any page with
+`offer_popup: false`. Desktop only (1024px+, mouse). It opens when the
+pointer leaves through the top of the window, never in the first 8 seconds,
+while someone is typing in a form, or after a quote form was sent; once per
+visitor every 14 days and never again after a claim. The offer is
+`first-time-discount` off a repair over `first-time-min-spend`. The claim
+form (first name, mobile, optional fault) posts to Web3Forms with the
+subject "First-time $10 off claimed: website pop-up"; or WhatsApp with the
+claim written. GA4: `offer_popup_view`, and `generate_lead` with form_name
+`offer_popup`. Styles: `.op-*` in shell.css. No countdowns or fake
+urgency. Phones never get it (Google's intrusive interstitial rule).
+
 ## Tech Tips rules
 
 **Daily guides (owner, December 2026):** one new guide a day, each built

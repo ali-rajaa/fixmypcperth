@@ -1,0 +1,187 @@
+{%- comment -%}
+  offer-popup.html: the first-time customer offer as a desktop pop-up
+  (owner, December 2026).
+
+  When:   desktop only (1024px and wider, with a mouse), and only when the
+          visitor moves to leave the page (the pointer leaves through the
+          top of the window), never in their first 8 seconds, never while
+          they are typing in a form, never after a quote form has been sent.
+  How often: once per visitor every 14 days, and never again once they
+          claim it (localStorage; without storage it can show once per
+          page view at most).
+  Where:  every page except the quote request page, the email-only business
+          pages (contact: email) and any page with offer_popup: false.
+  Phones: never. Google penalises pop-ups that cover content on phones;
+          phones keep the inline offer on the homepage and health check.
+
+  The offer is the one the site already makes: first-time-discount off any
+  repair over first-time-min-spend (services.yml offers). Two ways to
+  claim: a two-field form (first name and mobile; what needs fixing is
+  optional) that posts to Web3Forms like the quote forms, so the lead lands
+  in the same inbox, or WhatsApp with the claim already written. No
+  countdowns, no fake urgency. GA4: offer_popup_view on show,
+  generate_lead (form_name offer_popup) on a sent form.
+{%- endcomment -%}
+{%- unless page.offer_popup == false or page.contact == "email" or page.url == "/quote-request" or page.url == "/quote-request.html" -%}
+{%- assign _S = site.data.services -%}
+{%- capture _op_amt %}{% include price.html key="first-time-discount" bare=true %}{% endcapture -%}
+{%- capture _op_min %}{% include price.html key="first-time-min-spend" bare=true %}{% endcapture -%}
+{%- capture _op_amt_t %}{% include price.html key="first-time-discount" bare=true raw=true %}{% endcapture -%}
+{%- capture _op_min_t %}{% include price.html key="first-time-min-spend" bare=true raw=true %}{% endcapture -%}
+{%- capture _op_tk %}<svg class="op-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{% endcapture -%}
+{%- capture _op_wa %}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.103 1.523 5.824L0 24l6.341-1.496A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.369l-.36-.213-3.732.881.916-3.618-.235-.372A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>{% endcapture -%}
+<div class="op-scrim" id="opScrim" hidden></div>
+<div class="op" id="offerPop" role="dialog" aria-modal="true" aria-labelledby="opTitle" aria-describedby="opDesc" hidden>
+  <button type="button" class="op-close" id="opClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="op-side">
+    <p class="op-amt">{{ _op_amt }}<span class="op-amt-off">off</span></p>
+    <p class="op-side-sub">your first repair with us</p>
+    <ul class="op-points">
+      <li class="op-point">{{ _op_tk }}<span>A fixed price before we start</span></li>
+      <li class="op-point">{{ _op_tk }}<span>30-day labour warranty</span></li>
+      {%- if site.data.reviews.meta.rating %}
+      <li class="op-point">{{ _op_tk }}<span>Rated {{ site.data.reviews.meta.rating }} from {% include review-count.html %} Google reviews</span></li>
+      {%- endif %}
+    </ul>
+  </div>
+  <div class="op-main">
+    <div class="op-body" id="opBody">
+      <p class="op-eyebrow">First-time customers</p>
+      <h2 class="op-title" id="opTitle">Claim {{ _op_amt }} off your first repair</h2>
+      <p class="op-desc" id="opDesc">On any repair over {{ _op_min }}. Leave your name and mobile and we will message you to book it in, usually {{ site.reply_time }}.</p>
+      <form class="op-form" id="opForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="{{ _S.form.access_key }}">
+        <input type="hidden" name="subject" value="First-time {{ _op_amt_t | strip }} off claimed: website pop-up">
+        <input type="hidden" name="from_name" value="FixMyPC Perth website">
+        <input type="hidden" name="Offer" value="First-time customer discount: {{ _op_amt_t | strip }} off a repair over {{ _op_min_t | strip }}">
+        <input type="hidden" name="Page" value="{{ site.url }}{{ page.url | remove: '.html' }}">
+        <input type="checkbox" name="botcheck" class="op-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="op-row">
+          <div class="op-field">
+            <label class="op-label" for="opName">First name</label>
+            <input class="op-input" id="opName" name="Name" type="text" autocomplete="given-name" required aria-describedby="opNameErr">
+            <p class="op-field-err" id="opNameErr" hidden>Please add your first name.</p>
+          </div>
+          <div class="op-field">
+            <label class="op-label" for="opPhone">Mobile number</label>
+            <input class="op-input" id="opPhone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="opPhoneErr">
+            <p class="op-field-err" id="opPhoneErr" hidden>Please add a number we can message you on.</p>
+          </div>
+        </div>
+        <div class="op-field">
+          <label class="op-label" for="opIssue">What needs fixing? <span class="op-optional">Optional</span></label>
+          <select class="op-input op-select" id="opIssue" name="Services">
+            <option value="">Choose one</option>
+            {%- for _qo in _S.quote_options %}
+            <option value="{{ _qo.value | escape }}">{{ _qo.label | escape }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+        <button type="submit" class="op-submit" id="opSubmit">Claim my {{ _op_amt_t | strip }} off</button>
+        <p class="op-err" id="opErr" role="alert" hidden>That did not send. Please try again, or WhatsApp us on 0470 308 676.</p>
+      </form>
+      <a class="op-wa" href="{% include wa-href.html text="Hi! I'd like to claim the first-time customer discount." %}" target="_blank" rel="noopener noreferrer" data-op-claim onclick="trackWAClick()">{{ _op_wa }}Or claim it on WhatsApp</a>
+      <p class="op-fine">Your details are only used to reply to you.</p>
+    </div>
+    <div class="op-done" id="opDone" role="status" aria-live="polite" tabindex="-1" hidden>
+      <div class="op-done-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <p class="op-title">Your {{ _op_amt }} off is saved.</p>
+      <p class="op-desc">We will message you {{ site.reply_time }} to book it in. Want a price sooner? Send us a photo of the problem on WhatsApp.</p>
+      <a class="op-done-wa" href="{% include wa-href.html text="Hi! I just claimed the first-time discount on your website. Here is a photo of the problem." %}" target="_blank" rel="noopener noreferrer" onclick="trackWAClick()">{{ _op_wa }}Send a photo on WhatsApp</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var pop = document.getElementById('offerPop'), scrim = document.getElementById('opScrim');
+  if (!pop || !window.matchMedia) return;
+  var desk = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+  var SEEN = 'fmpOfferSeen', DONE = 'fmpOfferDone', GAP = 14 * 864e5, armAt = Date.now() + 8000;
+  var shown = false, lastFocus = null;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function ok() {
+    if (shown || !desk.matches || Date.now() < armAt) return false;
+    if (get(DONE)) return false;
+    if (Date.now() - (+get(SEEN) || 0) < GAP) return false;
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;
+    if (document.querySelector('.audit-done:not([hidden]), [id$="Done"]:not([hidden]):not(#opDone)')) return false;
+    if (document.documentElement.classList.contains('mob-open')) return false;
+    return true;
+  }
+  function focusables() {
+    return [].slice.call(pop.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not(.op-hp), select'))
+      .filter(function (el) { return el.offsetParent !== null; });
+  }
+  function open() {
+    shown = true; set(SEEN, String(Date.now()));
+    lastFocus = document.activeElement;
+    scrim.hidden = false; pop.hidden = false;
+    document.documentElement.classList.add('op-open');
+    var n = document.getElementById('opName'); if (n) n.focus();
+    if (typeof gtag === 'function') gtag('event', 'offer_popup_view', { page_path: location.pathname });
+  }
+  function close() {
+    pop.hidden = true; scrim.hidden = true;
+    document.documentElement.classList.remove('op-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  // Leaving: the pointer goes out through the top of the window.
+  document.addEventListener('mouseout', function (e) {
+    if (e.relatedTarget || e.clientY > 8) return;
+    if (ok()) open();
+  });
+  document.getElementById('opClose').addEventListener('click', close);
+  scrim.addEventListener('click', close);
+  pop.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = focusables(); if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  pop.querySelectorAll('[data-op-claim]').forEach(function (a) { a.addEventListener('click', function () { set(DONE, '1'); }); });
+
+  var form = document.getElementById('opForm'), btn = document.getElementById('opSubmit'), err = document.getElementById('opErr');
+  function field(id, valid) {
+    var el = document.getElementById(id), msg = document.getElementById(id + 'Err');
+    el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    if (msg) msg.hidden = valid;
+    return valid;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    var nameOk = field('opName', document.getElementById('opName').value.trim().length > 0);
+    var digits = document.getElementById('opPhone').value.replace(/\D/g, '');
+    var phoneOk = field('opPhone', digits.length >= 8 && digits.length <= 12);
+    if (!nameOk || !phoneOk) { document.getElementById(nameOk ? 'opPhone' : 'opName').focus(); return; }
+    if (typeof formSending === 'function') formSending(btn); else btn.disabled = true;
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (!res.success) throw new Error(res.message || 'failed');
+      var done = function () {
+        set(DONE, '1');
+        document.getElementById('opBody').hidden = true;
+        var d = document.getElementById('opDone');
+        if (typeof formShow === 'function') formShow(d); else d.hidden = false;
+        d.focus();
+        if (typeof trackLead === 'function') trackLead('offer_popup');
+      };
+      if (typeof formSent === 'function') formSent(btn, done); else done();
+    }).catch(function () {
+      if (typeof formReset === 'function') formReset(btn); else btn.disabled = false;
+      err.hidden = false;
+    });
+  });
+})();
+</script>
+{%- endunless -%}
