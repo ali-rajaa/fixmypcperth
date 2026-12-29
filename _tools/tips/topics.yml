@@ -14,7 +14,7 @@
 # Every topic is a question people type when something is already wrong
 # with their computer, the moment they are closest to booking. Rules:
 #   - its primary keyword is NOT the search term of a service page (service
-#     pages own "laptop repair perth", "virus removal perth", "data recovery
+#     pages own "laptop repair perth", "laptop cleaning perth", "virus removal perth", "data recovery
 #     perth", "laptop screen repair perth", "slow computer repair perth",
 #     "windows reinstall perth", "gaming pc build perth", "computer upgrades
 #     perth", "computer won't turn on"). A guide answers the question and
@@ -56,7 +56,7 @@ topics:
     secondary: [gaming laptop thermal throttling, gaming laptop fans loud, gaming laptop shutting down in games, repaste gaming laptop]
     group: Cleaning and heat
     planned: 2026-12-31
-    service: gaming-pc-build-perth
+    service: laptop-cleaning-perth
     prices: [gaming-laptop-repaste-clean, overheating-honeywell, diagnostic-repair-all-in]
     photo: a gaming laptop, ideally opened to show its cooling
     why: summer; gaming owners spend on performance
@@ -205,17 +205,17 @@ topics:
     why: machine is on but unusable; screen repair bookings
     status: todo
 
-  # Day 14
-  - slug: pc-overheating
-    heading: "Desktop PC Overheating? The Causes and What They Cost"
-    primary: pc overheating
-    secondary: [desktop computer overheating, pc shuts down when hot, computer running hot, pc fans loud and hot]
+  # Day 29
+  - slug: laptop-fan-loud
+    heading: "Loud Laptop Fan? What the Noise Means and What It Costs"
+    primary: loud laptop fan
+    secondary: [laptop fan loud, laptop fan noise, laptop fan grinding, laptop fan always running]
     group: Cleaning and heat
     planned: 2027-01-12
-    service: pricing
-    prices: [overheating-fix-deep-clean, cpu-thermal-paste-replacement, case-fan-installation-per-fan, cpu-cooler-installation]
-    photo: the inside of a dusty desktop PC
-    why: summer; desktop clean, paste and fan work
+    service: laptop-cleaning-perth
+    prices: [overheating-standard, overheating-honeywell, virus-malware-removal, diagnostic-repair-all-in]
+    photo: a close-up of a laptop or computer fan
+    why: noise query, distinct from overheating; links to the overheating guide
     status: todo
 
   # Day 15
@@ -272,12 +272,12 @@ topics:
 
   # Day 19
   - slug: computer-dust-cleaning
-    heading: "Computer Dust Cleaning: Why It Matters and What It Costs"
-    primary: computer dust cleaning
-    secondary: [pc dust clean, laptop dust cleaning service, dust inside computer, computer internal cleaning]
+    heading: "Dust Inside Your Computer: What It Does Over Time"
+    primary: dust inside computer
+    secondary: [is dust bad for computers, computer dust damage, pc dust build up, dusty laptop]
     group: Cleaning and heat
     planned: 2027-01-17
-    service: laptop-repair-perth
+    service: laptop-cleaning-perth
     prices: [overheating-standard, overheating-honeywell, cpu-thermal-paste-replacement, gaming-laptop-repaste-clean]
     photo: a technician cleaning dust out of a computer
     why: direct search for the clean we sell
@@ -400,17 +400,17 @@ topics:
     why: clear repair, gets dearer if left
     status: todo
 
-  # Day 29
-  - slug: laptop-fan-loud
-    heading: "Laptop Fan Loud All the Time? What the Noise Means"
-    primary: laptop fan loud
-    secondary: [laptop fan noise, computer fan always running, laptop fan grinding, fan making noise]
+  # Day 14
+  - slug: pc-overheating
+    heading: "Desktop PC Overheating? The Causes and What They Cost"
+    primary: pc overheating
+    secondary: [desktop computer overheating, pc shuts down when hot, computer running hot, pc fans loud and hot]
     group: Cleaning and heat
     planned: 2027-01-27
-    service: laptop-repair-perth
-    prices: [overheating-standard, overheating-honeywell, virus-malware-removal, diagnostic-repair-all-in]
-    photo: a close-up of a laptop or computer fan
-    why: noise query, distinct from overheating; links to the overheating guide
+    service: laptop-cleaning-perth
+    prices: [overheating-fix-deep-clean, cpu-thermal-paste-replacement, case-fan-installation-per-fan, cpu-cooler-installation]
+    photo: the inside of a dusty desktop PC
+    why: summer; desktop clean, paste and fan work
     status: todo
 
   # Day 30
@@ -485,7 +485,7 @@ topics:
     secondary: [laptop hot when plugged in, laptop charger hot, laptop battery hot when charging]
     group: Cleaning and heat
     planned: 2027-02-02
-    service: laptop-repair-perth
+    service: laptop-cleaning-perth
     prices: [laptop-battery-replacement, overheating-standard, charging-port-repair]
     photo: a laptop on charge on a desk
     why: heat plus battery risk; clean or battery bookings
@@ -628,7 +628,7 @@ topics:
     secondary: [honeywell ptm7950, phase change thermal pad, how often to replace thermal paste, laptop repaste]
     group: Cleaning and heat
     planned: 2027-02-13
-    service: laptop-repair-perth
+    service: laptop-cleaning-perth
     prices: [overheating-standard, overheating-honeywell, gaming-laptop-repaste-clean]
     photo: thermal paste or a thermal pad on a processor
     why: growing search; sells the premium Honeywell tier
@@ -654,7 +654,7 @@ topics:
     secondary: [dog hair in laptop fan, cat hair computer overheating, pets and computers dust]
     group: Cleaning and heat
     planned: 2027-02-15
-    service: laptop-repair-perth
+    service: laptop-cleaning-perth
     prices: [overheating-standard, overheating-fix-deep-clean, case-fan-installation-per-fan]
     photo: a cat or dog next to a computer
     why: pet owners need cleans more often
@@ -901,7 +901,7 @@ topics:
     secondary: [how often clean laptop fan, laptop maintenance schedule, when to clean computer dust]
     group: Cleaning and heat
     planned: 2027-03-06
-    service: laptop-repair-perth
+    service: laptop-cleaning-perth
     prices: [overheating-standard, overheating-honeywell, gaming-laptop-repaste-clean]
     photo: an opened laptop with its fan visible
     why: brings back repeat cleaning customers
@@ -979,7 +979,7 @@ topics:
     secondary: [laptop fan stopped, laptop fan not spinning, laptop fan error on startup]
     group: Cleaning and heat
     planned: 2027-03-12
-    service: laptop-repair-perth
+    service: laptop-cleaning-perth
     prices: [overheating-fix-deep-clean, overheating-standard, driver-updates-optimisation]
     photo: a close-up of a laptop cooling fan
     why: a laptop that will soon overheat; urgent clean or fan work
@@ -1109,7 +1109,7 @@ topics:
     secondary: [cpu throttling, laptop slows down when hot, pc throttling in games]
     group: Cleaning and heat
     planned: 2027-03-22
-    service: laptop-repair-perth
+    service: laptop-cleaning-perth
     prices: [overheating-standard, overheating-honeywell, cpu-thermal-paste-replacement, gaming-laptop-repaste-clean]
     photo: a processor with its cooler removed
     why: explains why cleans make a machine faster
@@ -1330,7 +1330,7 @@ topics:
     secondary: [laptop cooling pad worth it, laptop stand for overheating, best way to keep laptop cool]
     group: Cleaning and heat
     planned: 2027-04-08
-    service: laptop-repair-perth
+    service: laptop-cleaning-perth
     prices: [overheating-standard, overheating-honeywell, gaming-laptop-repaste-clean]
     photo: a laptop sitting on a cooling pad
     why: people about to buy a pad need a clean instead
@@ -1341,8 +1341,8 @@ topics:
   - slug: why-is-my-laptop-overheating
     heading: "Why Is My Laptop Overheating? 6 Causes and What They Cost"
     primary: laptop overheating
-    secondary: [laptop getting hot, laptop shuts down when hot, laptop fan running constantly, laptop overheating and shutting down]
-    service: laptop-repair-perth
+    secondary: [laptop running hot, laptop shutting down, laptop getting hot, laptop fan running constantly, laptop overheating and shutting down]
+    service: laptop-cleaning-perth
     prices: [overheating-standard, overheating-honeywell, gaming-laptop-repaste-clean, laptop-battery-replacement, virus-malware-removal, diagnostic-repair-all-in]
     photo: an opened laptop showing its cooling fan and heat pipe
     why: Perth summer; people search it the day the laptop starts cutting out
@@ -1352,7 +1352,7 @@ topics:
     heading: "Why Is My PC So Slow? The 7 Real Causes"
     primary: why is my pc so slow
     secondary: [why is my computer so slow, computer running slow, laptop running slow]
-    service: slow-computer-repair-perth
+    service: laptop-cleaning-perth
     prices: [basic-tune-up, ram-upgrade-labour-only, ssd-upgrade-labour-only]
     photo: a person frustrated at a slow laptop
     why: pillar guide for the speed cluster
@@ -1362,7 +1362,7 @@ topics:
     heading: "9 Signs Your PC Has a Virus (And What It Costs)"
     primary: signs your pc has a virus
     secondary: [how to tell if your pc has a virus, computer virus symptoms, signs of malware]
-    service: virus-removal-perth
+    service: laptop-cleaning-perth
     prices: [virus-malware-removal]
     photo: a laptop with a security warning on screen
     why: virus removal bookings
@@ -1372,7 +1372,7 @@ topics:
     heading: "5 Signs Your Hard Drive Is Failing in Perth"
     primary: signs your hard drive is failing
     secondary: [hard drive failure symptoms, clicking hard drive, is my hard drive dying]
-    service: data-recovery-perth
+    service: laptop-cleaning-perth
     prices: [data-recovery-failing-drive]
     photo: an opened hard drive
     why: data recovery bookings
@@ -1382,7 +1382,7 @@ topics:
     heading: "How Much Does PC Repair Cost in Perth?"
     primary: how much does pc repair cost
     secondary: [how much does computer repair cost, hourly vs flat rate computer repair, laptop repair cost]
-    service: pricing
+    service: laptop-cleaning-perth
     prices: [diagnostic-repair-all-in]
     photo: a technician repairing a laptop
     why: price-shopping searchers
@@ -1392,7 +1392,7 @@ topics:
     heading: "SSD Upgrade Guide: How Much Faster Is It Really?"
     primary: is an ssd upgrade worth it
     secondary: [how much faster is an ssd, ssd vs hard drive speed, laptop ssd upgrade cost]
-    service: computer-upgrades-perth
+    service: laptop-cleaning-perth
     prices: [ssd-upgrade-labour-only]
     photo: an SSD in its slot
     why: upgrade bookings
@@ -1402,7 +1402,7 @@ topics:
     heading: "Cracked Laptop Screen: What It Costs and How Urgent It Is"
     primary: cracked laptop screen repair cost
     secondary: [is it worth fixing a cracked laptop screen, laptop screen gone black, liquid on laptop screen]
-    service: laptop-screen-repair-perth
+    service: laptop-cleaning-perth
     prices: [laptop-screen-standard]
     photo: a laptop with a cracked screen
     why: screen repair bookings

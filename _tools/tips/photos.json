@@ -154,6 +154,15 @@
         0.45,
         0.6
       ]
+    },
+    "laptop-cleaning-perth": {
+      "pexels": 10558600,
+      "page": "https://www.pexels.com/photo/hand-of-a-person-using-s-syringe-on-a-computer-part-10558600/",
+      "shows": "A hand applying fresh thermal paste to a laptop processor during a clean",
+      "focus": [
+        0.5,
+        0.55
+      ]
     }
   }
 }

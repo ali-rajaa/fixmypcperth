@@ -1236,6 +1236,19 @@ Every page scanned with axe-core (WCAG 2.2 AA plus best practice) at
 
 ---
 
+## Laptop cleaning page (owner, December 2026)
+
+`/laptop-cleaning-perth`, the tenth service page (nav_order 3, from_key
+`overheating-fix-deep-clean`, so /pricing's overheating rows link to it). It
+owns laptop cleaning, laptop dust and fan cleaning, thermal paste
+replacement, loud laptop fan, laptop running hot or shutting down, laptop
+service and maintenance, and gaming laptop cleaning. Owner: high demand; sell
+both options, the premium one on the Honeywell PTM7950 pad. The laptop
+repair, slow computer and gaming pages and the overheating guide link to it;
+the overheating guide and every upcoming cleaning guide hand off to it.
+"laptop repair perth" stays with laptop-repair-perth and "computer repair
+perth" with the homepage. Share card: assets/img/services/laptop-cleaning-perth-og.jpg.
+
 ## Service page photos (owner, December 2026)
 
 Each of the nine service pages has a Pexels photo of its exact service at

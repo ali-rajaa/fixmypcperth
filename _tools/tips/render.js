@@ -74,7 +74,7 @@ function ogHtml(photoUrl, fm, focus) {
   </style></head><body><div class="card">
     <div class="txt">
       <div class="brand"><img src="${logo}" alt="">FixMyPC <em>Perth</em></div>
-      <div class="eyebrow">Tech Tips${fm.category ? ' &middot; ' + esc(fm.category) : ''}</div>
+      <div class="eyebrow">${fm.eyebrow ? esc(fm.eyebrow) : 'Tech Tips' + (fm.category ? ' &middot; ' + esc(fm.category) : '')}</div>
       <h1>${esc(fm.heading)}</h1>
       <div class="foot">fixmypcperth.com &middot; Canning Vale, Perth</div>
     </div>
@@ -184,6 +184,20 @@ async function renderPages(browser, pages, only) {
     }, { dataUrl, jobs, focus: rec.focus || [0.5, 0.5] });
     jobs.forEach((j, i) => fs.writeFileSync(path.join(dir, j.file), Buffer.from(files[i], 'base64')));
     await page.close();
+    // A share card too, for a page whose front matter points image: at it
+    // (pages made before this have their own cards in assets/og/).
+    const pf = path.join(ROOT, slug + '.html');
+    const pfm = fs.existsSync(pf) ? (fs.readFileSync(pf, 'utf8').split(/^---\s*$/m)[1] || '') : '';
+    if (pfm.includes(`/assets/img/services/${slug}-og.jpg`)) {
+      const heading = (pfm.match(/^heading:\s*"?(.*?)"?\s*$/m) || [])[1] || slug;
+      const tmp = path.join(os.tmpdir(), `og-${slug}-${process.pid}.html`);
+      fs.writeFileSync(tmp, ogHtml(dataUrl, { heading, eyebrow: 'Repair services \u00b7 Canning Vale' }, rec.focus || [0.5, 0.5]));
+      const og = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+      await og.goto('file://' + tmp); await og.evaluate(() => document.fonts.ready);
+      await og.screenshot({ path: path.join(dir, `${slug}-og.jpg`), type: 'jpeg', quality: 84 });
+      await og.close(); fs.unlinkSync(tmp);
+      jobs.push({ file: `${slug}-og.jpg` });
+    }
     console.log(slug + ': ' + jobs.map(j => `${j.file.replace(slug, '')} ${(fs.statSync(path.join(dir, j.file)).size / 1024).toFixed(0)}KB`).join(', '));
   }
 }
