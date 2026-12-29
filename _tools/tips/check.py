@@ -29,8 +29,17 @@ BANNED_WORDS = ['delve', 'tapestry', 'beacon', 'revolutionize', 'revolutionise',
                 'robust', 'empower', 'furthermore', 'moreover', 'notably', 'crucial', 'vital', 'paramount',
                 'workshop', 'seamless', 'unparalleled']
 BANNED_PHRASES = ['no obligation', 'no charge', 'free diagnostic', 'our tech team']
-# Words that would turn a guide into a how-to (Tech Tips rule: never how to
-# fix it, never how to check it). A hit is a WARN to read in context.
+# Owner rule: a guide NEVER tells the reader how to do it themselves. It
+# says why to bring it to us. These phrases are instructions or invitations
+# to DIY and FAIL outright.
+DIY_FAIL = ['do it yourself', 'yourself at home', 'step-by-step', 'step by step', 'follow these steps',
+            'how to fix', 'how to replace', 'how to clean', 'how to install', 'how to check', 'how to repair',
+            'how to remove', 'how to upgrade', 'you can try', 'try this', "here's how", 'heres how',
+            'you will need', "you'll need", 'what you need:', 'tools you need', 'first, open', 'next, remove',
+            'carefully remove', 'gently pry', 'unplug the battery', 'remove the screws', 'buy a replacement',
+            'order a replacement', 'save money by', 'diy guide', 'diy fix', 'diy repair']
+# Words that can drift towards a how-to. A hit is a WARN to read in context
+# (talking about why a home attempt goes wrong is fine; explaining it is not).
 DIY = ['step 1', 'step one', 'click ', 'download', 'settings app', 'control panel', 'task manager',
        'device manager', 'command prompt', 'unscrew', 'press and hold', 'go to settings', 'run a scan',
        'open the case', 'try restarting', 'you can fix', 'fix it yourself', 'how to fix', 'regedit',
@@ -214,6 +223,13 @@ def check(slug, ctx):
         F('a price is typed into the guide; prices come from price_key only')
     if re.search(r'\bAli\b', body):
         F("the owner's name is in the copy")
+    diy_bad = [d for d in DIY_FAIL if d in low]
+    if diy_bad:
+        F(f'how-to wording (owner rule: never how to do it yourself, always why bring it to us): {diy_bad}')
+    if not fm.get('diy_risk'):
+        STRICT('diy_risk is missing: one paragraph on why a home attempt at this goes wrong (never how it is done)')
+    elif words(fm.get('diy_risk')) < 35:
+        W('diy_risk is short; say what is at risk for this fault in 35 words or more')
     diy = [d.strip() for d in DIY if d in low]
     if diy:
         W(f'possible how-to wording, read in context (guides never say how to fix or check): {diy}')

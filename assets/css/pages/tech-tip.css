@@ -1,5 +1,9 @@
 /* ==========================================================
-   tech-tip.css   VERSION 7
+   tech-tip.css   VERSION 8
+   v8: "Why bring it to us" box before the costs (.tip-why): the guide's
+   diy_risk paragraph, four true points and a quote button. Order
+   after the causes: More Tech Tips, Why bring it to us, costs, the quote
+   request, and the FAQ last (owner).
    v7: each guide's photo in the hero (.tip-figure, beside the headline
    from 1101px) and photo cards under More Tech Tips (.tip-more-card).
    Page stylesheet for the /tech-tips/<slug> cluster
@@ -169,8 +173,15 @@ body:has(.tip-page) { overflow-x: clip; }
 .tip-nudge a:where(:not([class])) { font-size: 0.9375rem; font-weight: 600; line-height: 1.55; color: var(--ink); text-decoration: underline; text-decoration-color: var(--lvl-3); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
 
 /* ---------- cost table ---------- */
+/* ---------- why bring it to us: the case for us, never for DIY ---------- */
+.tip-why { margin: 0 0 2rem; padding: 1.75rem 1.75rem 1.5rem; background: var(--blue-lt); border: 1px solid var(--blue-mid); border-radius: 20px; }
+.tip-why .tip-prose { margin-bottom: 1.25rem; }
+.tip-why-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 1.5rem; }
+.tip-why-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9375rem; line-height: 1.55; color: var(--ink2); }
+.tip-why-tick { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 3px; color: var(--blue); }
+.tip-why-act { margin: 1.5rem 0 0; }
 .tip-costs { margin: 0 0 1rem; padding: 1.75rem 1.75rem 1.5rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; scroll-margin-top: calc(var(--nav-h) + 1.25rem); }
-.tip-costs > .tip-h2 { border-top: 0; padding-top: 0; }
+.tip-costs > .tip-h2, .tip-why > .tip-h2 { border-top: 0; padding-top: 0; }
 .tip-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 0; font-size: 0.9375rem; }
 .tip-table > thead > tr > th { text-align: left; font-size: 0.78125rem; font-weight: 600; color: var(--muted); padding: 0 0.75rem 0.5rem 0; border-bottom: 1.5px solid var(--border2); }
 .tip-table > tbody > tr > th { text-align: left; vertical-align: top; padding: 0.8rem 0.75rem 0.8rem 0; border-bottom: 1px solid var(--border); line-height: 1.45; font-weight: 600; color: var(--ink); }
@@ -190,6 +201,7 @@ body:has(.tip-page) { overflow-x: clip; }
 
 /* ---------- more guides (renders only once another is built) ----------
    Three cards, each with its guide's photo; a row each on phones. */
+.tip-more { margin: 0 0 3rem; }
 .tip-more-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .tip-more-item { display: flex; }
 .tip-more-card { display: flex; flex-direction: column; width: 100%; overflow: hidden; background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; text-decoration: none; transition: border-color 0.2s ease; }
@@ -281,6 +293,9 @@ body:has(.tip-page) { overflow-x: clip; }
 
   /* Every block and every section ends 48 above the next */
   .tip-index, .tip-costs { margin-bottom: var(--m-section); padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
+  .tip-why { margin-bottom: var(--m-section); padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
+  .tip-why-list { grid-template-columns: minmax(0, 1fr); gap: var(--m-gap-rows); }
+  .tip-why-item { font-size: var(--m-text); }
   .tip-faq, .tip-more { margin-bottom: var(--m-section); }
   .tip-cause { margin-bottom: var(--m-gap-cards); padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
   .tip-hero { padding-bottom: var(--m-section); margin-bottom: var(--m-section); }

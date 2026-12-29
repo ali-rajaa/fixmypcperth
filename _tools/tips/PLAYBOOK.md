@@ -1,10 +1,18 @@
 # Tech Tips daily guide: the playbook
 
-One new guide goes up every day (owner, December 2026). Each one targets a
-real search people make when something is wrong with their computer, so it
-can rank and bring in bookings, and each one has its own photo that shows
-exactly what the guide is about. This file is the whole procedure. Follow
-it top to bottom; do not skip the checks.
+One new guide goes up every day (owner, December 2026), straight to the
+live site. Each one targets a real search people make when something is
+wrong with their computer, so it can rank and bring in bookings, and each
+one has its own photo that shows exactly what the guide is about. This
+file is the whole procedure. Follow it top to bottom; do not skip the
+checks.
+
+**The owner's rule, above every other: never tell the reader how to do it
+themselves.** A guide explains what is wrong, how urgent it is, what it
+costs, and why to bring it to us. Not one step, tool, setting or tip that
+would let someone attempt it at home. Talking about why a home attempt
+goes wrong (what it puts at risk) is good; explaining how it is done is
+never allowed.
 
 Files (all under `_tools/`, which Jekyll never publishes):
 
@@ -28,14 +36,19 @@ exactly once.
 
 ## 1. Pick the topic
 
-Take the first `status: todo` entry in `topics.yml`. Skip it (and note why
-in its `why:`) if a guide with that slug already exists, or if its primary
+Take the first `status: todo` entry in `topics.yml` (the list is the next
+100 days in order; `planned` is its due date). Skip it (and note why in
+its `why:`) if a guide with that slug already exists, or if its primary
 keyword is already the target of a guide or a service page.
 
 If fewer than 14 `todo` topics remain, add new ones at the end of the todo
 list today, following the rules at the top of `topics.yml`: a question
 people ask when something is already wrong, not a service page's term, not
-already covered, every price key real.
+already covered, every price key real. Keep the groups balanced across
+everything we sell (screens, cleans and heat, SSD and storage, RAM,
+Windows and resets, battery and power, virus and security, data and
+backup, home network and setup, gaming, business IT, other repairs), with
+no group two days running.
 
 ## 2. Research before writing
 
@@ -65,6 +78,10 @@ Front matter:
 - `date` and `updated`: today's date in Perth, `"YYYY-MM-DD"`.
 - `read_min`: words divided by 200, rounded.
 - `image_alt`: what the photo shows, plainly, 15 to 125 characters.
+- `diy_risk`: one paragraph, 35 to 90 words, on why a home attempt at this
+  fault goes wrong: fragile parts, the wrong part, files at risk, safety.
+  It shows under "Why bring it to us". It says what is at risk, never how
+  the job is done. See the model guide.
 - `quote_service`: one of the `quote_options` values in `services.yml`.
 - `service_page`: the service page the topic hands off to.
 - The keyword comment block, as in the model guide.
@@ -87,11 +104,18 @@ Body:
   where the link helps the reader. Every link must go to a page that
   exists.
 
+Page order (the layout does this; do not fight it): the causes, More
+Tech Tips, "Why bring it to us", the cost table, the quote request, and
+the FAQ last.
+
 House rules (the checker enforces most of them, all of them still apply):
 
-- **Never how to fix it, never how to check it.** A guide explains what a
-  cause is, why it happens, how urgent it is and what it costs. No steps,
-  no settings, no downloads, no tools, no "if it does X, it is Y".
+- **Never how to do it yourself, always why to bring it to us** (owner).
+  A guide explains what a cause is, why it happens, how urgent it is and
+  what it costs. No steps, no settings, no downloads, no tools, no parts
+  to buy, no "if it does X, it is Y". Every cause should leave the reader
+  thinking "I need this looked at", and the text should point them to the
+  quote request.
 - **No typed prices.** Prices come only from `price_key` (the cost table).
   Never write a dollar figure in the text, FAQs, title or description.
 - No em dashes or en dashes. No banned words (list in `check.py`). Never

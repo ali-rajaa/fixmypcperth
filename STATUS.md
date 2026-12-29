@@ -1251,6 +1251,12 @@ the hub opens on the newest guide as "Latest guide" and every card shows
 its photo. The sitemap lists each guide's photo. images.pexels.com is
 allowed on the Default cloud environment for this.
 
+Owner rules for every guide (December 2026): never how to do it yourself,
+always why to bring it to us (`diy_risk` paragraph plus the "Why bring it
+to us" box); the page runs causes, More Tech Tips, Why bring it to us,
+costs, the quote request, and the FAQ last. `topics.yml` holds the next
+100 days, spread across everything we sell, no type two days running.
+
 - Guides say what a symptom **means**, how urgent it is, and what it costs.
   **Never how to fix it.** No steps, no downloads, no settings to change.
   The live `/blog` versions break this and are rewritten, not ported.

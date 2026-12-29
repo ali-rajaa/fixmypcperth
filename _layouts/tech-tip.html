@@ -21,6 +21,9 @@ layout: default
     Optional   service_page: slug of the service page that sells this
                job. Linked from the costs section only once its
                service_links entry in _data/suburbs.yml is built: true.
+    Written    diy_risk: one paragraph on why a home attempt at this fault
+               goes wrong (what is at risk, never how it is done). Shown
+               under "Why bring it to us".
     Photo      image_alt: what the guide's photo shows, as alt text. The
                photo itself comes from _tools/tips/photos.json through
                _tools/tips/render.js (hero, schema crops, share card).
@@ -192,6 +195,67 @@ layout: default
     </section>
     {%- endfor %}
 
+    {%- comment -%}
+      More Tech Tips sits straight after the causes, so the page ends on the
+      way to book: why bring it to us, the costs, the quote request, then
+      the FAQ last (owner, December 2026). It lists the guides listed under this guide's related: key in
+      _data/techtips.yml, chosen by topic. A guide with no related: list
+      falls back to the three newest. By date alone the oldest guide was
+      never linked from any other guide.
+    {%- endcomment -%}
+    {%- assign _me = site.data.techtips.posts | where: "slug", page.slug | first -%}
+    {%- assign _n = 0 -%}
+    {%- capture _items -%}
+      {%- if _me.related -%}
+        {%- for _rs in _me.related -%}
+          {%- assign _o = site.data.techtips.posts | where: "slug", _rs | first -%}
+          {%- if _o and _o.slug != page.slug and _n < 3 -%}
+            {%- assign _n = _n | plus: 1 %}
+        {%- assign _oi = "/assets/img/tech-tips/" | append: _o.slug | append: "-800.webp" -%}{%- assign _oif = site.static_files | where: "path", _oi | first %}
+        <li class="tip-more-item"><a class="tip-more-card" href="/tech-tips/{{ _o.slug }}">{% if _oif %}<img class="tip-more-img" src="{{ _oi }}" width="800" height="450" alt="" loading="lazy" decoding="async">{% endif %}<span class="tip-more-text"><span class="tip-more-cat">{{ _o.category | escape }}</span><span class="tip-more-title">{{ _o.title | escape }}</span></span></a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign _built = site.data.techtips.posts | sort: "date" | reverse -%}
+        {%- for _o in _built -%}
+          {%- if _o.slug != page.slug and _n < 3 -%}
+            {%- assign _n = _n | plus: 1 %}
+        {%- assign _oi = "/assets/img/tech-tips/" | append: _o.slug | append: "-800.webp" -%}{%- assign _oif = site.static_files | where: "path", _oi | first %}
+        <li class="tip-more-item"><a class="tip-more-card" href="/tech-tips/{{ _o.slug }}">{% if _oif %}<img class="tip-more-img" src="{{ _oi }}" width="800" height="450" alt="" loading="lazy" decoding="async">{% endif %}<span class="tip-more-text"><span class="tip-more-cat">{{ _o.category | escape }}</span><span class="tip-more-title">{{ _o.title | escape }}</span></span></a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- if _n > 0 %}
+    <section class="tip-more" aria-labelledby="more-h">
+      <h2 class="tip-h2" id="more-h">More Tech Tips</h2>
+      <ul class="tip-more-list">{{ _items }}
+      </ul>
+    </section>
+    {%- endif %}
+
+    {%- comment -%}
+      Why bring it to us (owner, December 2026): every guide makes the case
+      for having us do the job, never for doing it yourself. diy_risk is
+      the guide's own paragraph on why a home attempt goes wrong for this
+      fault (what is at risk, never how it is done). The four points under
+      it are true of every repair and are stated elsewhere on the site.
+    {%- endcomment -%}
+    {%- capture _tk %}<svg class="tip-why-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{% endcapture %}
+    <section class="tip-why" id="why-us" aria-labelledby="why-h">
+      <h2 class="tip-h2" id="why-h">Why bring it to us</h2>
+      {%- if page.diy_risk %}
+      <div class="tip-prose"><p>{{ page.diy_risk | escape }}</p></div>
+      {%- endif %}
+      <ul class="tip-why-list">
+        <li class="tip-why-item">{{ _tk }}<span><strong>A fixed price first.</strong> You know what it costs before we start, never an hourly rate.</span></li>
+        <li class="tip-why-item">{{ _tk }}<span><strong>The real cause, found by testing.</strong> You pay for the fix the machine needs, not a guess.</span></li>
+        <li class="tip-why-item">{{ _tk }}<span><strong>Parts quoted before we order them.</strong> No surprises on the bill.</span></li>
+        <li class="tip-why-item">{{ _tk }}<span><strong>A 30-day labour warranty</strong> on every repair we do.</span></li>
+      </ul>
+      <p class="tip-why-act"><a href="#quote" class="tip-btn tip-btn-primary" data-track="why_quote">Get a fixed price</a></p>
+    </section>
+
     <section class="tip-costs" id="costs" aria-labelledby="costs-h">
       <h2 class="tip-h2" id="costs-h">What each fix costs</h2>
       <div class="tip-prose">
@@ -246,42 +310,6 @@ layout: default
     </section>
     {%- endif %}
 
-    {%- comment -%}
-      More Tech Tips: the guides listed under this guide's related: key in
-      _data/techtips.yml, chosen by topic. A guide with no related: list
-      falls back to the three newest. By date alone the oldest guide was
-      never linked from any other guide.
-    {%- endcomment -%}
-    {%- assign _me = site.data.techtips.posts | where: "slug", page.slug | first -%}
-    {%- assign _n = 0 -%}
-    {%- capture _items -%}
-      {%- if _me.related -%}
-        {%- for _rs in _me.related -%}
-          {%- assign _o = site.data.techtips.posts | where: "slug", _rs | first -%}
-          {%- if _o and _o.slug != page.slug and _n < 3 -%}
-            {%- assign _n = _n | plus: 1 %}
-        {%- assign _oi = "/assets/img/tech-tips/" | append: _o.slug | append: "-800.webp" -%}{%- assign _oif = site.static_files | where: "path", _oi | first %}
-        <li class="tip-more-item"><a class="tip-more-card" href="/tech-tips/{{ _o.slug }}">{% if _oif %}<img class="tip-more-img" src="{{ _oi }}" width="800" height="450" alt="" loading="lazy" decoding="async">{% endif %}<span class="tip-more-text"><span class="tip-more-cat">{{ _o.category | escape }}</span><span class="tip-more-title">{{ _o.title | escape }}</span></span></a></li>
-          {%- endif -%}
-        {%- endfor -%}
-      {%- else -%}
-        {%- assign _built = site.data.techtips.posts | sort: "date" | reverse -%}
-        {%- for _o in _built -%}
-          {%- if _o.slug != page.slug and _n < 3 -%}
-            {%- assign _n = _n | plus: 1 %}
-        {%- assign _oi = "/assets/img/tech-tips/" | append: _o.slug | append: "-800.webp" -%}{%- assign _oif = site.static_files | where: "path", _oi | first %}
-        <li class="tip-more-item"><a class="tip-more-card" href="/tech-tips/{{ _o.slug }}">{% if _oif %}<img class="tip-more-img" src="{{ _oi }}" width="800" height="450" alt="" loading="lazy" decoding="async">{% endif %}<span class="tip-more-text"><span class="tip-more-cat">{{ _o.category | escape }}</span><span class="tip-more-title">{{ _o.title | escape }}</span></span></a></li>
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endif -%}
-    {%- endcapture -%}
-    {%- if _n > 0 %}
-    <section class="tip-more" aria-labelledby="more-h">
-      <h2 class="tip-h2" id="more-h">More Tech Tips</h2>
-      <ul class="tip-more-list">{{ _items }}
-      </ul>
-    </section>
-    {%- endif %}
 
   </div>
   </div>
