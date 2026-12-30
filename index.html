@@ -1185,8 +1185,41 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
       : 'Open the instant quote form');
   }
 
+  /* The animation. CSS transitions the height of .hc-collapse; this sets
+     it in pixels from the height on screen right now to the height it is
+     heading for, then hands back to CSS (auto when open, 0 when closed)
+     once it lands. Reading the live height means a second tap part-way
+     through reverses smoothly from where it is instead of jumping. */
+  var wrap = card.querySelector('.hc-collapse');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var run = 0;
+  function settle() { wrap.style.transition = ''; wrap.style.height = ''; }
+  function animateTo(open) {
+    run++;
+    if (!wrap || !mq.matches || reduce.matches) { settle(); setOpen(open); return; }
+    var from = wrap.getBoundingClientRect().height;
+    wrap.style.transition = 'none';
+    wrap.style.height = from + 'px';
+    setOpen(open);
+    var to = open ? wrap.scrollHeight : 0;
+    if (Math.abs(to - from) < 1) { settle(); return; }
+    void wrap.offsetHeight;          /* commit the start height first */
+    wrap.style.transition = '';
+    wrap.style.height = to + 'px';
+    var mine = run;
+    var done = function (e) {
+      if (e && (e.target !== wrap || e.propertyName !== 'height')) return;
+      wrap.removeEventListener('transitionend', done);
+      if (mine === run) settle();
+    };
+    wrap.addEventListener('transitionend', done);
+    setTimeout(function () { if (mine === run) { wrap.removeEventListener('transitionend', done); settle(); } }, 600);
+  }
+  /* Opening with no animation, for links that scroll to the card. */
+  function snapOpen() { run++; settle(); setOpen(true); }
+
   toggle.addEventListener('click', function () {
-    setOpen(card.classList.contains('is-collapsed'));
+    animateTo(card.classList.contains('is-collapsed'));
   });
 
   /* The sticky bottom bar links to #top-quote. If the card were collapsed
@@ -1195,16 +1228,16 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
      after this script has already run. */
   document.addEventListener('click', function (e) {
     var link = e.target.closest ? e.target.closest('a[href="#top-quote"]') : null;
-    if (link) setOpen(true);
+    if (link) snapOpen();
   });
 
   /* Anyone arriving on /#top-quote gets it open too. */
-  if (window.location.hash === '#top-quote') setOpen(true);
+  if (window.location.hash === '#top-quote') snapOpen();
 
   /* Past 720px the collapse CSS does not apply, so the card is visible
      whatever the class says. Reset the state so aria-expanded stays
      truthful after a rotation or a resize. */
-  function syncToViewport() { if (!mq.matches) setOpen(true); }
+  function syncToViewport() { if (!mq.matches) snapOpen(); }
   if (mq.addEventListener) mq.addEventListener('change', syncToViewport);
   else if (mq.addListener) mq.addListener(syncToViewport);
   syncToViewport();

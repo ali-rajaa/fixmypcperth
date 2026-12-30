@@ -52,7 +52,32 @@ function trackLead(formName) {
    tick on screen briefly so the change reads, then runs `then`.
    formShow reveals a confirmation with the shared fade and lift.
    ============================================================ */
+
+/* The "sent" chime (assets/audio/booking-chime.mp3), the same sound
+   FixMyHome Perth plays when a booking is confirmed. An audio element
+   plays on iPhones even with the ringer on silent, like a video does.
+   iPhones only let it play later if a tap started it first, so
+   formUnlockSound starts it muted on the Send tap and stops it straight
+   away. formChime then plays it when the send succeeds. If anything
+   fails there is just no sound, and the form carries on. */
+var formSnd = null;
+function formUnlockSound() {
+  try {
+    if (!formSnd) { formSnd = new Audio('/assets/audio/booking-chime.mp3'); formSnd.preload = 'auto'; }
+    formSnd.muted = true;
+    var p = formSnd.play();
+    if (p && p.then) p.then(function () { formSnd.pause(); formSnd.currentTime = 0; formSnd.muted = false; }).catch(function () { formSnd.muted = false; });
+    else { formSnd.pause(); formSnd.muted = false; }
+  } catch (err) { formSnd = null; }
+}
+function formChime() {
+  try {
+    if (formSnd) { formSnd.pause(); formSnd.muted = false; formSnd.currentTime = 0; formSnd.volume = 0.9; var p = formSnd.play(); if (p && p.catch) p.catch(function () {}); }
+  } catch (err) { /* no sound is fine */ }
+  if (navigator.vibrate) navigator.vibrate(12);
+}
 function formSending(btn) {
+  formUnlockSound();
   if (!btn.hasAttribute('data-label')) btn.setAttribute('data-label', btn.innerHTML);
   btn.style.minWidth = btn.offsetWidth + 'px';
   btn.disabled = true;
@@ -62,6 +87,7 @@ function formSending(btn) {
   btn.innerHTML = '<span class="btn-state"><span class="btn-spin" aria-hidden="true"></span>Sending</span>';
 }
 function formSent(btn, then) {
+  setTimeout(formChime, 120);
   btn.classList.remove('is-sending');
   btn.classList.add('is-sent');
   btn.removeAttribute('aria-busy');

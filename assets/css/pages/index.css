@@ -1,3 +1,4 @@
+/* index.css   VERSION 9 - instant quote card opens and closes smoothly on phones: a pixel height set by the script (cheap to animate) in place of grid-template-rows 0fr/1fr, which re-measured the whole form every frame and stuttered; the body fades; the bottom margin eases instead of jumping. */
 /* index.css   VERSION 8 - contact card redesign: WhatsApp-only, email row, turnaround panel (.vc-*), old .contact-link/.visit-status rules removed.
 /* index.css   VERSION 7 - adds prefers-reduced-transparency + prefers-contrast, kills the iOS tap flash that fought the press feedback, and converts fluid-heading tracking from px to em so it scales with the clamp().
 /* index.css   VERSION 6 - Apple-design pass: critically damped hover, instant press feedback, reduced-motion sweep. .wa-bubble moved to shell.css (was duplicated, and shell.css is where it belongs since it ships in a shared include). :root tokens intact. */
@@ -592,7 +593,7 @@ body { padding-top:var(--mob-nav-h); }
 .hero-rating-score { font-family:var(--display); font-size:0.9375rem; font-weight:800; letter-spacing:-0.01em; line-height:1; color:var(--ink); }
 .hero-rating-link { font-size:0.8125rem; font-weight:600; color:var(--blue); text-decoration:underline; text-decoration-color:var(--blue-mid); text-underline-offset:3px; }
 .mq-rating { display:none; }
-.hero-card { display:block; order:-1; max-width:none; margin-bottom:1.75rem; box-shadow:0 6px 28px rgba(15,23,42,0.12); }
+.hero-card { display:block; order:-1; max-width:none; margin-bottom:1.75rem; box-shadow:0 6px 28px rgba(15,23,42,0.12); transition:margin-bottom 0.36s var(--ease-settle); }
 .hero-devices { margin-bottom:1.1rem; font-size:var(--m-h1); }
 .hero-device { width:38px; height:38px; }
 .hero-device:nth-child(5) { display:none; }
@@ -698,22 +699,19 @@ body { padding-top:var(--mob-nav-h); }
    there is no other sign that the tap registered. */
 .hc-toggle:active { background:rgba(255,255,255,0.07); }
 
-/* Animating grid-template-rows rather than max-height. The card changes
-   height between step 1 and step 2 of the form, so any fixed max-height
-   would either clip it or leave a pause at the end of the animation.
-   0fr to 1fr needs no guessed number. */
-/* overflow:hidden must sit on the grid container, not the item. The body
-   carries 1.35rem of padding, and with box-sizing:border-box that padding
-   is its floor, so at 0fr the row is 0 but the item still measured 43px
-   until the container clipped it. */
-.hc-collapse { display:grid; grid-template-rows:1fr; overflow:hidden; transition:grid-template-rows 0.32s cubic-bezier(0.4,0,0.2,1); }
-.hc-collapse > .hc-body { min-height:0; transition:padding 0.32s cubic-bezier(0.4,0,0.2,1); }
-/* box-sizing is border-box, so the body's padding is its height floor. At 0fr
-   the row is 0 but the item still measured 43px, which left a stub under the
-   bar. The padding animates out with the row so the card really does close to
-   just the bar. */
+/* Open and close. The script in index.html sets a pixel height on
+   .hc-collapse while it animates, starting from the height on screen, so a
+   second tap part-way reverses from where it is, then clears it, and the
+   two rules below hold the resting states (auto when open, 0 when closed).
+   A pixel height on a plain block is cheap to animate: the form inside is
+   laid out once and simply clipped. The old grid-template-rows 0fr/1fr
+   re-measured the whole form on every frame, which stuttered on phones.
+   The step 1 to step 2 change still works because the open height is
+   auto once the animation ends. */
+.hc-collapse { overflow:hidden; transition:height 0.36s var(--ease-settle); }
+.hc-collapse > .hc-body { transition:opacity 0.28s ease; }
 
-.hero-card.is-collapsed .hc-collapse { grid-template-rows:0fr; }
+.hero-card.is-collapsed .hc-collapse { height:0; }
 .hero-card.is-collapsed .hc-chevron { transform:rotate(0deg); }
 /* One label always showing, and it names what the next tap does. Both spans
    live in the same flex slot, so only one is ever in flow and there is no
@@ -726,9 +724,9 @@ body { padding-top:var(--mob-nav-h); }
 /* Hidden only once the animation has finished, otherwise it disappears
    mid-collapse. Without this a keyboard or screen reader user tabs
    straight into an invisible form. */
-.hero-card.is-collapsed .hc-collapse > .hc-body { padding-top:0; padding-bottom:0; visibility:hidden; transition:visibility 0s 0.32s; }
+.hero-card.is-collapsed .hc-collapse > .hc-body { opacity:0; visibility:hidden; transition:opacity 0.18s ease, visibility 0s 0.36s; }
 @media (prefers-reduced-motion: reduce) {
-  .hc-collapse, .hc-chevron, .hc-collapse > .hc-body { transition:none; }
+  .hero-card, .hc-collapse, .hc-chevron, .hc-collapse > .hc-body { transition:none; }
   .hc-hint { animation:none; }
   .hero-card.is-collapsed .hc-collapse > .hc-body { transition:none; }
 }
