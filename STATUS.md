@@ -7,7 +7,11 @@ file instead of being re-told everything.
 on purpose (26 Sep 2026). All work happens in `ali-rajaa/fixmypcperth` and
 is pushed straight to `main`, which deploys www.fixmypcperth.com. There is
 no preview, so verify locally (build, verify_page.py, screenshots) before
-every push, and show the owner screenshots first for bigger changes.
+every push.
+
+**Always publish live (owner, 30 December 2026: "ALWAYS DO LIVE").** Once
+the local checks pass, push to `main`, run verify-live, then show the owner
+screenshots of the live result. Do not stop to ask before pushing.
 
 **Read this first, then work from the live repo.** The house rules live in
 the `fixmypcperth-jekyll` skill, which loads on its own. Do not re-decide
@@ -1248,6 +1252,15 @@ repair, slow computer and gaming pages and the overheating guide link to it;
 the overheating guide and every upcoming cleaning guide hand off to it.
 "laptop repair perth" stays with laptop-repair-perth and "computer repair
 perth" with the homepage. Share card: assets/img/services/laptop-cleaning-perth-og.jpg.
+
+Keyword audit (30 December 2026): the H2s carry "thermal paste
+replacement", "laptop overheating", "laptop service and maintenance" and
+"Canning Vale"; a "What does a laptop service include?" FAQ was added. The
+laptop repair, slow computer and gaming pages link here with keyword anchors
+(laptop cleaning service, laptop dust cleaning, gaming laptop cleaning), never
+"laptop cleaning page". The slow computer page's title and an H2 now carry
+"slow laptop". The loud fan guide targets "why is my laptop fan so loud" so
+it does not compete with this page.
 
 ## Service page photos (owner, December 2026)
 

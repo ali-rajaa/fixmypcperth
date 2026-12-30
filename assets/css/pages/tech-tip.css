@@ -1,5 +1,7 @@
 /* ==========================================================
-   tech-tip.css   VERSION 8
+   tech-tip.css   VERSION 9
+   v9: phones read tighter (owner): guide text at 1.65 line height with
+   14px between paragraphs, so the cause cards are shorter.
    v8: "Why bring it to us" box before the costs (.tip-why): the guide's
    diy_risk paragraph, four true points and a quote button. Order
    after the causes: More Tech Tips, Why bring it to us, costs, the quote
@@ -287,7 +289,7 @@ body:has(.tip-page) { overflow-x: clip; }
      under the intro; then 48 to the next block */
   .tip-crumbs { margin-bottom: 24px; }
   .tip-h1, .tip-hero .tip-h1 { font-size: var(--m-h1); margin-bottom: 16px; }
-  .tip-lede { margin-bottom: 24px; font-size: var(--m-text); }
+  .tip-lede { margin-bottom: 24px; font-size: var(--m-text); line-height: 1.65; }
   .tip-head { margin-bottom: var(--m-section); }
   .tip-head > :last-child { margin-bottom: 0; }
 
@@ -307,11 +309,12 @@ body:has(.tip-page) { overflow-x: clip; }
 
   /* Headings */
   .tip-h2, .tip-faq .tip-h2 { font-size: var(--m-h2); margin-bottom: var(--m-h2-space); }
+  .tip-urgency { margin-bottom: 12px; }
   .tip-head .tip-act { margin-bottom: var(--m-block); }
   .tip-byline { padding-bottom: var(--m-block); margin-bottom: 0; }
 
   /* Text */
-  .tip-prose > p { font-size: var(--m-text); }
+  .tip-prose > p { margin-bottom: 14px; font-size: var(--m-text); line-height: 1.65; }
   .tip-more-cat { font-size: var(--m-text-min); margin: 0 0 0.2rem; }
   .tip-more-list { grid-template-columns: minmax(0, 1fr); gap: var(--m-gap-rows); }
   .tip-more-card { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--m-card-radius); }

@@ -17,7 +17,9 @@
 #     pages own "laptop repair perth", "laptop cleaning perth", "virus removal perth", "data recovery
 #     perth", "laptop screen repair perth", "slow computer repair perth",
 #     "windows reinstall perth", "gaming pc build perth", "computer upgrades
-#     perth", "computer won't turn on"). A guide answers the question and
+#     perth", "computer won't turn on"; the laptop cleaning page also owns
+#     "loud laptop fan", "laptop service", "laptop maintenance" and
+#     "thermal paste replacement"). A guide answers the question and
 #     links to the service page; it never competes with it.
 #   - no two guides share a primary keyword (the done list at the end
 #     tracks the published ones).
@@ -192,11 +194,11 @@ topics:
     why: machine is on but unusable; screen repair bookings
     status: todo
 
-  # Day 29
+  # Day 14
   - slug: laptop-fan-loud
-    heading: "Loud Laptop Fan? What the Noise Means and What It Costs"
-    primary: loud laptop fan
-    secondary: [laptop fan loud, laptop fan noise, laptop fan grinding, laptop fan always running]
+    heading: "Why Is My Laptop Fan So Loud? What It Means and the Cost"
+    primary: why is my laptop fan so loud
+    secondary: [laptop fan noise, laptop fan grinding, laptop fan always running, laptop fan loud]
     group: Cleaning and heat
     planned: 2027-01-12
     service: laptop-cleaning-perth
