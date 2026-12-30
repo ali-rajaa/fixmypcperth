@@ -63,6 +63,15 @@
       0.5
     ]
   },
+  "laptop-screen-flickering": {
+    "pexels": 28379999,
+    "page": "https://www.pexels.com/photo/a-person-holding-up-a-laptop-with-a-broken-screen-28379999/",
+    "shows": "A laptop held up in someone's hands, its screen filled with coloured vertical lines and glitches",
+    "focus": [
+      0.6,
+      0.42
+    ]
+  },
   "_hub": {
     "pexels": 37489058,
     "page": "https://www.pexels.com/photo/technician-repairing-laptop-s-internal-components-37489058/",

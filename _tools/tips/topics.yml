@@ -36,19 +36,6 @@
 
 topics:
 
-  # Day 1
-  - slug: laptop-screen-flickering
-    heading: "Laptop Screen Flickering or Lines on the Screen? The Causes"
-    primary: laptop screen flickering
-    secondary: [lines on laptop screen, laptop screen glitching, laptop screen goes black and comes back, vertical lines on screen]
-    group: Screens
-    planned: 2026-12-30
-    service: laptop-screen-repair-perth
-    prices: [screen-flicker-or-line-repair, laptop-screen-standard, laptop-hinge-repair, diagnostic-repair-all-in]
-    photo: a laptop screen with visible lines or flicker
-    why: different query from "cracked screen"; repair intent once it starts
-    status: todo
-
   # Day 2
   - slug: gaming-laptop-overheating
     heading: "Gaming Laptop Overheating? Why It Throttles and the Fix Cost"
@@ -1337,6 +1324,18 @@ topics:
     status: todo
 
   # ---- Published ----------------------------------------------------------
+
+  - slug: laptop-screen-flickering
+    heading: "Laptop Screen Flickering or Lines? 6 Causes and What They Cost"
+    primary: laptop screen flickering
+    secondary: [lines on laptop screen, laptop screen glitching, laptop screen goes black and comes back, vertical lines on screen]
+    group: Screens
+    planned: 2026-12-30
+    service: laptop-screen-repair-perth
+    prices: [screen-flicker-or-line-repair, laptop-hinge-repair, laptop-screen-standard, liquid-spill-clean-repair, diagnostic-repair-all-in, driver-updates-optimisation]
+    photo: a laptop screen with visible lines or flicker
+    why: different query from "cracked screen"; repair intent once it starts
+    status: done 2026-12-30
 
   - slug: why-is-my-laptop-overheating
     heading: "Why Is My Laptop Overheating? 6 Causes and What They Cost"
