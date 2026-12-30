@@ -38,19 +38,6 @@
 
 topics:
 
-  # Day 2
-  - slug: gaming-laptop-overheating
-    heading: "Gaming Laptop Overheating? Why It Throttles and the Fix Cost"
-    primary: gaming laptop overheating
-    secondary: [gaming laptop thermal throttling, gaming laptop fans loud, gaming laptop shutting down in games, repaste gaming laptop]
-    group: Cleaning and heat
-    planned: 2026-12-31
-    service: laptop-cleaning-perth
-    prices: [gaming-laptop-repaste-clean, overheating-honeywell, diagnostic-repair-all-in]
-    photo: a gaming laptop, ideally opened to show its cooling
-    why: summer; gaming owners spend on performance
-    status: todo
-
   # Day 3
   - slug: can-i-upgrade-my-laptop-to-ssd
     heading: "Can My Laptop Take an SSD? What Decides It"
@@ -1326,6 +1313,20 @@ topics:
     status: todo
 
   # ---- Published ----------------------------------------------------------
+
+  - slug: gaming-laptop-overheating
+    heading: "Gaming Laptop Overheating? Why It Throttles and the Fix Cost"
+    primary: gaming laptop overheating
+    secondary: [gaming laptop thermal throttling, gaming laptop fans loud, gaming laptop shutting down in games, repaste gaming laptop]
+    group: Cleaning and heat
+    planned: 2026-12-31
+    service: laptop-cleaning-perth
+    # overheating-honeywell dropped: the Honeywell pad is priced for everyday
+    # laptops only; a gaming laptop pad price is not set, so it is not offered.
+    prices: [gaming-laptop-repaste-clean, diagnostic-repair-all-in, laptop-battery-replacement, virus-malware-removal, driver-updates-optimisation]
+    photo: a gaming laptop, ideally opened to show its cooling
+    why: summer; gaming owners spend on performance
+    status: done 2026-12-31
 
   - slug: laptop-screen-flickering
     heading: "Laptop Screen Flickering or Lines? 6 Causes and What They Cost"

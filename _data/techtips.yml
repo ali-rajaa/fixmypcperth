@@ -36,6 +36,18 @@ meta:
 # from at least two others (by date the oldest guide was never linked from
 # any). Without it the layout falls back to the three newest guides.
 posts:
+- slug: gaming-laptop-overheating
+  title: Gaming Laptop Overheating? Why It Throttles and the Fix Cost
+  excerpt: The six reasons gaming laptops overheat, throttle and shut down mid-game, how urgent each one is,
+    and what each fix costs in Perth. Usually a fixed-price repaste.
+  category: Gaming
+  date: '2026-12-31'
+  read_min: 8
+  built: true
+  related:
+    - why-is-my-laptop-overheating
+    - how-to-tell-if-pc-has-virus
+    - how-much-does-pc-repair-cost-perth
 - slug: laptop-screen-flickering
   title: Laptop Screen Flickering or Lines? 6 Causes and What They Cost
   excerpt: The six reasons a laptop screen flickers, glitches or fills with lines, how urgent each one is,
@@ -57,8 +69,8 @@ posts:
   read_min: 8
   built: true
   related:
+    - gaming-laptop-overheating
     - why-is-my-pc-so-slow
-    - how-to-tell-if-pc-has-virus
     - laptop-screen-flickering
 - slug: why-is-my-pc-so-slow
   title: Why Is My PC So Slow? The 7 Real Causes
@@ -70,8 +82,8 @@ posts:
   built: true
   related:
     - why-is-my-laptop-overheating
+    - gaming-laptop-overheating
     - how-to-tell-if-pc-has-virus
-    - signs-hard-drive-failing
 - slug: how-to-tell-if-pc-has-virus
   title: 9 Signs Your PC Has a Virus (And What It Costs)
   excerpt: The nine warning signs of an infection, what each one means about how deep it has gone, and
