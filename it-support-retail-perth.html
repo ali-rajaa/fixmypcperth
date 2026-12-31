@@ -5,6 +5,7 @@ contact: email
 contact_form: "#audit"
 title: "IT Support for Retail Businesses Perth | From [[business-it-essential]]/Month"
 description: "Managed IT support for Perth retail businesses. POS and stock systems, payment network separation and sales records kept for the ATO. From [[business-it-essential]] a month."
+photo_alt: "Customer tapping a card on a payment terminal at a shop counter"
 form_css: true
 ---
 {%- comment -%}
@@ -31,6 +32,7 @@ form_css: true
   "name": "IT Support for Retail Businesses in Perth",
   "description": "Managed IT support for Perth retail businesses. POS and inventory systems, multi-terminal setups, payment network separation and sales record retention.",
   "url": "{{ site.url }}/it-support-retail-perth",
+  {% include page-photo.html part="schema" dir="business" slug="it-support-retail-perth" alt=page.photo_alt %}
   "provider": {
     "@type": "LocalBusiness",
     "@id": "{{ site.url }}/#business",
@@ -176,7 +178,7 @@ form_css: true
     <a href="/business-it-support#plans" class="ind-act-link">View plans and pricing</a>
   </div>
   </div>
-<aside class="summary-box ind-cover" aria-label="What this page covers">
+<aside class="summary-box ind-cover" aria-label="What this page covers">{%- include page-photo.html dir="business" slug="it-support-retail-perth" alt=page.photo_alt class="ind-cover-img" %}
     <div class="summary-box-title">What this page covers</div>
     <ul>
       <li>Why retail businesses need reliable managed IT support during trading hours</li>

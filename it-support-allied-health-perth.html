@@ -5,6 +5,7 @@ contact: email
 contact_form: "#audit"
 title: "IT Support for Allied Health Perth | From [[business-it-essential]]/Month"
 description: "Managed IT support for Perth allied health and medical practices. Cliniko, Best Practice, HICAPS and patient data handled under the Privacy Act. From [[business-it-essential]]/mo."
+photo_alt: "Clinician working at a desktop computer in a treatment room"
 form_css: true
 ---
 {%- comment -%}
@@ -40,6 +41,7 @@ form_css: true
   "name": "IT Support for Allied Health and Medical Practices in Perth",
   "description": "Managed IT support for Perth allied health and medical practices. Practice management software, HICAPS and Medicare terminals, telehealth, and patient record backup handled under the Privacy Act.",
   "url": "{{ site.url }}/it-support-allied-health-perth",
+  {% include page-photo.html part="schema" dir="business" slug="it-support-allied-health-perth" alt=page.photo_alt %}
   "provider": {
     "@type": "LocalBusiness",
     "@id": "{{ site.url }}/#business",
@@ -186,7 +188,7 @@ form_css: true
   </div>
   </div>
 <!-- SUMMARY BOX -->
-  <aside class="summary-box ind-cover" aria-label="What this page covers">
+  <aside class="summary-box ind-cover" aria-label="What this page covers">{%- include page-photo.html dir="business" slug="it-support-allied-health-perth" alt=page.photo_alt class="ind-cover-img" %}
     <div class="summary-box-title">What this page covers</div>
     <ul>
       <li>Why allied health and medical practices need reliable managed IT support</li>

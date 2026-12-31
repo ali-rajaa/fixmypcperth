@@ -5,6 +5,7 @@ contact: email
 contact_form: "#audit"
 title: "IT Support for Law Firms Perth | From [[business-it-essential]]/Month"
 description: "Managed IT support for Perth legal and conveyancing practices. LEAP, Smokeball and PEXA, trust account records and 7 year retention. From [[business-it-essential]] a month."
+photo_alt: "Lawyer working on a laptop at a desk beside the scales of justice"
 form_css: true
 ---
 {%- comment -%}
@@ -32,6 +33,7 @@ form_css: true
   "name": "IT Support for Legal Firms and Conveyancers in Perth",
   "description": "Managed IT support for Perth law firms and conveyancing practices. Practice management software, PEXA settlement reliability, trust account record retention and client confidentiality.",
   "url": "{{ site.url }}/it-support-legal-perth",
+  {% include page-photo.html part="schema" dir="business" slug="it-support-legal-perth" alt=page.photo_alt %}
   "provider": {
     "@type": "LocalBusiness",
     "@id": "{{ site.url }}/#business",
@@ -170,7 +172,7 @@ form_css: true
   </div>
   </div>
 <!-- SUMMARY BOX -->
-  <aside class="summary-box ind-cover" aria-label="What this page covers">
+  <aside class="summary-box ind-cover" aria-label="What this page covers">{%- include page-photo.html dir="business" slug="it-support-legal-perth" alt=page.photo_alt class="ind-cover-img" %}
     <div class="summary-box-title">What this page covers</div>
     <ul>
       <li>Why law firms and conveyancers need proactive, reliable managed IT support</li>

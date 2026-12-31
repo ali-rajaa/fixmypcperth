@@ -14,8 +14,9 @@ permalink: /sitemap.xml
   `updated` or `date`, and otherwise leaves lastmod out, rather than
   stamping every page with the build date, which tells Google nothing.
 
-  Each Tech Tips guide also lists its photo (image sitemap extension), so
-  Google Images finds the photos made by _tools/tips/render.js.
+  Each Tech Tips guide, service, suburb and business IT page also lists
+  its photo (image sitemap extension), so Google Images finds the photos
+  made by _tools/tips/render.js.
 {%- endcomment -%}
 {%- include site-pages.html -%}
 {%- assign _groups = "Main pages|Repair services|Business IT support|Suburbs|Tech Tips|Legal and site|Other" | split: "|" -%}
@@ -45,8 +46,13 @@ permalink: /sitemap.xml
     {%- if _mod %}
     <lastmod>{{ _mod | date: "%Y-%m-%d" }}</lastmod>
     {%- endif %}
-    {%- if _p.layout == "tech-tip" or _p.layout == "service" -%}
-    {%- if _p.layout == "service" %}{% assign _ti = "/assets/img/services/" | append: _p.slug | append: ".webp" %}{% else %}{% assign _ti = "/assets/img/tech-tips/" | append: _p.slug | append: ".webp" %}{% endif -%}
+    {%- assign _ti = nil -%}
+    {%- if _p.layout == "tech-tip" -%}{%- assign _ti = "/assets/img/tech-tips/" | append: _p.slug | append: ".webp" -%}
+    {%- elsif _p.layout == "service" -%}{%- assign _ti = "/assets/img/services/" | append: _p.slug | append: ".webp" -%}
+    {%- elsif _p.layout == "suburb" -%}{%- assign _ti = "/assets/img/suburbs/" | append: _p.slug | append: ".webp" -%}
+    {%- elsif _p.css == "industry" -%}{%- assign _ti = _u | remove_first: "/" | prepend: "/assets/img/business/" | append: ".webp" -%}
+    {%- endif -%}
+    {%- if _ti -%}
     {%- assign _tif = site.static_files | where: "path", _ti | first -%}
     {%- if _tif %}
     <image:image><image:loc>{{ site.url }}{{ _ti }}</image:loc></image:image>

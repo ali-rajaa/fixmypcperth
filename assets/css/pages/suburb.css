@@ -148,7 +148,9 @@ a { color: inherit; }
 .sub-hero::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * (var(--nav-h) + 3px + 2.5rem)); bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); background: radial-gradient(900px 420px at 85% 0%, rgba(21,96,255,0.08), transparent 70%), linear-gradient(180deg, var(--bg2), var(--bg)); border-bottom: 1px solid var(--border); }
 .sub-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3rem; align-items: center; }
 .sub-hero .sub-meta { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
-.sub-hero .travel-box { margin-bottom: 0; background: var(--bg); border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 18px 48px rgba(15,23,42,0.08); }
+.sub-hero .travel-box { overflow: hidden; margin-bottom: 0; background: var(--bg); border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 18px 48px rgba(15,23,42,0.08); }
+/* The page photo (_includes/page-photo.html) runs edge to edge across the top of the card, as on the service pages. */
+.travel-box-img { display: block; max-width: none; width: calc(100% + 3.2rem); height: auto; aspect-ratio: 16 / 9; margin: -1.5rem -1.6rem 1.25rem; object-fit: cover; }
 .sub-body h2:where(:not([class])) { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 1.65rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; margin: 2.4rem 0 0.9rem; margin-top: 3.25rem; margin-bottom: 1.1rem; }
 .sub-body h2:where(:not([class])):first-child { margin-top: 0; }
 .sub-body h3:where(:not([class])) { font-family: var(--display); font-size: 1.05rem; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; margin: 1.75rem 0 0.6rem; margin-top: 2rem; margin-bottom: 0.7rem; }
@@ -412,6 +414,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--b
   .faq-group > summary { font-size: 0.875rem; padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
   .price-row, .price-foot { padding: var(--m-card-pad); border-radius: var(--m-card-radius); }
   .sub-hero .travel-box { border-radius: var(--m-card-radius); }
+  .travel-box-img { width: 100%; margin: 0 0 var(--m-block); border-radius: 12px; }
   .sub-hero { padding-bottom: var(--m-section); margin-bottom: var(--m-section); }
   .sub-hero::before { top: calc(-1 * (var(--mob-nav-h) + var(--m-hero-top))); }
   .sub-hero-grid { gap: var(--m-block); }

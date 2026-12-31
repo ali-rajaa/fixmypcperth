@@ -1273,6 +1273,20 @@ matter (`image_alt` stays the share card's). Hands-only or product shots, so
 no stock person reads as our technician. The hero now lines up with the top
 of the card.
 
+## Suburb and business IT page photos (owner, December 2026)
+
+The 18 suburb pages and 9 industry pages each have a Pexels photo through
+`_includes/page-photo.html`: at the top of the Getting here card (suburbs) or
+the What this page covers box (industry), in the Service schema (16:9, 4:3,
+1:1) and in the sitemap. The include prints nothing until the image exists.
+Source and crop: `_suburbs` and `_business` in `_tools/tips/photos.json`;
+render with `node _tools/tips/render.js --suburbs` or `--business`. Files in
+`assets/img/suburbs/` and `assets/img/business/`, alt text `photo_alt` in
+front matter. A suburb photo shows the problem that page leads on and never
+claims to be the suburb; an industry photo shows that industry at work. No
+photo is used on two pages. A new suburb or industry page needs its own
+entry, a render and `photo_alt`.
+
 ## Desktop offer pop-up (owner, December 2026)
 
 `_includes/offer-popup.html`, in `default.html` on every page except the

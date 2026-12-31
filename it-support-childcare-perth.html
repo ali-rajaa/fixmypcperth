@@ -5,6 +5,7 @@ contact: email
 contact_form: "#audit"
 title: "IT Support for Childcare Centres Perth | From [[business-it-essential]]/Month"
 description: "Managed IT support for Perth childcare centres. Xplor and Storypark, CCS record retention, enrolment and incident data kept securely. From [[business-it-essential]] a month."
+photo_alt: "Educator and child looking at a tablet together in a classroom"
 form_css: true
 ---
 {%- comment -%}
@@ -31,6 +32,7 @@ form_css: true
   "name": "IT Support for Childcare Centres in Perth",
   "description": "Managed IT support for Perth childcare and early learning centres. Enrolment and CCS software, sign-in systems, and record retention under the National Regulations.",
   "url": "{{ site.url }}/it-support-childcare-perth",
+  {% include page-photo.html part="schema" dir="business" slug="it-support-childcare-perth" alt=page.photo_alt %}
   "provider": {
     "@type": "LocalBusiness",
     "@id": "{{ site.url }}/#business",
@@ -169,7 +171,7 @@ form_css: true
   </div>
   </div>
 <!-- SUMMARY BOX -->
-  <aside class="summary-box ind-cover" aria-label="What this page covers">
+  <aside class="summary-box ind-cover" aria-label="What this page covers">{%- include page-photo.html dir="business" slug="it-support-childcare-perth" alt=page.photo_alt class="ind-cover-img" %}
     <div class="summary-box-title">What this page covers</div>
     <ul>
       <li>Why childcare centres and early learning services cannot tolerate IT downtime</li>

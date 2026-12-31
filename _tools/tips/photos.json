@@ -76,7 +76,10 @@
     "pexels": 19012051,
     "page": "https://www.pexels.com/photo/modern-gaming-laptop-and-headphones-on-a-desk-19012051/",
     "shows": "A gaming laptop running a game on a desk, its keyboard lit up, with a gaming headset beside it",
-    "focus": [0.52, 0.43]
+    "focus": [
+      0.52,
+      0.43
+    ]
   },
   "_hub": {
     "pexels": 37489058,
@@ -177,6 +180,255 @@
       "focus": [
         0.5,
         0.55
+      ]
+    }
+  },
+  "_suburbs": {
+    "_about": "Suburb page photos, at the top of the Getting here card in the hero and listed in the Service schema and the sitemap. Each shows the problem that page leads on, never a claim that it is the suburb. Alt text is photo_alt in the page's front matter. Render with: node _tools/tips/render.js --suburbs",
+    "armadale": {
+      "pexels": 5874513,
+      "page": "https://www.pexels.com/photo/a-man-standing-in-front-of-the-laptop-5874513/",
+      "shows": "Shop owner working on a laptop behind the counter of a small business",
+      "focus": [
+        0.45,
+        0.55
+      ]
+    },
+    "byford": {
+      "pexels": 4247819,
+      "page": "https://www.pexels.com/photo/happy-diverse-couple-using-laptop-while-relocating-into-new-apartment-4247819/",
+      "shows": "Couple setting up a laptop among moving boxes in a new home",
+      "focus": [
+        0.5,
+        0.38
+      ]
+    },
+    "canning-vale": {
+      "pexels": 32698507,
+      "page": "https://www.pexels.com/photo/modern-wifi-6-router-on-wooden-desk-32698507/",
+      "shows": "A Wi-Fi router on a wooden desk, a laptop behind it",
+      "focus": [
+        0.45,
+        0.55
+      ]
+    },
+    "cannington": {
+      "pexels": 7639370,
+      "page": "https://www.pexels.com/photo/7639370/",
+      "shows": "A technician unscrewing the hinge of an opened laptop",
+      "focus": [
+        0.42,
+        0.45
+      ]
+    },
+    "cockburn": {
+      "pexels": 4050419,
+      "page": "https://www.pexels.com/photo/woman-working-on-laptop-at-table-in-modern-apartment-4050419/",
+      "shows": "A woman working on a laptop in a modern apartment",
+      "focus": [
+        0.55,
+        0.55
+      ]
+    },
+    "gosnells": {
+      "pexels": 4623535,
+      "page": "https://www.pexels.com/photo/people-at-office-desk-using-computers-4623535/",
+      "shows": "A man waiting on a slow desktop computer in a small office",
+      "focus": [
+        0.55,
+        0.5
+      ]
+    },
+    "harrisdale": {
+      "pexels": 35490296,
+      "page": "https://www.pexels.com/photo/modern-living-room-with-smart-tv-and-smartphone-35490296/",
+      "shows": "A phone held up in front of a smart TV showing streaming apps",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "huntingdale": {
+      "pexels": 4792719,
+      "page": "https://www.pexels.com/photo/crop-unrecognizable-man-cleaning-computer-system-unit-4792719/",
+      "shows": "Dust being blown out of a desktop PC tower with compressed air",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "jandakot": {
+      "pexels": 40813023,
+      "page": "https://www.pexels.com/photo/creative-workspace-with-laptop-and-external-drives-40813023/",
+      "shows": "External backup drives beside a laptop on a desk",
+      "focus": [
+        0.45,
+        0.55
+      ]
+    },
+    "leeming": {
+      "pexels": 7683819,
+      "page": "https://www.pexels.com/photo/a-young-college-student-that-has-fallen-asleep-while-studying-7683819/",
+      "shows": "A tired student working late on a laptop with notes",
+      "focus": [
+        0.55,
+        0.5
+      ]
+    },
+    "maddington": {
+      "pexels": 13083209,
+      "page": "https://www.pexels.com/photo/a-man-using-a-laptop-while-sitting-in-a-car-13083209/",
+      "shows": "A laptop in use in the driver's seat of a vehicle",
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "parkwood": {
+      "pexels": 4458257,
+      "page": "https://www.pexels.com/photo/a-woman-looking-a-laptop-4458257/",
+      "shows": "A worried woman staring at her laptop screen at home",
+      "focus": [
+        0.62,
+        0.5
+      ]
+    },
+    "piara-waters": {
+      "pexels": 29236862,
+      "page": "https://www.pexels.com/photo/hand-holding-coffee-cup-on-laptop-keyboard-29236862/",
+      "shows": "A coffee cup held over a laptop keyboard",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "queens-park": {
+      "pexels": 4792713,
+      "page": "https://www.pexels.com/photo/crop-faceless-man-fixing-cables-in-system-unit-4792713/",
+      "shows": "A technician connecting a cable inside a desktop PC tower",
+      "focus": [
+        0.55,
+        0.5
+      ]
+    },
+    "riverton": {
+      "pexels": 12848427,
+      "page": "https://www.pexels.com/photo/young-boy-typing-on-a-laptop-12848427/",
+      "shows": "A boy typing on a laptop with his mum beside him",
+      "focus": [
+        0.55,
+        0.5
+      ]
+    },
+    "southern-river": {
+      "pexels": 4050290,
+      "page": "https://www.pexels.com/photo/woman-working-at-home-using-her-laptop-4050290/",
+      "shows": "A woman working from home on a laptop",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "thornlie": {
+      "pexels": 7014408,
+      "page": "https://www.pexels.com/photo/woman-preparing-paper-for-printing-photos-7014408/",
+      "shows": "A woman loading paper into a home printer",
+      "focus": [
+        0.55,
+        0.5
+      ]
+    },
+    "willetton": {
+      "pexels": 5934555,
+      "page": "https://www.pexels.com/photo/girl-using-laptop-and-doing-homework-5934555/",
+      "shows": "A schoolgirl doing homework at a desk with her laptop",
+      "focus": [
+        0.55,
+        0.45
+      ]
+    }
+  },
+  "_business": {
+    "_about": "Business IT (industry) page photos, at the top of the What this page covers box and listed in the Service schema and the sitemap. Each shows that industry at work on its computers. Alt text is photo_alt in the page's front matter. Render with: node _tools/tips/render.js --business",
+    "it-support-accountants-perth": {
+      "pexels": 8296990,
+      "page": "https://www.pexels.com/photo/a-person-using-a-calculator-8296990/",
+      "shows": "An accountant working through figures with a calculator, documents and a laptop",
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    "it-support-allied-health-perth": {
+      "pexels": 3881422,
+      "page": "https://www.pexels.com/photo/young-female-doctor-working-with-computer-in-modern-clinic-3881422/",
+      "shows": "A clinician working at a desktop computer in a treatment room",
+      "focus": [
+        0.38,
+        0.5
+      ]
+    },
+    "it-support-childcare-perth": {
+      "pexels": 8923039,
+      "page": "https://www.pexels.com/photo/teacher-and-her-student-sitting-at-the-table-8923039/",
+      "shows": "An educator and a child looking at a tablet together",
+      "focus": [
+        0.45,
+        0.5
+      ]
+    },
+    "it-support-hospitality-perth": {
+      "pexels": 12935048,
+      "page": "https://www.pexels.com/photo/a-close-up-shot-of-a-cashier-using-a-point-of-sale-system-12935048/",
+      "shows": "Cafe staff taking an order on a touchscreen POS",
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    "it-support-legal-perth": {
+      "pexels": 5668781,
+      "page": "https://www.pexels.com/photo/contemplative-asian-lawyer-working-on-laptop-in-law-firm-5668781/",
+      "shows": "A lawyer working on a laptop beside the scales of justice",
+      "focus": [
+        0.55,
+        0.5
+      ]
+    },
+    "it-support-real-estate-perth": {
+      "pexels": 4491459,
+      "page": "https://www.pexels.com/photo/crop-estate-agent-working-with-computer-in-office-4491459/",
+      "shows": "An agent reviewing a floor plan on a desktop computer",
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    "it-support-retail-perth": {
+      "pexels": 8475155,
+      "page": "https://www.pexels.com/photo/a-person-tapping-it-s-card-on-a-payment-terminal-8475155/",
+      "shows": "A card tapped on a payment terminal at a shop counter",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    "it-support-trades-perth": {
+      "pexels": 3823025,
+      "page": "https://www.pexels.com/photo/bearded-worker-using-tablet-while-standing-near-workbench-in-workshop-3823025/",
+      "shows": "A tradesman checking a tablet among his tools",
+      "focus": [
+        0.6,
+        0.5
+      ]
+    },
+    "it-support-warehousing-logistics-perth": {
+      "pexels": 4483941,
+      "page": "https://www.pexels.com/photo/worker-in-a-warehouse-4483941/",
+      "shows": "A warehouse worker checking stock with a barcode scanner and tablet",
+      "focus": [
+        0.48,
+        0.45
       ]
     }
   }

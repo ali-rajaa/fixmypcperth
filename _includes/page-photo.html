@@ -1,0 +1,30 @@
+{%- comment -%}
+  The photo on a suburb or business IT (industry) page, made by
+  _tools/tips/render.js --suburbs or --business from the Pexels photo in
+  _tools/tips/photos.json. Prints nothing until the image file exists, so a
+  page never shows a broken image or lists a missing one in its schema.
+
+    dir    suburbs or business, the folder under /assets/img/
+    slug   the image name (the page's own slug)
+    alt    what the photo shows, from the page's photo_alt
+    class  the img class (the card it sits in styles it)
+    part   "schema" prints the Service schema's image list instead,
+           ending in a comma, for the line before "provider"
+
+  Same sizes and crops as the service pages: 4:3 in the card on small
+  screens, 16:9 on large ones and in the schema, plus 1:1 for the schema.
+{%- endcomment -%}
+{%- assign _pp = "/assets/img/" | append: include.dir | append: "/" | append: include.slug -%}
+{%- assign _ppf = _pp | append: ".webp" -%}
+{%- assign _pph = site.static_files | where: "path", _ppf | first -%}
+{%- if _pph -%}
+{%- if include.part == "schema" %}
+  "image": [
+    { "@type": "ImageObject", "url": "{{ site.url }}{{ _pp }}-16x9.webp", "width": 1600, "height": 900{% if include.alt %}, "caption": {{ include.alt | jsonify }}{% endif %} },
+    { "@type": "ImageObject", "url": "{{ site.url }}{{ _pp }}.webp", "width": 1200, "height": 900 },
+    { "@type": "ImageObject", "url": "{{ site.url }}{{ _pp }}-1x1.webp", "width": 1200, "height": 1200 }
+  ],
+{%- else %}
+<img class="{{ include.class }}" src="{{ _pp }}-800.webp" srcset="{{ _pp }}-800.webp 800w, {{ _pp }}-16x9.webp 1600w" sizes="(max-width: 900px) calc(100vw - 2.5rem), 440px" width="1200" height="900" alt="{{ include.alt | escape }}" fetchpriority="high" decoding="async">
+{%- endif -%}
+{%- endif -%}

@@ -5,6 +5,7 @@ contact: email
 contact_form: "#audit"
 title: "IT Support for Accountants Perth | From [[business-it-essential]]/Month"
 description: "Managed IT support for Perth accountants and bookkeepers. Xero, MYOB and Handisoft, tax season uptime and 7 year record retention. From [[business-it-essential]] a month."
+photo_alt: "Accountant working through figures with a calculator, documents and a laptop"
 form_css: true
 ---
 {%- comment -%}
@@ -31,6 +32,7 @@ form_css: true
   "name": "IT Support for Accountants and Bookkeepers in Perth",
   "description": "Managed IT support for Perth accounting and bookkeeping practices. Accounting software reliability, tax season uptime, client record retention and secure backup.",
   "url": "{{ site.url }}/it-support-accountants-perth",
+  {% include page-photo.html part="schema" dir="business" slug="it-support-accountants-perth" alt=page.photo_alt %}
   "provider": {
     "@type": "LocalBusiness",
     "@id": "{{ site.url }}/#business",
@@ -169,7 +171,7 @@ form_css: true
   </div>
   </div>
 <!-- SUMMARY BOX -->
-  <aside class="summary-box ind-cover" aria-label="What this page covers">
+  <aside class="summary-box ind-cover" aria-label="What this page covers">{%- include page-photo.html dir="business" slug="it-support-accountants-perth" alt=page.photo_alt class="ind-cover-img" %}
     <div class="summary-box-title">What this page covers</div>
     <ul>
       <li>Why accounting firms and bookkeepers need proactive managed IT support</li>

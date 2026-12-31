@@ -5,6 +5,7 @@ contact: email
 contact_form: "#audit"
 title: "IT Support for Real Estate Agencies Perth | From [[business-it-essential]]/Month"
 description: "Managed IT support for Perth real estate agencies. PropertyMe, Console and REST, trust account records and the 31 March audit deadline. From [[business-it-essential]] a month."
+photo_alt: "Agent reviewing a floor plan on a desktop computer"
 form_css: true
 ---
 {%- comment -%}
@@ -31,6 +32,7 @@ form_css: true
   "name": "IT Support for Real Estate Agencies in Perth",
   "description": "Managed IT support for Perth real estate agencies. Trust and property management software, trust account record keeping, and secure storage of client identity documents.",
   "url": "{{ site.url }}/it-support-real-estate-perth",
+  {% include page-photo.html part="schema" dir="business" slug="it-support-real-estate-perth" alt=page.photo_alt %}
   "provider": {
     "@type": "LocalBusiness",
     "@id": "{{ site.url }}/#business",
@@ -169,7 +171,7 @@ form_css: true
   </div>
   </div>
 <!-- SUMMARY BOX -->
-  <aside class="summary-box ind-cover" aria-label="What this page covers">
+  <aside class="summary-box ind-cover" aria-label="What this page covers">{%- include page-photo.html dir="business" slug="it-support-real-estate-perth" alt=page.photo_alt class="ind-cover-img" %}
     <div class="summary-box-title">What this page covers</div>
     <ul>
       <li>Why real estate agencies in Perth cannot afford unreliable IT</li>

@@ -5,6 +5,8 @@
 //   node _tools/tips/render.js --all
 //   node _tools/tips/render.js --hub      (the hub's own photo, from the _hub entry)
 //   node _tools/tips/render.js --pages [slug ...]   (service page photos, from _pages)
+//   node _tools/tips/render.js --suburbs [slug ...]   (suburb page photos, from _suburbs)
+//   node _tools/tips/render.js --business [slug ...]  (industry page photos, from _business)
 //
 // Reads  _tools/tips/photos.json   the guide's Pexels photo id, what it shows,
 //                                  and the crop focus (see PLAYBOOK.md)
@@ -160,8 +162,10 @@ async function renderHub(browser, rec) {
 
 // Service page photos (the _pages entries): 4:3 for the At a glance card,
 // plus 16:9 and 1:1 for the Service schema. node _tools/tips/render.js --pages
-async function renderPages(browser, pages, only) {
-  const dir = path.join(ROOT, 'assets', 'img', 'services');
+// The suburb and industry pages use the same four crops, written to
+// assets/img/suburbs/ (--suburbs) and assets/img/business/ (--business).
+async function renderPages(browser, pages, only, sub = 'services') {
+  const dir = path.join(ROOT, 'assets', 'img', sub);
   fs.mkdirSync(dir, { recursive: true });
   for (const [slug, rec] of Object.entries(pages)) {
     if (slug.startsWith('_') || (only.length && !only.includes(slug))) continue;
@@ -188,7 +192,7 @@ async function renderPages(browser, pages, only) {
     // (pages made before this have their own cards in assets/og/).
     const pf = path.join(ROOT, slug + '.html');
     const pfm = fs.existsSync(pf) ? (fs.readFileSync(pf, 'utf8').split(/^---\s*$/m)[1] || '') : '';
-    if (pfm.includes(`/assets/img/services/${slug}-og.jpg`)) {
+    if (sub === 'services' && pfm.includes(`/assets/img/services/${slug}-og.jpg`)) {
       const heading = (pfm.match(/^heading:\s*"?(.*?)"?\s*$/m) || [])[1] || slug;
       const tmp = path.join(os.tmpdir(), `og-${slug}-${process.pid}.html`);
       fs.writeFileSync(tmp, ogHtml(dataUrl, { heading, eyebrow: 'Repair services \u00b7 Canning Vale' }, rec.focus || [0.5, 0.5]));
@@ -206,6 +210,10 @@ async function renderPages(browser, pages, only) {
   const reg = JSON.parse(fs.readFileSync(REG, 'utf8'));
   if (process.argv[2] === '--pages') {
     const b = await chromium.launch(); await renderPages(b, reg._pages, process.argv.slice(3)); await b.close(); return;
+  }
+  if (process.argv[2] === '--suburbs' || process.argv[2] === '--business') {
+    const sub = process.argv[2].slice(2);
+    const b = await chromium.launch(); await renderPages(b, reg['_' + sub], process.argv.slice(3), sub); await b.close(); return;
   }
   if (process.argv[2] === '--hub') {
     const b = await chromium.launch(); await renderHub(b, reg._hub); await b.close(); return;

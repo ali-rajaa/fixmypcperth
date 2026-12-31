@@ -77,6 +77,7 @@ layout: default
   "name": "Computer Repairs in {{ page.suburb }}",
   "description": "Computer and laptop repair for {{ page.suburb }} residents, carried out by FixMyPC Perth in Canning Vale.",
   "url": "{{ site.url }}/suburbs/{{ page.slug }}",
+  {% include page-photo.html part="schema" dir="suburbs" slug=page.slug alt=page.photo_alt %}
   "areaServed": {
     "@type": {{ _ent.type | default: "Place" | jsonify }},
     "name": {{ _area | jsonify }}
@@ -238,6 +239,7 @@ layout: default
   checked them on Google Maps. An estimate shown as fact is a claim a visitor
   can disprove on the drive over. {%- endcomment %}
   <div class="travel-box">
+    {%- include page-photo.html dir="suburbs" slug=page.slug alt=page.photo_alt class="travel-box-img" %}
     <div class="travel-box-title">Getting here from {{ page.suburb }}</div>
     {%- if page.travel_checked %}
     <div class="travel-grid">
