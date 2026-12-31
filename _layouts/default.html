@@ -43,8 +43,11 @@
   {%- comment -%} Every page shares a wide 1200x630 card, so every preview
   gets the large image. A page can name its own with "image:" (and
   "image_alt:") in front matter: the nine service pages, pricing and
-  business IT do, from /assets/og/. Suburb pages share one card, so adding a
-  suburb never needs an image. The Tech Tips hub shares a second; each
+  business IT do, from /assets/og/. Each suburb and business IT (industry)
+  page uses its own photo card (assets/img/suburbs/ or assets/img/business/
+  <slug>-og.jpg) once _tools/tips/render.js has made it; until then suburbs
+  share one card and industry pages the default. The Tech Tips hub shares a
+  second; each
   guide uses its own photo card (assets/img/tech-tips/<slug>-og.jpg) once
   _tools/tips/render.js has made it, and the shared one until then. Anything
   else falls back to the default card. To make a new card, copy the style
@@ -56,6 +59,21 @@
   {%- elsif page.layout == "suburb" -%}
     {%- assign _og_img = "/og-suburbs.png" -%}
     {%- assign _og_alt = "FixMyPC Perth: computer and laptop repairs across Perth's southern suburbs" -%}
+    {%- assign _sub_og = "/assets/img/suburbs/" | append: page.slug | append: "-og.jpg" -%}
+    {%- assign _sub_og_f = site.static_files | where: "path", _sub_og | first -%}
+    {%- if _sub_og_f -%}
+      {%- assign _og_img = _sub_og -%}
+      {%- capture _og_alt %}FixMyPC Perth: Computer Repairs in {{ page.suburb }}{% endcapture -%}
+    {%- endif -%}
+  {%- elsif page.css == "industry" -%}
+    {%- assign _og_img = "/assets/og/default.png" -%}
+    {%- assign _og_alt = "FixMyPC Perth: computer and laptop repairs, based in Canning Vale" -%}
+    {%- assign _ind_og = page.url | remove: ".html" | remove_first: "/" | prepend: "/assets/img/business/" | append: "-og.jpg" -%}
+    {%- assign _ind_og_f = site.static_files | where: "path", _ind_og | first -%}
+    {%- if _ind_og_f -%}
+      {%- assign _og_img = _ind_og -%}
+      {%- capture _og_alt %}FixMyPC Perth: {{ page.title | split: " | " | first }}{% endcapture -%}
+    {%- endif -%}
   {%- elsif page.layout == "tech-tip" or page.css == "tech-tips" -%}
     {%- assign _og_img = "/og-tech-tips.png" -%}
     {%- assign _og_alt = "FixMyPC Perth Tech Tips: computer and laptop repair guides, based in Canning Vale" -%}

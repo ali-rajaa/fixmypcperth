@@ -50,6 +50,7 @@ permalink: /sitemap.xml
     {%- if _p.layout == "tech-tip" -%}{%- assign _ti = "/assets/img/tech-tips/" | append: _p.slug | append: ".webp" -%}
     {%- elsif _p.layout == "service" -%}{%- assign _ti = "/assets/img/services/" | append: _p.slug | append: ".webp" -%}
     {%- elsif _p.layout == "suburb" -%}{%- assign _ti = "/assets/img/suburbs/" | append: _p.slug | append: ".webp" -%}
+    {%- elsif _u == "/tech-tips" -%}{%- assign _ti = "/assets/img/tech-tips/hub.webp" -%}
     {%- elsif _p.css == "industry" -%}{%- assign _ti = _u | remove_first: "/" | prepend: "/assets/img/business/" | append: ".webp" -%}
     {%- endif -%}
     {%- if _ti -%}

@@ -188,14 +188,20 @@ async function renderPages(browser, pages, only, sub = 'services') {
     }, { dataUrl, jobs, focus: rec.focus || [0.5, 0.5] });
     jobs.forEach((j, i) => fs.writeFileSync(path.join(dir, j.file), Buffer.from(files[i], 'base64')));
     await page.close();
-    // A share card too, for a page whose front matter points image: at it
-    // (pages made before this have their own cards in assets/og/).
-    const pf = path.join(ROOT, slug + '.html');
-    const pfm = fs.existsSync(pf) ? (fs.readFileSync(pf, 'utf8').split(/^---\s*$/m)[1] || '') : '';
-    if (sub === 'services' && pfm.includes(`/assets/img/services/${slug}-og.jpg`)) {
-      const heading = (pfm.match(/^heading:\s*"?(.*?)"?\s*$/m) || [])[1] || slug;
+    // A share card too: for a service page whose front matter points image:
+    // at it (older service pages have their own cards in assets/og/), and for
+    // every suburb and business IT page (default.html picks those up itself).
+    const pf = path.join(ROOT, sub === 'suburbs' ? 'suburbs' : '', slug + '.html');
+    const ptxt = fs.existsSync(pf) ? fs.readFileSync(pf, 'utf8') : '';
+    const pfm = ptxt.split(/^---\s*$/m)[1] || '';
+    const fmGet = k => (pfm.match(new RegExp('^' + k + ':\\s*"?(.*?)"?\\s*$', 'm')) || [])[1];
+    let card = null;
+    if (sub === 'services' && pfm.includes(`/assets/img/services/${slug}-og.jpg`)) card = { heading: fmGet('heading') || slug, eyebrow: 'Repair services \u00b7 Canning Vale' };
+    else if (sub === 'suburbs') card = { heading: 'Computer Repairs in ' + (fmGet('suburb') || slug), eyebrow: 'Suburbs we serve' };
+    else if (sub === 'business') card = { heading: ((ptxt.match(/<h1[^>]*>([^<]*)<\/h1>/) || [])[1] || slug).replace(/&amp;/g, '&').trim(), eyebrow: 'Business IT support' };
+    if (card) {
       const tmp = path.join(os.tmpdir(), `og-${slug}-${process.pid}.html`);
-      fs.writeFileSync(tmp, ogHtml(dataUrl, { heading, eyebrow: 'Repair services \u00b7 Canning Vale' }, rec.focus || [0.5, 0.5]));
+      fs.writeFileSync(tmp, ogHtml(dataUrl, card, rec.focus || [0.5, 0.5]));
       const og = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
       await og.goto('file://' + tmp); await og.evaluate(() => document.fonts.ready);
       await og.screenshot({ path: path.join(dir, `${slug}-og.jpg`), type: 'jpeg', quality: 84 });
