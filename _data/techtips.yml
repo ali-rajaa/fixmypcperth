@@ -36,6 +36,18 @@ meta:
 # from at least two others (by date the oldest guide was never linked from
 # any). Without it the layout falls back to the three newest guides.
 posts:
+- slug: can-i-upgrade-my-laptop-to-ssd
+  title: Can I Upgrade My Laptop to an SSD? What Decides It
+  excerpt: What decides whether your laptop can take an SSD, from the drive slot to soldered storage and
+    age, and what the upgrade costs fitted in Perth. Usually a fixed-price job.
+  category: Upgrades
+  date: '2027-01-01'
+  read_min: 8
+  built: true
+  related:
+    - ssd-upgrade-perth-guide
+    - signs-hard-drive-failing
+    - why-is-my-pc-so-slow
 - slug: gaming-laptop-overheating
   title: Gaming Laptop Overheating? Why It Throttles and the Fix Cost
   excerpt: The six reasons gaming laptops overheat, throttle and shut down mid-game, how urgent each one is,
@@ -106,8 +118,8 @@ posts:
   built: true
   related:
     - ssd-upgrade-perth-guide
+    - can-i-upgrade-my-laptop-to-ssd
     - why-is-my-pc-so-slow
-    - how-much-does-pc-repair-cost-perth
 - slug: how-much-does-pc-repair-cost-perth
   title: How Much Does PC Repair Cost in Perth?
   excerpt: Real Perth prices for the repairs people actually need, why hourly billing costs more than
@@ -129,9 +141,9 @@ posts:
   read_min: 6
   built: true
   related:
+    - can-i-upgrade-my-laptop-to-ssd
     - why-is-my-pc-so-slow
     - signs-hard-drive-failing
-    - laptop-screen-replacement-physical-repairs
 - slug: laptop-screen-replacement-physical-repairs
   title: 'Cracked Laptop Screen Repair: What It Costs and How Urgent'
   excerpt: What a cracked screen actually costs to replace, how panel type changes the price, and when

@@ -40,7 +40,7 @@ topics:
 
   # Day 3
   - slug: can-i-upgrade-my-laptop-to-ssd
-    heading: "Can My Laptop Take an SSD? What Decides It"
+    heading: "Can I Upgrade My Laptop to an SSD? What Decides It"
     primary: upgrade laptop to ssd
     secondary: [can i put an ssd in my laptop, laptop ssd upgrade, old laptop ssd]
     group: SSD and storage
@@ -48,8 +48,8 @@ topics:
     service: computer-upgrades-perth
     prices: [ssd-upgrade-labour-only, ssd-windows-data-migration, ram-upgrade-labour-only]
     photo: an SSD next to an opened laptop
-    why: core upgrade we sell
-    status: todo
+    why: core upgrade we sell (heading reworded so the H1 carries the primary keyword)
+    status: done 2027-01-01
 
   # Day 4
   - slug: blue-screen-error
