@@ -1,0 +1,20 @@
+# Old URL audit (owner brief Task 5, January 2027). Run by hand: Actions >
+# Old URL audit > Run workflow. Follows every hop for every old address and
+# for every live page's http, non-www, .html and trailing-slash forms, and
+# prints one ROW line each (_launch/redirect-audit.sh). It never fails; it
+# is a report. Nothing on the site changes.
+name: Old URL audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Follow every old and variant address
+        run: bash _launch/redirect-audit.sh
