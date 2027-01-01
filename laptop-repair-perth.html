@@ -18,6 +18,10 @@ near_heading: "Laptop repair near you"
 near_text: "We are based in Canning Vale and open around the clock for drop-offs. Most of our customers come from the suburbs around it."
 topic: "laptop repair"
 costs_intro: "Laptop repairs are a fixed labour price. Parts such as a screen panel, a battery or a drive are quoted on top once we confirm your model."
+# Drop-off box under the hero buttons: cost, address, hours and how soon
+# (owner brief, January 2027). The price and address come from data.
+dropoff: true
+dropoff_cost_note: "labour only, agreed before we start. Parts such as a battery or screen panel are quoted for your model."
 
 # ---- Keyword targeting (see the service page SEO plan in STATUS.md) -----
 # Primary:    laptop repair perth
@@ -117,7 +121,7 @@ repairs:
       - "Works fine on an external monitor"
     text: |
       <p>When the problem changes as you move the lid, the panel is often fine. The display cable runs through the hinge and wears where it flexes, or its connector works loose. Repairing that is a smaller job than a new screen, and usually cheaper.</p>
-      <p>We test which it is before quoting, so you are not sold a new panel when the fault was the cable.</p>
+      <p>We test which it is before quoting, so you are not sold a new panel when the fault was the cable. Our guide to <a href="/tech-tips/laptop-screen-flickering">screen flickering and lines</a> explains what each pattern usually means and what it costs.</p>
 
   - id: hinge
     group: "Screen and display"
@@ -193,7 +197,7 @@ repairs:
     text: |
       <p>SSDs are fast and have no moving parts, but they still wear out and fail, and when they go they can go quickly. Older laptops with a mechanical hard drive give more warning: freezing, clicking and files that take forever to open.</p>
       <p>If your laptop is showing any of these, back up anything important now or bring it in before it gets worse. A drive that still reads is far easier to save than one that has stopped. Our guide to the <a href="/tech-tips/signs-hard-drive-failing">signs a drive is failing</a> explains how urgent each one is.</p>
-      <p>We fit a new SSD, SATA or NVMe to suit your laptop, and clone your whole system across so it starts up exactly as before, only faster. Bring a drive you already have, or we supply one and quote it separately; the labour is in the table below. Every upgrade we fit is on the <a href="/computer-upgrades-perth">computer upgrades</a> page.</p>
+      <p>We fit a new SSD, SATA or NVMe to suit your laptop, and clone your whole system across so it starts up exactly as before, only faster. Bring a drive you already have, or we supply one and quote it separately; the labour is in the table below. Every upgrade we fit is on the <a href="/computer-upgrades-perth">computer upgrades</a> page. Not sure your laptop can take one? Our guide to <a href="/tech-tips/can-i-upgrade-my-laptop-to-ssd">upgrading a laptop to an SSD</a> covers what decides it.</p>
 
   - id: data-recovery
     group: "SSD, storage and speed"
@@ -271,7 +275,7 @@ repairs:
       - "Slows down or shuts off under load"
       - "Rattling or grinding fan"
     text: |
-      <p>Dust packs into the fan and the cooling fins, and the thermal paste between the processor and the heatsink dries out. The laptop runs hot, the fan runs flat out, and it slows itself down to cope or shuts off to protect itself.</p>
+      <p>Dust packs into the fan and the cooling fins, and the thermal paste between the processor and the heatsink dries out. The laptop runs hot, the fan runs flat out, and it slows itself down to cope or shuts off to protect itself. Our guide to <a href="/tech-tips/why-is-my-laptop-overheating">why a laptop overheats</a> explains how urgent each sign is.</p>
       <p>A proper laptop clean means taking it apart, not blowing air through the vents. We strip it down, clean the fan and cooling fins, replace the thermal paste and check the fan itself. Temperatures come back down and the noise with them. For a longer-lasting fix, the premium option fits a Honeywell PTM7950 phase-change pad in place of the paste for [[overheating-honeywell]]: it does not dry out the way paste does. Gaming laptops run hotter and take longer to strip down, so they have their own price. Our <a href="/laptop-cleaning-perth">laptop cleaning service</a> page covers both cleans, gaming laptops and loud fans in full.</p>
 
   - id: liquid-spill
@@ -313,6 +317,8 @@ faqs:
     a: "It depends on the repair. Most laptop repairs are a fixed labour price, starting from [[laptop-battery-replacement]]. A screen replacement is from [[laptop-screen-replacement]] labour, with the panel quoted for your model. A battery replacement is the labour plus the battery, which we quote for your exact model before we start. If you do not know what is wrong, the all-in diagnostic is [[diagnostic-repair-all-in]] and covers finding the fault and the repair labour."
   - q: "How long does a laptop repair take?"
     a: "Most are same-day laptop repairs. Drop it off before 2pm and it is usually ready by 6pm. Repairs that need a part ordered for your model take longer, and we tell you how long when we quote."
+  - q: "Where do I drop my laptop off?"
+    a: "At 7 Barraberry Retreat, Canning Vale WA 6155. We take drop-offs 24 hours a day, 7 days a week, and no appointment is needed. Message us on WhatsApp first and we give you a fixed price before you make the trip."
   - q: "Do you replace laptop batteries?"
     a: "Yes. We fit a battery made for your model and test it before you collect. The labour is [[laptop-battery-replacement]] and the battery is quoted separately, since the price depends on the model. A swollen battery should not be charged, so bring that one in straight away."
   - q: "Can you fix a laptop that keeps getting blue screens?"
@@ -343,6 +349,9 @@ suburbs:
   - southern-river
 
 guides:
+  - why-is-my-laptop-overheating
+  - laptop-screen-flickering
+  - can-i-upgrade-my-laptop-to-ssd
   - laptop-screen-replacement-physical-repairs
   - ssd-upgrade-perth-guide
   - signs-hard-drive-failing

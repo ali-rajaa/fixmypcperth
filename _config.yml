@@ -23,6 +23,13 @@ reply_time: within 2 hours
 # matter cannot run Liquid, so the terms and privacy header buttons say
 # "mailto:[[email]]" and header.html swaps the address in.
 email: contact@fixmypcperth.com
+# The drop-off address, for blocks that print it from here (the service
+# page drop-off box, January 2027). Older copies (schema, footer, map
+# links) still type it out; the list is in STATUS.md.
+address:
+  street: "7 Barraberry Retreat"
+  area: "Canning Vale WA 6155"
+  directions: "https://www.google.com/maps/dir/?api=1&destination=7+Barraberry+Retreat+Canning+Vale+WA+6155"
 
 # The one switch for phone calls. false hides every Call button and link on
 # the site and the Call choice on the quote forms, leaving WhatsApp and

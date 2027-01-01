@@ -1322,6 +1322,29 @@ urgency. Phones never get it (Google's intrusive interstitial rule).
   correct (owner) and identical in all 17 schema blocks, every map and
   directions link and all visible copies, with one pin throughout.
 
+## Laptop repair page (owner brief Task 2, January 2027)
+
+- Drop-off box under the hero buttons: cost (from `services_links`
+  `from_key` in suburbs.yml), where (address and a directions link),
+  hours and the 2pm / 6pm turnaround (owner confirmed). It is in
+  `_layouts/service.html` but only shows on a page with `dropoff: true`;
+  only /laptop-repair-perth has it. `dropoff_cost_note` sets the words
+  after the price. The cost row hides at 961px and wider, where the At a
+  glance card beside the hero already shows the price.
+- The address for that box comes from `address:` in `_config.yml`. It is
+  still typed out in the schema blocks, footer, map links, index.html,
+  quote-request, services, privacy, terms, suburb.html, the health check
+  FAQ and the laptop page FAQ "Where do I drop my laptop off?". An address
+  change means all of those.
+- Links added from the page to three guides: screen flickering, laptop
+  overheating and the laptop SSD guide (in their repair sections and the
+  guides list).
+- Homepage overlap checked: the homepage targets "computer repair perth"
+  (title) and links to this page as "Laptop repair"; this page owns
+  "laptop repair perth" in its URL, title and H1. No change made. The
+  title stays without "Canning Vale" (the description and first sentence
+  carry it).
+
 ## Tech Tips rules
 
 **Daily guides (owner, December 2026):** one new guide a day, each built

@@ -218,6 +218,35 @@ schema catalogue. {%- endcomment -%}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
+    {%- comment -%} Cost, where, hours and how soon, straight under the
+    buttons (owner brief, January 2027: the page must answer "what does it
+    cost, where do I take it and how soon" near the top on a phone). Opt in
+    per page with dropoff: true. The price comes from services.yml and the
+    address from _config.yml. The cost row repeats the At a glance price,
+    so it only shows where that card sits below the hero (960px and
+    narrower). {%- endcomment %}
+    {%- if page.dropoff %}
+    <dl class="sv-drop">
+      {%- if _sl.from_key %}
+      <div class="sv-drop-row sv-drop-cost">
+        <dt class="sv-drop-k">Cost</dt>
+        <dd class="sv-drop-v">From {% include price.html key=_sl.from_key bare=true %}{% if page.dropoff_cost_note %} {{ page.dropoff_cost_note | escape }}{% else %}, a fixed price agreed before we start.{% endif %}<a class="sv-drop-link" href="#costs">See every price{{ _chev }}</a></dd>
+      </div>
+      {%- endif %}
+      <div class="sv-drop-row">
+        <dt class="sv-drop-k">Where</dt>
+        <dd class="sv-drop-v">{{ site.address.street }}, {{ site.address.area | replace: ' ', '&nbsp;' }}<a class="sv-drop-link" href="{{ site.address.directions | escape }}" target="_blank" rel="noopener noreferrer" data-track="hero_directions">Get directions{{ _chev }}<span class="sr-only"> (opens in a new tab)</span></a></dd>
+      </div>
+      <div class="sv-drop-row">
+        <dt class="sv-drop-k">Hours</dt>
+        <dd class="sv-drop-v">Open 24 hours, 7 days. No appointment needed.</dd>
+      </div>
+      <div class="sv-drop-row">
+        <dt class="sv-drop-k">How soon</dt>
+        <dd class="sv-drop-v">Drop off before 2pm and most jobs are ready by 6pm the same day.</dd>
+      </div>
+    </dl>
+    {%- endif %}
 
     </div>
     <aside class="sv-glance{% if _shero %} has-img{% endif %}" aria-label="At a glance">
