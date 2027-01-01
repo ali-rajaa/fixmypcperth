@@ -12,6 +12,7 @@
 set -u
 cd "$(dirname "$0")"
 W=https://www.fixmypcperth.com
+# PROBE_URLS (space-separated full URLs) tests only those addresses.
 chain() {
   local start="$1" url="$1" hops=0 trail="" code loc out
   while :; do
@@ -26,6 +27,10 @@ chain() {
   printf 'ROW\t%s\t%s\t%s\t%s\t%s\n' "$start" "$hops" "$url" "$code" "${trail# }"
 }
 export -f chain
+if [ -n "${PROBE_URLS:-}" ]; then
+  printf '%s\n' $PROBE_URLS | xargs -P 8 -I{} bash -c 'chain "$1"' _ {} | sort
+  echo "done"; exit 0
+fi
 {
   # Old addresses, four host forms each
   cut -d, -f1 cloudflare-bulk-redirects.csv | sed 's|^fixmypcperth\.com||' | while read -r p; do

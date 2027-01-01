@@ -7,6 +7,11 @@ name: Old URL audit
 
 on:
   workflow_dispatch:
+    inputs:
+      urls:
+        description: "Optional: full addresses to test, separated by spaces (leave empty for the full audit)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -17,4 +22,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Follow every old and variant address
+        env:
+          PROBE_URLS: ${{ inputs.urls }}
         run: bash _launch/redirect-audit.sh
