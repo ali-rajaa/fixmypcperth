@@ -22,6 +22,8 @@ nearby:
   - Thornlie
   - Jandakot
   - Southern River
+  - Harrisdale
+  - Piara Waters
   - Huntingdale
 # Entity data for the schema. lga is the local council (two where the
 # suburb is split). wikipedia follows the standard article naming but has
@@ -36,6 +38,10 @@ entity:
 # true only once the drive time and distance in travel: have been checked
 # on Google Maps. Until then the page shows the travel note, not the figures.
 travel_checked: true
+# Home suburb: the hero card shows where to drop off (address, hours, how
+# soon) instead of a drive, and a drop-off section with a map follows the
+# quick answer (owner brief Task 3, January 2027). Layout: suburb.html.
+dropoff: true
 
 # ---- Written for this suburb -----------------------------------------
 # We are based in Canning Vale, so there is no drive to quote. The
@@ -103,9 +109,11 @@ local_area: |
   <p>Since June 2025 the suburb has had two train stations of its own, at Ranford Road and Nicholson Road, on the new Thornlie-Cockburn line. The main shopping centres are Livingston Market Place and Waratah Village.</p>
   <p>Because we are in Canning Vale, a drop-off from anywhere in 6155 carries no travel fee, and on-site visits across the suburb are available when bringing the machine in is not practical.</p>
 
-# Three FAQs specific to this suburb. They render first, ahead of the five
+# Four FAQs specific to this suburb. They render first, ahead of the five
 # shared ones, and feed the FAQ schema from the same list.
 faqs:
+  - q: "Where are you in Canning Vale, and when can I drop off?"
+    a: "We are at 7 Barraberry Retreat, Canning Vale WA 6155. Drop-offs are 24 hours a day, 7 days a week, with no appointment, and dropping off and collecting are free at any hour. Drop off before 2pm and most jobs are ready by 6pm the same day."
   - q: "Can you look after the computers for a small business in the industrial area?"
     a: "Yes. A one-off fault on a business machine is handled like any other repair. For ongoing support, our business IT plans cover a set number of computers for a monthly fee, with remote help and on-site visits included. The details are on the <a href=\"/business-it-support\">business IT support page</a>."
   - q: "My NBN is slower than my plan. Can you fix that?"

@@ -1334,7 +1334,8 @@ urgency. Phones never get it (Google's intrusive interstitial rule).
 - The address for that box comes from `address:` in `_config.yml`. It is
   still typed out in the schema blocks, footer, map links, index.html,
   quote-request, services, privacy, terms, suburb.html, the health check
-  FAQ and the laptop page FAQ "Where do I drop my laptop off?". An address
+  FAQ, the laptop page FAQ "Where do I drop my laptop off?" and the
+  Canning Vale FAQ "Where are you in Canning Vale". An address
   change means all of those.
 - Links added from the page to three guides: screen flickering, laptop
   overheating and the laptop SSD guide (in their repair sections and the
@@ -1344,6 +1345,25 @@ urgency. Phones never get it (Google's intrusive interstitial rule).
   "laptop repair perth" in its URL, title and H1. No change made. The
   title stays without "Canning Vale" (the description and first sentence
   carry it).
+
+## Canning Vale page (owner brief Task 3, January 2027)
+
+- Brief tasks go live as soon as they pass the checks (owner, 1 January
+  2027: "always live"). This replaces the brief's files-only delivery.
+- `dropoff: true` on suburbs/canning-vale.html (the only suburb with it)
+  turns the hero card into "Where to drop it off" (address, 24-hour
+  drop-off, the 2pm / 6pm turnaround, directions from wherever the
+  visitor is) and adds a "Dropping off in Canning Vale" section after the
+  quick answer: how soon, the after-hours fee (`after-hours`), what to
+  bring, on-site visits (`on-site-call-out`) and a lazy-loaded Google map.
+  Other suburbs keep the drive box unchanged.
+- New first FAQ "Where are you in Canning Vale, and when can I drop off?"
+  (address typed in the answer; it is on the address list above).
+- Nearby list gained Harrisdale and Piara Waters, which both border
+  Canning Vale (verified on their own pages).
+- No parking or access detail: owner said it is not needed.
+- /computer-repair-canning-vale redirects to /suburbs/canning-vale in one
+  hop (Cloudflare bulk list; test-redirects.sh passes).
 
 ## Tech Tips rules
 

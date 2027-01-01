@@ -240,6 +240,18 @@ layout: default
   can disprove on the drive over. {%- endcomment %}
   <div class="travel-box">
     {%- include page-photo.html dir="suburbs" slug=page.slug alt=page.photo_alt class="travel-box-img" %}
+    {%- if page.dropoff %}
+    {%- comment -%} The home suburb (dropoff: true, Canning Vale only): where
+    to drop it off, not a drive from the suburb. Address from _config.yml;
+    directions start from wherever the visitor is. {%- endcomment %}
+    <div class="travel-box-title">Where to drop it off</div>
+    <dl class="sub-drop">
+      <div class="sub-drop-row"><dt class="sub-drop-k">Where</dt><dd class="sub-drop-v">{{ site.address.street }}, {{ site.address.area | replace: ' ', '&nbsp;' }}</dd></div>
+      <div class="sub-drop-row"><dt class="sub-drop-k">Hours</dt><dd class="sub-drop-v">Open 24 hours, 7 days. No appointment needed.</dd></div>
+      <div class="sub-drop-row"><dt class="sub-drop-k">How soon</dt><dd class="sub-drop-v">Drop off before 2pm and most jobs are ready by 6pm the same day.</dd></div>
+    </dl>
+    <a class="travel-directions" href="{{ site.address.directions | escape }}" target="_blank" rel="noopener noreferrer" data-track="hero_directions">Get directions<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens Google Maps in a new tab)</span></a>
+    {%- else %}
     <div class="travel-box-title">Getting here from {{ page.suburb }}</div>
     {%- if page.travel_checked %}
     <div class="travel-grid">
@@ -262,6 +274,7 @@ layout: default
     {%- capture _from_default %}{{ page.suburb }} WA {{ page.postcode }}{% endcapture -%}
     {%- assign _from = page.directions_from | default: _from_default %}
     <a class="travel-directions" href="https://www.google.com/maps/dir/?api=1&amp;origin={{ _from | url_encode }}&amp;destination=7+Barraberry+Retreat%2C+Canning+Vale+WA+6155&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">{% if page.travel_checked %}Directions from {{ page.suburb }}{% else %}Drive time from {{ page.suburb }} on Google Maps{% endif %}<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens Google Maps in a new tab)</span></a>
+    {%- endif %}
   </div>
   </div>
   </header>
@@ -277,6 +290,28 @@ layout: default
       {{ page.quick_answer }}
       <p>The diagnostic and repair is {% include price.html key="diagnostic-repair-all-in" bare=true raw=true %} all-in, covering the full diagnostic, all repair labour and a 30-day labour warranty on that labour. Parts are quoted separately and never fitted without your say-so. Most jobs are ready the same day or the next.</p>
     </div>
+
+    {%- comment -%} The home suburb only (dropoff: true): where and when to
+    drop off, what it costs to come late, and a map. Prices come from
+    services.yml and the address from _config.yml. {%- endcomment %}
+    {%- if page.dropoff %}
+    {%- capture _addr %}{{ site.address.street }}, {{ site.address.area }}{% endcapture %}
+    <h2 id="dropoff">Dropping off in {{ page.suburb }}</h2>
+
+    <p>We take drop-offs at {{ _addr }}, 24 hours a day, 7 days a week, with no appointment to book. Message us on WhatsApp first with what is wrong, and we give you a fixed price before you make the trip.</p>
+
+    <ul>
+      <li><strong>How soon.</strong> Drop off before 2pm and most jobs are ready by 6pm the same day. If a part has to be ordered for your model, we tell you how long when we quote.</li>
+      <li><strong>Late at night.</strong> Dropping off and collecting are free at any hour. If you want the work done that night, between 8pm and 7am, the after-hours fee is {% include price.html key="after-hours" bare=true raw=true %}, agreed first. Otherwise it goes on the bench first thing next morning.</li>
+      <li><strong>What to bring.</strong> For a laptop, bring the charger, so we can test charging and the battery properly.</li>
+      <li><strong>Cannot bring it in?</strong> On-site visits across {{ page.suburb }} are available, with a call-out fee of {% include price.html key="on-site-call-out" bare=true raw=true %} per visit on top of the service.</li>
+    </ul>
+
+    <div class="sub-map">
+      <iframe class="sub-map-frame" src="https://maps.google.com/maps?q={{ 'FixMyPC Perth, ' | append: _addr | url_encode }}&amp;z=15&amp;output=embed" title="FixMyPC Perth on Google Maps: {{ _addr | escape }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <a class="travel-directions" href="{{ site.address.directions | escape }}" target="_blank" rel="noopener noreferrer" data-track="body_directions">Get directions to {{ site.address.street }}<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens Google Maps in a new tab)</span></a>
+    {%- endif %}
 
     <h2 id="why">{{ page.why_heading }}</h2>
 
