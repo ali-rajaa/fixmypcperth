@@ -5,14 +5,12 @@
 # AggregateRating schema block. The Google Business Profile is 4.8 from
 # about 37, so the page was claiming something checkable in one click.
 #
-# Update meta.rating and meta.review_count here when the profile changes.
-# No page should ever contain a hardcoded rating or review count.
+# Update meta.rating here when the Google Business Profile changes. No
+# page should ever contain a hardcoded rating.
 #
-# review_count is the exact number. From 50 up, every page shows it
-# rounded down to the ten with a plus (50 to 59 reads "50+", 60 reads
-# "60+"), so it is never more than the real count and does not need
-# changing after every review. Below 50 it shows the exact number. One
-# include does the rounding: _includes/review-count.html.
+# No review count anywhere on the site (owner, January 2027). The
+# review_count field and _includes/review-count.html are gone so a count
+# cannot creep back in: pages show the rating only ("Rated 4.8 on Google").
 #
 # Prices in the FAQ are written as [[service-key]] tokens, never as figures.
 # The page resolves them through _includes/resolve-prices.html, so every
@@ -24,7 +22,6 @@
 
 meta:
   rating: 4.8
-  review_count: 60
   source: Google Business Profile
   # Links to the Google Business Profile, all built on its Place ID, which
   # Google keeps stable. Copied Google Maps addresses (the long /maps/place/
@@ -42,7 +39,7 @@ meta:
   profile_url: https://www.google.com/maps/search/?api=1&query=FixMyPC%20Perth&query_place_id=ChIJQxKYICCXMioRFw4BqZ15Mz0
   reviews_url: https://www.google.com/maps/search/?api=1&query=FixMyPC%20Perth&query_place_id=ChIJQxKYICCXMioRFw4BqZ15Mz0
   write_review_url: https://search.google.com/local/writereview?placeid=ChIJQxKYICCXMioRFw4BqZ15Mz0
-  note: Rating and count are the live Google Business Profile figures. Update them here only; every page reads from
+  note: The rating is the live Google Business Profile figure. Update it here only; every page reads from
     this file.
 # Real Google reviews, copied word for word (owner supplied, October 2026;
 # six more added December 2026). The first is the featured review on

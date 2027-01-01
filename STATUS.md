@@ -242,7 +242,7 @@ Last result: all clean, except two known, harmless items:
   is at the top of `_includes/suburb-jobs.html`, and no job is ever
   invented.
 - Add the `GOOGLE_PLACES_API_KEY` repo secret. After that, build the daily
-  workflow that updates `meta.rating` and `meta.review_count` in
+  workflow that updates `meta.rating` (no review count: see below) in
   `_data/reviews.yml`. It is not built yet.
 - Check the homepage map shows the business listing.
 
@@ -1301,6 +1301,23 @@ subject "First-time $10 off claimed: website pop-up"; or WhatsApp with the
 claim written. GA4: `offer_popup_view`, and `generate_lead` with form_name
 `offer_popup`. Styles: `.op-*` in shell.css. No countdowns or fake
 urgency. Phones never get it (Google's intrusive interstitial rule).
+
+## Rating and review count (owner brief, January 2027)
+
+- No review count anywhere on the site. The "60+" count (from
+  `meta.review_count` through `_includes/review-count.html`) showed in seven
+  places: homepage hero and quote card, the reviews badge (homepage and
+  /pricing), /reviews, the Free PC Health Check hero, the Business IT hero
+  and the desktop $10-off pop-up. Each now shows the rating only ("4.8 on
+  Google", "Rated 4.8 on Google"). The field and the include are deleted
+  so a count cannot come back.
+- The rating stays in `_data/reviews.yml` only. It is 4.8, as the owner
+  confirmed from the profile (1 January 2027). Google showed 4.8 (61) in
+  the header and 4.7 (62) in the Reviews box that day; if the header moves
+  to 4.7, change `meta.rating` and nothing else.
+- The address was checked: 7 Barraberry Retreat, Canning Vale WA 6155 is
+  correct (owner) and identical in all 17 schema blocks, every map and
+  directions link and all visible copies, with one pin throughout.
 
 ## Tech Tips rules
 
