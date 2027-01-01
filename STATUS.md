@@ -1436,6 +1436,19 @@ urgency. Phones never get it (Google's intrusive interstitial rule).
   to contact in Australia": bank, IDCARE 1800 595 160, ReportCyber
   (cyber.gov.au, 1300 CYBER1), Scamwatch. Numbers checked in search
   results, January 2027. Re-check them once a year.
+- /data-recovery-perth: page-one results (Ontrack, Payam, DriveSavers, The
+  PC Doctor, Airtasker) talk about turnaround, data privacy, clean rooms and
+  seeing files before paying. Gaps filled from the terms page only: a privacy
+  FAQ (terms "Your device, your data"), the file name warning and "we do not
+  open or look through your files" (terms section 8), and BitLocker: look up
+  the recovery key before drop-off (terms "cannot get past BitLocker";
+  Microsoft: device encryption turns on with a Microsoft account sign-in).
+- Fixed a conflict: the page said "we check the recovered files open", but
+  terms section 8 says "We do not open or check the contents of your files".
+  The page now matches the terms.
+- Not added, waiting on the owner: how long a recovery usually takes, whether
+  drives ever go to a specialist lab, and what happens to the old drive.
+- Measure both pages from the deploy date, 1 January 2027, at 4 and 8 weeks.
 
 ## Tech Tips rules
 

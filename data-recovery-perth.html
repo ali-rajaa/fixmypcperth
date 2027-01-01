@@ -39,6 +39,11 @@ costs_intro: "Hard drive recovery is one of two fixed prices, failing or dead, a
 # Claims:     "you pay nothing if we cannot recover" is from services.yml
 #             (dead drive) and /pricing ("Both data recovery services carry
 #             it"). Nothing here promises clean-room or phone recovery.
+#             "We do not open or look through your files" and the file
+#             name warning come from terms section 8; the privacy FAQ from
+#             terms "Your device, your data"; the encryption lines from
+#             terms ("cannot get past BitLocker") and Microsoft's recovery
+#             key help (owner brief Task 7, January 2027).
 #
 # No prices typed anywhere on this page. Every figure comes from
 # services.yml through the layout; written copy uses [[key]] tokens.
@@ -68,7 +73,7 @@ repairs:
       - "Very slow to start, or disk errors on screen"
     text: |
       <p>A hard drive that is starting to fail rarely stops all at once. It develops areas it can no longer read, and it keeps retrying them, which is why the computer freezes, slows down and throws errors. Mechanical drives often make noise as they go. The drive is still readable at this stage, but each hour of use damages it further.</p>
-      <p>We take the drive out and copy everything readable off it in a controlled way, carefully working around the damaged areas instead of hammering them the way Windows does. Then we check the recovered files open, and copy them to a new drive or a drive you bring. If we cannot recover your files, you pay nothing.</p>
+      <p>We take the drive out and copy everything readable off it in a controlled way, carefully working around the damaged areas instead of hammering them the way Windows does. Then we copy them to a new drive or a drive you bring. If we cannot recover your files, you pay nothing.</p>
       <p>Our guide to the <a href="/tech-tips/signs-hard-drive-failing">signs a hard drive is failing</a> explains how urgent each warning sign is.</p>
 
   - id: dead-drive
@@ -110,6 +115,7 @@ repairs:
       - "Old computer you want the photos off"
     text: |
       <p>The computer not working does not usually mean the drive has failed. A dead motherboard, a broken screen or a Windows that will not boot all leave the files where they were. We take the drive out and recover what is on it, whether or not the computer itself is worth fixing.</p>
+      <p>Many newer Windows laptops encrypt their drive without the owner knowing, through BitLocker or Windows device encryption. An encrypted drive can only be read with its recovery key. No one can get past that without the key, us included, so look yours up before you drop off. The list under <a href="#right-now">what to do right now</a> says where to find it.</p>
       <p>If the drive is healthy and only the computer has failed, it is often a straightforward copy, and we tell you when that is the case. If the computer is worth repairing, the <a href="/laptop-repair-perth">laptop repair</a> page covers that side.</p>
 
   - id: deleted-files
@@ -185,6 +191,7 @@ sections:
         <li>Do not download or run recovery software on it. On a failing drive it can make things worse, and on a drive with deleted files it can overwrite them.</li>
         <li>Do not open the drive, put it in the freezer or tap it. Advice like that online destroys recoverable drives.</li>
         <li>If you can, write down what happened: a noise, a drop, a spill, an error message. It helps us choose the right approach.</li>
+        <li>If it is a Windows laptop or PC that was signed in with a Microsoft account, its drive is probably encrypted. Find the BitLocker recovery key from your phone or another computer at aka.ms/myrecoverykey, signed in to the same account, and bring it with you.</li>
       </ul>
       <p>Then bring it in. We take drop-offs around the clock, so a drive does not have to sit overnight waiting for business hours.</p>
 
@@ -192,7 +199,8 @@ sections:
     title: "How data recovery works"
     html: |
       <p>We start by assessing the drive: what kind it is, what has failed, and how much of it can be read. You get told the likely outcome and the price before any recovery starts.</p>
-      <p>The recovery itself copies the data off the drive in a controlled way, reading the healthy areas first and coming back for the damaged ones carefully rather than hammering them. Nothing is written to your original drive. Once recovered, the files are checked, so you know your photos and documents actually open rather than just exist.</p>
+      <p>The recovery itself copies the data off the drive in a controlled way, reading the healthy areas first and coming back for the damaged ones carefully rather than hammering them. Nothing is written to your original drive.</p>
+      <p>We do not open or look through your files. Some recovered files can come back damaged or incomplete, and the original file and folder names do not always survive, so look through what you get back and tell us if anything is missing. Our <a href="/terms#no-fix-no-fee-on-data-recovery">terms</a> set this out in full.</p>
       <p>Finally the recovered files are copied to a new drive, or a drive you bring. If the computer is being repaired as well, they can go straight back onto it.</p>
 
   - id: pay-nothing
@@ -218,6 +226,10 @@ faqs:
     a: "Yes. External hard drives, USB sticks and memory cards are [[external-drive-usb-recovery]]. If the drive inside an external case has failed mechanically, it is priced as a hard drive recovery, and we tell you before starting."
   - q: "Should I try data recovery software first?"
     a: "Not on a drive that is clicking, freezing or disappearing. Recovery software works the drive hard, and on a failing drive that can destroy files that were still readable. On a drive with deleted files, installing it can overwrite them."
+  - q: "Will you look through my photos and files?"
+    a: "No. We access only what the recovery needs, and we do not browse, copy or keep your photos, documents or emails beyond what the job requires. Once your files are back with you, look through them and tell us if anything is missing."
+  - q: "My computer asks for a BitLocker recovery key. Can you still get my files back?"
+    a: "Only with the key. BitLocker and Windows device encryption lock the drive, and no one can read it without the recovery key, us included. If the computer was signed in with a Microsoft account, the key is usually saved there: sign in at aka.ms/myrecoverykey from another device and bring the key with you."
   - q: "What do I get my files back on?"
     a: "On a new drive, or a drive you bring. If your computer is being repaired or replaced at the same time, we can put them straight onto it."
   - q: "How do I stop this happening again?"
