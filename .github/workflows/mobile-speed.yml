@@ -1,0 +1,38 @@
+# Mobile speed (owner brief Task 6, January 2027). Run by hand: Actions >
+# Mobile speed > Run workflow. Lighthouse on a simulated mid-range phone,
+# 3 runs per page, against the live site; prints the median run's numbers
+# (_launch/speed-summary.js). A report only: it never fails.
+name: Mobile speed
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Paths to test, separated by spaces"
+        required: false
+        default: "/ /laptop-repair-perth /pricing /suburbs/canning-vale"
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lighthouse, phone
+        env:
+          PAGES: ${{ inputs.pages }}
+        run: |
+          mkdir -p lh
+          for p in $PAGES; do
+            slug=$(echo "$p" | tr '/' '_'); [ "$slug" = "_" ] && slug=_home
+            for i in 1 2 3; do
+              npx -y lighthouse@12 "https://www.fixmypcperth.com$p" --only-categories=performance \
+                --output=json --output-path="lh/$slug-$i.json" --quiet \
+                --chrome-flags="--headless=new --no-sandbox" || true
+            done
+            # keep the median run by performance score
+            med=$(for f in lh/$slug-*.json; do node -e "const r=require('./$f');console.log(r.categories.performance.score+' $f')"; done | sort -n | sed -n 2p | cut -d' ' -f2)
+            node _launch/speed-summary.js "$med"
+          done
