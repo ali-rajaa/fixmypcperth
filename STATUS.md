@@ -1385,6 +1385,23 @@ urgency. Phones never get it (Google's intrusive interstitial rule).
   section on /laptop-repair-perth and not to add another Canning Vale
   link in the text.
 
+## Old URLs (owner brief Task 5, January 2027)
+
+- Live audit (Actions > "Old URL audit", `_launch/redirect-audit.sh`): all
+  73 old addresses end on the right page with a 301 on every form (http,
+  https, www, no www). 16 take one step everywhere; 57 take 2 or 3 steps
+  on some form, mostly without www. Live pages with an end slash show the
+  404 page. Canonicals, sitemap and internal links are all clean.
+- Cause: Cloudflare runs Redirect Rules before Bulk Redirects, so the
+  www rule, the .html rule and an older /blog rule act first. Fix, for the
+  owner to apply in Cloudflare: `_launch/cloudflare-rules-task5.md`
+  (three new rules that step aside for old addresses, one new bulk row
+  `/blog/`, old rules switched off). Full table:
+  `_launch/old-url-table-task5.md`.
+- Once the owner confirms the rules are in: run the Old URL audit, then
+  make test-redirects.sh fail on more than one step (today it only notes
+  it), and delete the old rules.
+
 ## Tech Tips rules
 
 **Daily guides (owner, December 2026):** one new guide a day, each built

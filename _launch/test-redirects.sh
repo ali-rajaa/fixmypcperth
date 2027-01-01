@@ -62,6 +62,7 @@ check() {
 }
 check "/blog" "/tech-tips"
 check "/blog.html" "/tech-tips"
+check "/blog/" "/tech-tips"
 check "/blog/data-recovery-perth-guide" "/data-recovery-perth"
 check "/blog/data-recovery-perth-guide.html" "/data-recovery-perth"
 check "/blog/how-much-does-pc-repair-cost-perth" "/tech-tips/how-much-does-pc-repair-cost-perth"
