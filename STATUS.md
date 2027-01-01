@@ -1423,6 +1423,20 @@ urgency. Phones never get it (Google's intrusive interstitial rule).
   clicks wait in dataLayer until it arrives. Re-run: Actions > "Mobile
   speed".
 
+## Virus removal and data recovery pages (owner brief Task 7, January 2027)
+
+- Compared /virus-removal-perth with the Perth page-one results the search
+  tool could show (Geeks IT Perth, Virus Removal Australia, a Perth price
+  guide, the notebook/Lenovo/HP repairs Perth template sites, scam recovery
+  guides). The page already covered what they cover. Competitor pages and
+  ScamNet WA could not be opened from the session (network allowlist);
+  compared from search summaries instead.
+- Real gap filled: scam help. Cut the internet first after a remote access
+  scam (scam section, drop-off list, FAQ), and a new section "Scammed? Who
+  to contact in Australia": bank, IDCARE 1800 595 160, ReportCyber
+  (cyber.gov.au, 1300 CYBER1), Scamwatch. Numbers checked in search
+  results, January 2027. Re-check them once a year.
+
 ## Tech Tips rules
 
 **Daily guides (owner, December 2026):** one new guide a day, each built

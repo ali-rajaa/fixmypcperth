@@ -32,7 +32,9 @@ costs_intro: "Virus and malware removal is one fixed price of [[virus-malware-re
 #             Tech Tips guide (how-to-tell-if-pc-has-virus). This page sells
 #             the clean-up; the guide explains the signs.
 # Editorial:  never tell the reader how to remove it themselves. Safety
-#             steps only (stop banking on it, change passwords elsewhere).
+#             steps only (stop banking on it, change passwords elsewhere,
+#             cut the internet after a remote access scam, who to report
+#             to: owner brief Task 7, January 2027).
 #
 # No prices typed anywhere on this page. Every figure comes from
 # services.yml through the layout; written copy uses [[key]] tokens.
@@ -103,8 +105,8 @@ repairs:
       - "A fake refund, or a request for gift cards"
     text: |
       <p>Microsoft, Apple, your bank and your internet provider will never show a pop-up asking you to call them, and will never ring you out of the blue to fix your computer. Those warnings and calls are scams. The pop-up itself is usually just a web page and does no damage, as long as you do not call the number.</p>
-      <p>If you did call, and let someone connect to your computer, treat it as urgent. Do not use that computer for banking. Contact your bank from your phone, and change your email and banking passwords from a different device. Then bring the computer in.</p>
-      <p>We remove the remote access programs the scammer installed, along with anything else they left behind, and check for changes they made to your accounts and settings.</p>
+      <p>If you did call, and let someone connect to your computer, treat it as urgent. Turn off the Wi-Fi or unplug the internet cable first. That cuts their connection straight away. Do not use that computer for banking. Contact your bank from your phone, and change your email and banking passwords from a different device. Then bring the computer in.</p>
+      <p>We remove the remote access programs the scammer installed, along with anything else they left behind, and check for changes they made to your accounts and settings. Who to report it to, and who can help if your personal details were taken, is under <a href="#after-a-scam">who to contact after a scam</a> below.</p>
 
   - id: hacked-account
     group: "Scams, hacks and ransomware"
@@ -173,12 +175,24 @@ sections:
       <p>Real protection, such as Windows Security, shows its alerts in the corner of the screen, names the file it found, and deals with it itself. It never asks you to phone anyone, pay by gift card or download a separate program to fix it.</p>
       <p>A warning that fills the whole browser, plays a sound, shows a phone number or says your computer will be locked is a scam page. Close the browser. If it will not close, turn the computer off. If you already called the number or paid, see the section on <a href="#scam">tech support scams</a> above.</p>
 
+  - id: after-a-scam
+    title: "Scammed? Who to contact in Australia"
+    html: |
+      <p>We look after the computer. These free services help with the rest, and it is worth contacting them the same day.</p>
+      <ul>
+        <li><strong>Your bank</strong>, straight away, on the number on the back of your card, if you paid anything or gave out card or banking details.</li>
+        <li><strong><a href="https://www.idcare.org" target="_blank" rel="noopener noreferrer">IDCARE<span class="sr-only"> (opens in a new tab)</span></a></strong>, the national identity and cyber support service, on 1800 595 160. Call them if personal details such as your licence, passport or Medicare number were seen or taken. They help you work out what to lock down.</li>
+        <li><strong><a href="https://www.cyber.gov.au" target="_blank" rel="noopener noreferrer">ReportCyber<span class="sr-only"> (opens in a new tab)</span></a></strong> at cyber.gov.au, or 1300 CYBER1 (1300 292 371), to report it as a cybercrime.</li>
+        <li><strong><a href="https://www.scamwatch.gov.au" target="_blank" rel="noopener noreferrer">Scamwatch<span class="sr-only"> (opens in a new tab)</span></a></strong> at scamwatch.gov.au, to report the scam so others can be warned.</li>
+      </ul>
+
   - id: before-drop-off
     title: "Before you drop your computer off"
     html: |
       <ul>
         <li>Stop using the computer for banking, shopping or email until it is clean.</li>
         <li>If you think someone had access, change your passwords from a different device, starting with email and banking.</li>
+        <li>If a scammer had remote access, keep the computer off the internet until it has been checked.</li>
         <li>Unplug any external drives, so they are not infected or locked as well. Bring them in if you want them checked.</li>
         <li>Bring the charger if it is a laptop.</li>
       </ul>
@@ -194,7 +208,7 @@ faqs:
   - q: "Can you remove a virus without wiping the computer?"
     a: "Almost always, yes. A reinstall is only needed when the system has been damaged too badly to trust, and we tell you before doing it. That is the exception, not how we start."
   - q: "I let a scammer onto my computer. What should I do?"
-    a: "Stop using that computer for banking. Call your bank from your phone, then change your email and banking passwords from a different device. Bring the computer in so we can remove the remote access program and anything else they left behind."
+    a: "Turn off the Wi-Fi or unplug the internet cable first, which cuts their connection. Stop using that computer for banking. Call your bank from your phone, then change your email and banking passwords from a different device. Report it to ReportCyber at cyber.gov.au, and call IDCARE on 1800 595 160 if personal details were taken. Then bring the computer in so we can remove the remote access program and anything else they left behind."
   - q: "Is Windows Defender enough, or do I need antivirus?"
     a: "For most home users, the protection built into Windows is enough when it is switched on and kept up to date, and we make sure it is. If you prefer a paid antivirus as well, we install and set one up for [[antivirus-setup-1-year]] as an add-on to any job."
   - q: "Can you get my files back after ransomware?"
