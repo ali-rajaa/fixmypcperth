@@ -1402,6 +1402,27 @@ urgency. Phones never get it (Google's intrusive interstitial rule).
   make test-redirects.sh fail on more than one step (today it only notes
   it), and delete the old rules.
 
+## Mobile enquiries (owner brief Task 6, January 2027)
+
+- Checked home, laptop repair, pricing and Canning Vale on real phone
+  screens (390x664, 360x640), by day and with the 9pm "Open now" banner.
+  Laptop, pricing and Canning Vale already show WhatsApp and the quote
+  option on the first screen: unchanged.
+- Home: the quote card is the first screen on a phone, and WhatsApp was
+  only the header icon (the hero's WhatsApp button sits about 1,300px
+  down). Added an outlined "Message us on WhatsApp" button under the
+  rating, phones only (`.hero-lead-wa`, tracked as hero_lead_whatsapp).
+- Forms: only a name and one way to reply are required; nothing to cut.
+  Text: nothing under 13px except plain uppercase labels. Layout shift:
+  0 locally at 6am, 10am, 3pm and 9pm; 0 to 0.021 in Lighthouse live.
+- Speed (Lighthouse phone, live, before the change): home 87, laptop 87,
+  pricing 95, Canning Vale 93. The home notice in the quote card, the
+  largest text on the first screen, waited for the scripts at the end of
+  the page: its script now runs straight after it in index.html. Google
+  Analytics is now fetched after the page has loaded; the page view and
+  clicks wait in dataLayer until it arrives. Re-run: Actions > "Mobile
+  speed".
+
 ## Tech Tips rules
 
 **Daily guides (owner, December 2026):** one new guide a day, each built

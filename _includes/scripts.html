@@ -400,56 +400,6 @@ function formShow(el) {
     if (a && typeof trackPhoneClick === 'function') trackPhoneClick();
   });
 
-  /* ---- Quote card notice (Perth time) ----
-     7am to 2pm: countdown to the 2pm same-day cutoff. 2pm to 8pm: drop off
-     now for a fix today. 8pm to midnight: drop off now for a fix tonight.
-     Midnight to 7am: open now, first on the bench this morning. Most jobs
-     are fixed the same day or night, so no "tomorrow" before midnight
-     (owner, November 2026). */
-  (function() {
-    const box  = document.getElementById('mqCountdown');
-    const text = document.getElementById('mqCountdownText');
-    if (!box || !text) return;
-
-    function tick() {
-      // Perth is UTC+8 with no daylight saving, so work out Perth local time
-      // regardless of where the visitor is.
-      const nowUtc = new Date();
-      const perth  = new Date(nowUtc.getTime() + (8 * 60 + nowUtc.getTimezoneOffset()) * 60000);
-
-      // 2pm Perth on the same day. If we are past it, the cutoff has gone.
-      const cutoff = new Date(perth.getTime());
-      cutoff.setHours(14, 0, 0, 0);
-      const diff = cutoff.getTime() - perth.getTime();
-
-      const hour = perth.getHours();
-      if (hour < 7) {
-        // Small hours: the drop-off is open; the bench starts in the morning.
-        box.classList.add('closed');
-        text.innerHTML = '<span class="mq-notice-time">Open now.</span> Drop it off, first on the bench this morning.';
-      } else if (hour >= 14) {
-        // Afternoon and evening: most jobs are still fixed the same day or
-        // night, so invite the drop-off now.
-        box.classList.add('closed');
-        text.innerHTML = '<span class="mq-notice-time">Drop off now</span> for a fix ' + (hour >= 20 ? 'tonight.' : 'today.');
-      } else {
-        // 7am to 2pm: the countdown to the same-day cutoff.
-        const h = Math.floor(diff / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        // Hours and minutes while there is over an hour left, minutes and
-        // seconds inside the last hour, so it reads as live without spending
-        // all day counting seconds nobody is watching.
-        const left = h > 0 ? (h + 'h ' + m + 'm') : (m + 'm ' + s + 's');
-        box.classList.remove('closed');
-        text.innerHTML = 'Drop off within <span class="mq-notice-time">' + left + '</span> for same day pickup.';
-      }
-    }
-    tick();
-    box.classList.add('ready');
-    setInterval(tick, 1000);
-  })();
-
   /* ---- Sticky mobile CTA bar ---- */
   (function() {
     const bar = document.getElementById('stickyCta');

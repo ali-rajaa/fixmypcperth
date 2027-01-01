@@ -583,7 +583,7 @@ body { padding-top:var(--mob-nav-h); }
 }
 @media (max-width:720px) {
 .hero { padding:1rem 1.25rem 2.25rem; }
-.hero-lead { display:block; order:-2; text-align:center; margin:0.6rem auto -2.15rem; max-width:34ch; }
+.hero-lead { display:block; order:-2; text-align:center; margin:0.6rem auto -1.55rem; max-width:34ch; }
 /* Google rating under the phone title: the G, the score, the stars and a
    link, one 44px tap target. The quote card's own rating row is hidden
    here so it is not said twice. */
@@ -592,6 +592,11 @@ body { padding-top:var(--mob-nav-h); }
 .hero-rating-g { width:16px; height:16px; flex-shrink:0; }
 .hero-rating-score { font-family:var(--display); font-size:0.9375rem; font-weight:800; letter-spacing:-0.01em; line-height:1; color:var(--ink); }
 .hero-rating-link { font-size:0.8125rem; font-weight:600; color:var(--blue); text-decoration:underline; text-decoration-color:var(--blue-mid); text-underline-offset:3px; }
+/* WhatsApp on the first screen, under the rating and above the quote card
+   (owner brief, Task 6). Outlined, so the card stays the main action. */
+.hero-lead-wa { display:flex; align-items:center; justify-content:center; gap:8px; width:fit-content; min-height:48px; margin:0.4rem auto 0; padding:0 22px; background:var(--bg); color:var(--wa-dk); border:1.5px solid var(--wa-dk); border-radius:50px; font-family:var(--body); font-size:0.9375rem; font-weight:700; line-height:1; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+.hero-lead-wa:active { transform:scale(0.97); transition:transform 0.1s var(--ease-press); }
+.hero-lead-wa-i { width:18px; height:18px; flex-shrink:0; }
 .mq-rating { display:none; }
 .hero-card { display:block; order:-1; max-width:none; margin-bottom:1.75rem; box-shadow:0 6px 28px rgba(15,23,42,0.12); transition:margin-bottom 0.36s var(--ease-settle); }
 .hero-devices { margin-bottom:1.1rem; font-size:var(--m-h1); }

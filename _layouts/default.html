@@ -166,16 +166,26 @@
        gtag() is still defined everywhere, on purpose: phone, WhatsApp and
        quote clicks and the health check call it directly, and those calls
        must not throw on staging. There they just queue up and go nowhere,
-       because the Google script that would send them is never loaded. */
+       because the Google script that would send them is never loaded.
+
+       The Google script itself (about 76KB) is fetched once the page has
+       finished loading, so on a slow phone connection it no longer competes
+       with the page's own CSS, fonts and text (owner brief, Task 6, January
+       2027). Nothing is lost: the page view and any click made before then
+       wait in dataLayer and are sent as soon as it arrives. */
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     if (location.hostname === 'www.fixmypcperth.com' || location.hostname === 'fixmypcperth.com') {
-      var ga = document.createElement('script');
-      ga.async = true;
-      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-S0CW1QXBDY';
-      document.head.appendChild(ga);
       gtag('js', new Date());
       gtag('config', 'G-S0CW1QXBDY');
+      var loadGa = function() {
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-S0CW1QXBDY';
+        document.head.appendChild(ga);
+      };
+      if (document.readyState === 'complete') loadGa();
+      else window.addEventListener('load', loadGa, { once: true });
     }
   </script>
 </head>

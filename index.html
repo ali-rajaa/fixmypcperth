@@ -286,8 +286,12 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
          without this line the first screen was a form with no price and no
          promise. Not a heading: the H1 below stays the page's one H1. The
          Google rating sits here on phones (owner, October 2026) instead of
-         inside the quote card; rating and link come from _data/reviews.yml. -->
-    <p class="hero-lead"><strong>{% include price.html key="diagnostic-repair-all-in" bare=true %} all-in computer repair</strong><span class="hero-lead-sub">Canning&nbsp;Vale&nbsp;· most jobs back same&nbsp;day</span><a class="hero-rating" href="{{ site.data.reviews.meta.reviews_url }}" target="_blank" rel="noopener noreferrer"><svg class="hero-rating-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg><span class="hero-rating-score">{{ site.data.reviews.meta.rating }}</span>{% include stars.html value=site.data.reviews.meta.rating %}<span class="hero-rating-link">on Google</span></a></p>
+         inside the quote card; rating and link come from _data/reviews.yml.
+         The WhatsApp button under it puts the other way to ask for a quote
+         on the first screen too; on a phone the hero's own WhatsApp button
+         sits below the quote card, about 1,300px down (owner brief, Task 6,
+         January 2027). -->
+    <p class="hero-lead"><strong>{% include price.html key="diagnostic-repair-all-in" bare=true %} all-in computer repair</strong><span class="hero-lead-sub">Canning&nbsp;Vale&nbsp;· most jobs back same&nbsp;day</span><a class="hero-rating" href="{{ site.data.reviews.meta.reviews_url }}" target="_blank" rel="noopener noreferrer"><svg class="hero-rating-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg><span class="hero-rating-score">{{ site.data.reviews.meta.rating }}</span>{% include stars.html value=site.data.reviews.meta.rating %}<span class="hero-rating-link">on Google</span></a><a class="hero-lead-wa" href="{% include wa-href.html %}" target="_blank" rel="noopener noreferrer" data-track="hero_lead_whatsapp" onclick="trackWAClick()"><svg class="hero-lead-wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Message us on WhatsApp</a></p>
 
     <div class="hero-copy">
       <!-- The devices we repair: seven grey outline icons spread evenly across
@@ -370,6 +374,61 @@ description: "Computer and laptop repair in Perth: a flat [[diagnostic-repair-al
         <p class="mq-notice" id="mqCountdown">
           <span id="mqCountdownText"></span>
         </p>
+        <script>
+          /* Quote card notice (Perth time). Runs here, straight after the notice,
+             rather than with the shared scripts at the end of the page: the notice
+             is hidden until its text is set, and it is the largest text on a
+             phone's first screen, so waiting for the whole page to download held
+             back the page's main paint (owner brief, Task 6, January 2027).
+             7am to 2pm: countdown to the 2pm same-day cutoff. 2pm to 8pm: drop off
+             now for a fix today. 8pm to midnight: drop off now for a fix tonight.
+             Midnight to 7am: open now, first on the bench this morning. Most jobs
+             are fixed the same day or night, so no "tomorrow" before midnight
+             (owner, November 2026). */
+          (function() {
+            const box  = document.getElementById('mqCountdown');
+            const text = document.getElementById('mqCountdownText');
+            if (!box || !text) return;
+
+            function tick() {
+              // Perth is UTC+8 with no daylight saving, so work out Perth local time
+              // regardless of where the visitor is.
+              const nowUtc = new Date();
+              const perth  = new Date(nowUtc.getTime() + (8 * 60 + nowUtc.getTimezoneOffset()) * 60000);
+
+              // 2pm Perth on the same day. If we are past it, the cutoff has gone.
+              const cutoff = new Date(perth.getTime());
+              cutoff.setHours(14, 0, 0, 0);
+              const diff = cutoff.getTime() - perth.getTime();
+
+              const hour = perth.getHours();
+              if (hour < 7) {
+                // Small hours: the drop-off is open; the bench starts in the morning.
+                box.classList.add('closed');
+                text.innerHTML = '<span class="mq-notice-time">Open now.</span> Drop it off, first on the bench this morning.';
+              } else if (hour >= 14) {
+                // Afternoon and evening: most jobs are still fixed the same day or
+                // night, so invite the drop-off now.
+                box.classList.add('closed');
+                text.innerHTML = '<span class="mq-notice-time">Drop off now</span> for a fix ' + (hour >= 20 ? 'tonight.' : 'today.');
+              } else {
+                // 7am to 2pm: the countdown to the same-day cutoff.
+                const h = Math.floor(diff / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                // Hours and minutes while there is over an hour left, minutes and
+                // seconds inside the last hour, so it reads as live without spending
+                // all day counting seconds nobody is watching.
+                const left = h > 0 ? (h + 'h ' + m + 'm') : (m + 'm ' + s + 's');
+                box.classList.remove('closed');
+                text.innerHTML = 'Drop off within <span class="mq-notice-time">' + left + '</span> for same day pickup.';
+              }
+            }
+            tick();
+            box.classList.add('ready');
+            setInterval(tick, 1000);
+          })();
+        </script>
 
         <form class="mq-form tq-form" id="miniQuoteForm" novalidate>
           <input type="hidden" name="access_key" value="{{ site.data.services.form.access_key }}">
