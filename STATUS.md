@@ -1365,6 +1365,26 @@ urgency. Phones never get it (Google's intrusive interstitial rule).
 - /computer-repair-canning-vale redirects to /suburbs/canning-vale in one
   hop (Cloudflare bulk list; test-redirects.sh passes).
 
+## Internal links (owner brief Task 4, January 2027)
+
+- Crawl of the built site (58 indexable pages): no broken internal links,
+  no links through a redirect, no orphan pages; /sitemap is linked from
+  the footer only, which is expected.
+- Laptop repair page links added from guides: overheating ("laptop
+  battery replacement", #battery), gaming overheating ("laptop repair"),
+  laptop SSD ("laptop repair prices", #costs), screen and physical repairs
+  ("laptop hinge repair", #hinge), repair costs ("other laptop repairs").
+- Canning Vale links added: a fifth "Why bring it to us" point in the
+  guide layout ("drop-off in Canning Vale", every guide), the laptop page
+  ("based in Canning Vale"), /services drop-off card ("Canning Vale
+  drop-off"), /pricing step 03 ("Canning Vale"), and the quick answers on
+  Willetton ("Canning Vale"), Harrisdale ("just across Warton Road in
+  Canning Vale") and Jandakot ("a short drive east in Canning Vale").
+  Other suburbs keep their list link only, on purpose.
+- PLAYBOOK.md now tells the daily guide to link laptop faults to their
+  section on /laptop-repair-perth and not to add another Canning Vale
+  link in the text.
+
 ## Tech Tips rules
 
 **Daily guides (owner, December 2026):** one new guide a day, each built

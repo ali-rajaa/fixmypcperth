@@ -103,6 +103,11 @@ Body:
 - Link from the text to at least one other guide and to the service page,
   where the link helps the reader. Every link must go to a page that
   exists.
+- Laptop faults with their own section on /laptop-repair-perth (battery,
+  hinge, keyboard, trackpad, charging port, spills) link there from the
+  cause that mentions them, e.g. `/laptop-repair-perth#battery`, with
+  wording that fits the sentence. The Canning Vale link comes from the
+  layout ("Why bring it to us"); do not add another in the text.
 
 Page order (the layout does this; do not fight it): the causes, More
 Tech Tips, "Why bring it to us", the cost table, the quote request, and
