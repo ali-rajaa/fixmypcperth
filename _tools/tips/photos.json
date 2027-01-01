@@ -99,6 +99,15 @@
       0.7
     ]
   },
+  "wifi-keeps-dropping-out": {
+    "pexels": 29711663,
+    "page": "https://www.pexels.com/photo/modern-wireless-router-with-antennas-29711663/",
+    "shows": "A white home WiFi router with four antennas, lit in soft blue and pink",
+    "focus": [
+      0.5,
+      0.55
+    ]
+  },
   "_pages": {
     "_about": "Service page photos, shown at the top of the At a glance card beside the headline and listed in the Service schema and the sitemap. Same rule: the photo shows that exact service. Render with: node _tools/tips/render.js --pages",
     "laptop-repair-perth": {

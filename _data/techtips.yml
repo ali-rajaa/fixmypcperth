@@ -36,6 +36,18 @@ meta:
 # from at least two others (by date the oldest guide was never linked from
 # any). Without it the layout falls back to the three newest guides.
 posts:
+- slug: wifi-keeps-dropping-out
+  title: WiFi Keeps Dropping Out at Home? The Real Causes in Perth
+  excerpt: The six reasons home WiFi keeps dropping out, from double brick walls to an old router, how
+    urgent each one is, and what each fix costs in Perth.
+  category: Home Network
+  date: '2027-01-02'
+  read_min: 7
+  built: true
+  related:
+    - why-is-my-pc-so-slow
+    - how-to-tell-if-pc-has-virus
+    - how-much-does-pc-repair-cost-perth
 - slug: can-i-upgrade-my-laptop-to-ssd
   title: Can I Upgrade My Laptop to an SSD? What Decides It
   excerpt: What decides whether your laptop can take an SSD, from the drive slot to soldered storage and
@@ -93,7 +105,7 @@ posts:
   read_min: 7
   built: true
   related:
-    - why-is-my-laptop-overheating
+    - wifi-keeps-dropping-out
     - gaming-laptop-overheating
     - how-to-tell-if-pc-has-virus
 - slug: how-to-tell-if-pc-has-virus
@@ -105,7 +117,7 @@ posts:
   read_min: 8
   built: true
   related:
-    - why-is-my-pc-so-slow
+    - wifi-keeps-dropping-out
     - how-much-does-pc-repair-cost-perth
     - signs-hard-drive-failing
 - slug: signs-hard-drive-failing

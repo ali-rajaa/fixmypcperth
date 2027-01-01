@@ -61,8 +61,8 @@ topics:
     service: windows-reinstall-perth
     prices: [windows-reinstall-data-backup, ram-upgrade-labour-only, data-recovery-failing-drive, driver-updates-optimisation, diagnostic-repair-all-in]
     photo: a computer showing a blue Windows error screen
-    why: alarming error, people want to know if their files are safe
-    status: todo
+    why: 'alarming error, people want to know if their files are safe. HELD 2 January 2027: Pexels has no real photo of a Windows blue (or black) error screen, only a blank server console, and the owner''s rule is the photo must show the subject. Needs the owner''s own photo of an error screen, or a new Pexels upload; set back to todo once there is one'
+    status: hold
 
   # Day 5
   - slug: wifi-keeps-dropping-out
@@ -74,8 +74,8 @@ topics:
     service: pricing
     prices: [wifi-dead-spot-diagnosis-fix, nbn-router-setup-optimisation, mesh-wifi-setup-per-node, diagnostic-repair-all-in]
     photo: a home Wi-Fi router with its lights on
-    why: local NBN angle; home network bookings
-    status: todo
+    why: 'local NBN angle; home network bookings (published a day early, 2 January, while blue-screen-error waits for a photo; spelled "WiFi" as in services.yml)'
+    status: done 2027-01-02
 
   # Day 6
   - slug: external-hard-drive-not-recognised
