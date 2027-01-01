@@ -2,10 +2,13 @@
   offer-popup.html: the first-time customer offer as a desktop pop-up
   (owner, December 2026).
 
-  When:   desktop only (1024px and wider, with a mouse), and only when the
-          visitor moves to leave the page (the pointer leaves through the
-          top of the window), never in their first 8 seconds, never while
-          they are typing in a form, never after a quote form has been sent.
+  When:   desktop only (1024px and wider, with a mouse), 5 seconds after
+          the page opens (owner, January 2027: "must be within 5 seconds").
+          If the tab is in the background at 5 seconds it waits until the
+          visitor comes back to it. Never while they are typing in a form
+          or after a quote form has been sent; if either blocks it at 5
+          seconds, it opens instead when the visitor moves to leave the page
+          (the pointer leaves through the top of the window).
   How often: once per visitor every 14 days, and never again once they
           claim it (localStorage; without storage it can show once per
           page view at most).
@@ -97,7 +100,7 @@
   var pop = document.getElementById('offerPop'), scrim = document.getElementById('opScrim');
   if (!pop || !window.matchMedia) return;
   var desk = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
-  var SEEN = 'fmpOfferSeen', DONE = 'fmpOfferDone', GAP = 14 * 864e5, armAt = Date.now() + 8000;
+  var SEEN = 'fmpOfferSeen', DONE = 'fmpOfferDone', GAP = 14 * 864e5, DELAY = 5000, armAt = Date.now() + DELAY;
   var shown = false, lastFocus = null;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -128,7 +131,21 @@
     document.documentElement.classList.remove('op-open');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  // Leaving: the pointer goes out through the top of the window.
+  // 5 seconds after the page opens. A background tab waits until it is
+  // looked at, so the offer is never shown to nobody.
+  function timed() {
+    if (document.visibilityState === 'hidden') {
+      document.addEventListener('visibilitychange', function vis() {
+        if (document.visibilityState !== 'visible') return;
+        document.removeEventListener('visibilitychange', vis);
+        if (ok()) open();
+      });
+      return;
+    }
+    if (ok()) open();
+  }
+  setTimeout(timed, DELAY);
+  // Backup: the pointer goes out through the top of the window.
   document.addEventListener('mouseout', function (e) {
     if (e.relatedTarget || e.clientY > 8) return;
     if (ok()) open();

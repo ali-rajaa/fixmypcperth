@@ -1291,9 +1291,12 @@ entry, a render and `photo_alt`.
 
 `_includes/offer-popup.html`, in `default.html` on every page except the
 quote request, the email-only business pages and any page with
-`offer_popup: false`. Desktop only (1024px+, mouse). It opens when the
-pointer leaves through the top of the window, never in the first 8 seconds,
-while someone is typing in a form, or after a quote form was sent; once per
+`offer_popup: false`. Desktop only (1024px+, mouse). It opens 5 seconds
+after the page loads (owner, January 2027; it was leave-the-page only and
+took minutes), or when the tab is next looked at if it was in the
+background. Never while someone is typing in a form or after a quote form
+was sent; if either blocks it at 5 seconds, it opens when the pointer
+leaves through the top of the window instead. Once per
 visitor every 14 days and never again after a claim. The offer is
 `first-time-discount` off a repair over `first-time-min-spend`. The claim
 form (first name, mobile, optional fault) posts to Web3Forms with the
