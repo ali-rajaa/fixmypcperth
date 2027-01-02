@@ -17,7 +17,7 @@ faq_heading: "Laptop screen repair questions"
 near_heading: "Laptop screen repair near you"
 near_text: "We are based in Canning Vale and open around the clock for drop-offs. Most of our laptop screen customers come from the suburbs around it."
 topic: "laptop screen repair"
-costs_intro: "Screen replacement labour is from [[laptop-screen-replacement]], and the panel is quoted for your exact model and type before we order it. Cable and hinge faults cost less than a new screen."
+costs_intro: "Screen replacement labour has three fixed prices, one for each type of screen, and the panel is quoted for your exact model before we order it. Cable and hinge faults cost less than a new screen."
 
 # ---- Keyword targeting (see the service page SEO plan in STATUS.md) -----
 # GSC, 16 months. New page (replaces the planned Wi-Fi page).
@@ -35,10 +35,14 @@ costs_intro: "Screen replacement labour is from [[laptop-screen-replacement]], a
 #             links to it. MacBook and Surface screens are NOT offered (terms
 #             and /pricing), so "macbook screen repair" is answered honestly
 #             in the FAQ, not targeted. Desktop monitors are not claimed.
-# Prices:     labour only (owner, November 2026). laptop-screen-replacement
-#             is the labour, from its price in services.yml; the panel is
-#             quoted for the model and type and never listed. The old
-#             standard / touchscreen / OLED price tiers are gone.
+# Prices:     labour only (owner, November 2026), in three tiers by screen
+#             type (owner, December 2026): laptop-screen-standard,
+#             laptop-screen-touchscreen and laptop-screen-oled-premium, the
+#             options of laptop-screen-replacement in services.yml. The
+#             panel is quoted for the model and type and never listed. The
+#             layout lists all three tiers in the first price box and in the
+#             price table; touchscreen and gaming cards use the touchscreen
+#             tier so the box matches the text.
 #
 # No prices typed anywhere on this page. Every figure comes from
 # services.yml through the layout; written copy uses [[key]] tokens.
@@ -48,7 +52,7 @@ short_answer: "Laptop screen repair and replacement in Perth, based in Canning V
 intro: |
   <p>A broken laptop screen is one of the most common repairs we do, and one of the most worthwhile. The rest of the laptop is usually fine, and a new screen costs far less than a new laptop. Your files, programs and settings stay exactly where they are.</p>
   <p>Not every screen fault needs a new screen, though. A display that flickers, shows lines or cuts out when you move the lid is often the cable that runs through the hinge, not the panel itself, and that is a smaller, cheaper repair. So we test before we quote. You get told what has actually failed and what it costs to fix, then you decide.</p>
-  <p>Screen replacement labour is [[laptop-screen-standard]] for a standard screen, [[laptop-screen-touchscreen]] for a touchscreen or high-refresh screen and [[laptop-screen-oled-premium]] for OLED or a premium 2-in-1. The panel is quoted on top for your exact model and type, whether standard, touchscreen, high-refresh or OLED, so you see the labour and the part separately before anything is ordered. We confirm the exact panel your laptop takes and the final price before any work starts.</p>
+  <p>Screen replacement labour is [[laptop-screen-standard]] for a standard screen, [[laptop-screen-touchscreen]] for a touchscreen or high-refresh screen and [[laptop-screen-oled-premium]] for OLED or a premium 2-in-1. The panel is quoted on top for your exact model, so you see the labour and the part separately, and we confirm the final price before any work starts.</p>
 
 group_intros:
   "Screen damage": "<p>Physical damage to the panel itself, usually from a drop, a knock or pressure on the lid. The panel needs replacing, and the type of damage tells you how soon.</p>"
@@ -99,7 +103,7 @@ repairs:
   - id: touchscreen
     group: "Screen damage"
     title: "Touchscreen laptop repair"
-    price_key: laptop-screen-replacement
+    price_key: laptop-screen-touchscreen
     signs:
       - "Touch stopped working, display still fine"
       - "Phantom touches or the pointer jumping"
@@ -112,7 +116,7 @@ repairs:
   - id: gaming-screen
     group: "Screen damage"
     title: "Gaming laptop and high-refresh screens"
-    price_key: laptop-screen-replacement
+    price_key: laptop-screen-touchscreen
     text: |
       <p>Gaming laptops often use high-refresh panels, 120Hz, 144Hz or faster, and fitting a standard panel instead would lose that. We match the refresh rate, resolution and connector to the original, so the laptop performs the way it did when it was new. The labour for a high-refresh screen is [[laptop-screen-touchscreen]], and the high-refresh panel is quoted for your model.</p>
 
@@ -128,7 +132,7 @@ repairs:
       - "Fine when the lid is held still"
     text: |
       <p>The display cable runs from the laptop's base up through the hinge to the screen, and it flexes every time the lid opens. Over time it wears, or its connector works loose, and the picture starts to flicker, cut out or show lines at certain angles.</p>
-      <p>That is a cable or connection repair rather than a new screen, and usually cheaper. We test it by moving the lid through its range and checking the connection, then repair or replace the cable. If it turns out the panel has failed after all, we tell you before going further.</p>
+      <p>That is a cable or connection repair rather than a new screen, and usually cheaper. We test it by moving the lid through its range and checking the connection, then repair or replace the cable. If it turns out the panel has failed after all, we tell you before going further. Our <a href="/tech-tips/laptop-screen-flickering">screen flickering guide</a> explains what each pattern usually means and how urgent it is.</p>
 
   - id: hinge
     group: "Screen faults that are not the panel"
@@ -161,11 +165,11 @@ sections:
     html: |
       <p>Laptop screens are not one universal part. The size, resolution, refresh rate, connector, touch layer and even the mounting brackets vary between models, and sometimes between two versions of the same model. That is why we confirm the exact panel first.</p>
       <ul>
-        <li><strong>Standard panel.</strong> Non-touch, the most common type, fitted to most everyday laptops.</li>
-        <li><strong>Touchscreen or high-refresh panel.</strong> Touchscreen laptops, 2-in-1s, and gaming laptops with 120Hz and faster screens.</li>
-        <li><strong>OLED or premium panel.</strong> OLED displays and premium 2-in-1 screens.</li>
+        <li><strong>Standard panel, [[laptop-screen-standard]] labour.</strong> Non-touch, the most common type, fitted to most everyday laptops.</li>
+        <li><strong>Touchscreen or high-refresh panel, [[laptop-screen-touchscreen]] labour.</strong> Touchscreen laptops, 2-in-1s, and gaming laptops with 120Hz and faster screens.</li>
+        <li><strong>OLED or premium panel, [[laptop-screen-oled-premium]] labour.</strong> OLED displays and premium 2-in-1 screens.</li>
       </ul>
-      <p>The labour to fit any of them is from [[laptop-screen-replacement]]. The panel itself is quoted for your exact model, since its price depends on the type and the model. Send us the make and model, or a photo of the sticker underneath the laptop, and we confirm which one yours takes and the final price before you bring it in.</p>
+      <p>The panel itself is quoted on top for your exact model, since its price depends on the type and the model. Send us the make and model, or a photo of the sticker underneath the laptop, and we confirm which one yours takes and the final price before you bring it in.</p>
 
   - id: how-it-works-screen
     title: "How a laptop screen replacement works"
@@ -197,7 +201,7 @@ sections:
 
 faqs:
   - q: "How much does laptop screen replacement cost in Perth?"
-    a: "The labour to replace a laptop screen is [[laptop-screen-standard]] for a standard screen, [[laptop-screen-touchscreen]] for a touchscreen or high-refresh screen and [[laptop-screen-oled-premium]] for OLED or a premium 2-in-1. The panel is quoted on top for your exact model and type, whether standard, touchscreen, high-refresh or OLED, and the quote lists the labour and the panel separately. We confirm the exact panel and the final price before starting."
+    a: "The labour to replace a laptop screen is [[laptop-screen-standard]] for a standard screen, [[laptop-screen-touchscreen]] for a touchscreen or high-refresh screen and [[laptop-screen-oled-premium]] for OLED or a premium 2-in-1. The panel is quoted on top for your exact model, and the quote lists the labour and the panel separately. We confirm the exact panel and the final price before starting."
   - q: "How long does a laptop screen repair take?"
     a: "If the panel for your model is on hand, often the same day. If it has to be ordered in, we tell you how long when we quote. A flicker or cable repair is often a same-day job."
   - q: "Is it worth replacing a laptop screen?"
@@ -229,5 +233,6 @@ suburbs:
 
 guides:
   - laptop-screen-replacement-physical-repairs
+  - laptop-screen-flickering
   - how-much-does-pc-repair-cost-perth
 ---

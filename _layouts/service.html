@@ -374,12 +374,31 @@ schema catalogue. {%- endcomment -%}
       full box with its note. After that the same price is a one-line
       reminder, so a page with seven faults that are all the diagnostic
       does not print the same box and paragraph seven times. {%- endcomment %}
+      {%- comment -%} A price with tiers (the laptop screen labour, the two
+      cleans) lists every tier in its first box, and its tiers then count as
+      seen, so a later card on one tier gets the one-line reminder. A parent
+      whose tiers were already shown counts as seen too. {%- endcomment %}
+      {%- assign _topts = _s.options %}
+      {%- if _topts %}{%- assign _t0 = _topts | first %}{%- if _seen contains _t0.key %}{%- assign _seen = _seen | push: _r.price_key %}{%- endif %}{%- endif %}
       {%- if _seen contains _r.price_key %}
       <p class="sv-price sv-price-compact">
         <span class="sv-price-val">{% include price.html key=_r.price_key %}</span>
         <span class="sv-price-name">{{ _e_name | escape }}</span>
         <a class="sv-price-more" href="#costs">What it covers</a>
       </p>
+      {%- elsif _topts %}
+      {%- assign _seen = _seen | push: _r.price_key %}
+      <div class="sv-price">
+        <span class="sv-price-val">{% include price.html key=_r.price_key %}</span>
+        <span class="sv-price-name">{{ _e_name | escape }}</span>
+        {%- if _e_desc %}<span class="sv-price-note">{{ _e_desc | escape }}</span>{% endif %}
+        <ul class="sv-tiers" aria-label="{{ _e_name | escape }} prices">
+          {%- for _o in _topts %}
+          {%- assign _seen = _seen | push: _o.key %}
+          <li class="sv-tier"><span class="sv-tier-name">{{ _o.name | escape }}</span><span class="sv-tier-price">{% include price.html key=_o.key %}</span>{% if _o.note %}<span class="sv-tier-note">{{ _o.note | escape }}</span>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+      </div>
       {%- else %}
       {%- assign _seen = _seen | push: _r.price_key %}
       <p class="sv-price">
@@ -444,15 +463,27 @@ schema catalogue. {%- endcomment -%}
             <td>Not sure what is wrong</td>
             <td class="sv-num">{% include price.html key="diagnostic-repair-all-in" %}</td>
           </tr>
+          {%- comment -%} A price with tiers is listed as one row per tier, so
+          the three laptop screen prices and both cleans are all here, and a
+          tier that a card also names on its own is not listed twice. {%- endcomment %}
+          {%- assign _rows = "" | split: "" %}
           {%- for _k in _keys %}
           {%- if _k != "diagnostic-repair-all-in" %}
+          {%- include service-entry.html key=_k %}
+          {%- if _s.options %}
+          {%- for _o in _s.options %}{%- unless _rows contains _o.key %}{%- assign _rows = _rows | push: _o.key %}{%- endunless %}{%- endfor %}
+          {%- else %}
+          {%- unless _rows contains _k %}{%- assign _rows = _rows | push: _k %}{%- endunless %}
+          {%- endif %}
+          {%- endif %}
+          {%- endfor %}
+          {%- for _k in _rows %}
           {%- include service-entry.html key=_k %}
           <tr>
             <th scope="row">{{ _e_name | escape }}{% if _e_desc %}<span class="sv-row-note">{{ _e_desc | escape }}</span>{% endif %}</th>
             <td>{{ _e_desc | escape }}</td>
             <td class="sv-num">{% include price.html key=_k %}</td>
           </tr>
-          {%- endif %}
           {%- endfor %}
         </tbody>
       </table>

@@ -220,6 +220,14 @@ body:has(.sv-page) { overflow-x: clip; }
 .sv-price-compact { padding: 0.55rem 0 0; background: none; border: 0; border-radius: 0; border-top: 1px dashed var(--border); }
 .sv-price-compact .sv-price-val { font-size: 1rem; }
 .sv-price-more { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; font-size: 0.8125rem; font-weight: 600; color: var(--blue); text-decoration: underline; text-underline-offset: 0.18em; }
+/* A price with tiers (laptop screen labour, the two cleans): every tier in
+   the first box, name and price on one line, its note under it. */
+.sv-tiers { flex-basis: 100%; list-style: none; margin: 0.4rem 0 0; padding: 0; border-top: 1px solid var(--border); }
+.sv-tier { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.9rem; align-items: baseline; padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
+.sv-tier:last-child { padding-bottom: 0; border-bottom: 0; }
+.sv-tier-name { font-size: 0.9375rem; font-weight: 700; color: var(--ink); }
+.sv-tier-price { font-family: var(--display); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sv-tier-note { grid-column: 1 / -1; margin-top: 0.15rem; font-size: 0.8125rem; line-height: 1.5; color: var(--muted); }
 
 /* ---------- how it works ---------- */
 .sv-steps-wrap { margin: 0 0 2.5rem; }
