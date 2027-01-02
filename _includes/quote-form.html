@@ -227,17 +227,9 @@
     });
   });
 
-  /* The site's sticky bottom bar steps aside while this form is on
-     screen. The bar is rendered after this form, so look it up once
-     the document has finished parsing. */
-  document.addEventListener('DOMContentLoaded', function () {
-    var bar = document.getElementById('stickyCta');
-    var block = document.getElementById('quote');
-    if (!bar || !block || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (entries) {
-      bar.classList.toggle('sv-form-visible', entries[0].isIntersecting);
-    }).observe(block);
-  });
+  /* The phone bottom bar stays on screen with this form (owner, January
+     2027) and steps down only while a field is being typed in: see the
+     sticky bar script in _includes/scripts.html. */
 
   /* Clicks on the buttons that lead here are counted sitewide, in
      _includes/scripts.html (quote_form_click, labelled by data-track). */

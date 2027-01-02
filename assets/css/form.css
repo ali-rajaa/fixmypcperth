@@ -69,9 +69,6 @@ textarea.tq-input { resize: vertical; min-height: 76px; }
 .tq-done-wa > svg { width: 18px; height: 18px; flex-shrink: 0; }
 .tq-done-wa:active { transform: scale(0.98); }
 .tq-done-wa:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-/* The phone sticky bar steps aside while the form is on screen (the
-   include's script toggles the class). */
-.sticky-cta.sv-form-visible { transform: translateY(110%) !important; }
 
 /* Light version: the same form on a white card (the homepage quote card,
    the Business IT card). Put .tq-light on the card body. */

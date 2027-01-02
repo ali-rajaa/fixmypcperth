@@ -598,7 +598,9 @@ body { padding-top:var(--mob-nav-h); }
 .hero-lead-wa:active { transform:scale(0.97); transition:transform 0.1s var(--ease-press); }
 .hero-lead-wa-i { width:18px; height:18px; flex-shrink:0; }
 .mq-rating { display:none; }
-.hero-card { display:block; order:-1; max-width:none; margin-bottom:1.75rem; box-shadow:0 6px 28px rgba(15,23,42,0.12); transition:margin-bottom 0.36s var(--ease-settle); }
+/* scroll-margin: the bar's "Get a quote" lands the card below the phone
+   header and the night banner, not under them. */
+.hero-card { display:block; order:-1; max-width:none; margin-bottom:1.75rem; box-shadow:0 6px 28px rgba(15,23,42,0.12); transition:margin-bottom 0.36s var(--ease-settle); scroll-margin-top:calc(var(--mob-nav-h, 60px) + var(--oc-h, 0px) + 12px); }
 .hero-devices { margin-bottom:1.1rem; font-size:var(--m-h1); }
 .hero-device { width:38px; height:38px; }
 .hero-device:nth-child(5) { display:none; }

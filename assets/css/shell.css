@@ -280,15 +280,13 @@ html.mob-open { overflow:hidden; }
   background:rgba(255,255,255,0.97); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
   border-top:1px solid #E2E8F0;
   padding:10px 12px calc(10px + env(safe-area-inset-bottom)); gap:8px;
-  transform:translateY(110%); transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);
 }
-.sticky-cta.show { transform:translateY(0); }
-/* Slides away while the footer is on screen, so it never covers the footer
-   (it hid the last line on 21 pages) and does not repeat the footer's own
-   contact details. Set by _includes/scripts.html. Two classes, so it beats
-   .show whatever the order; inert in the script stops the hidden buttons
-   taking keyboard focus. */
-.sticky-cta.show.at-footer, .sticky-cta.at-footer { transform:translateY(110%); box-shadow:none; }
+/* On screen all the time on phones, from the first screen to the footer
+   (owner, January 2027). It steps down only while a form field has focus,
+   so it never sits on the keyboard or over the field being typed in; the
+   script in _includes/scripts.html sets .typing and makes it inert. */
+.sticky-cta.typing { transform:translateY(110%); box-shadow:none; }
 .sticky-cta a {
   flex:1; display:flex; align-items:center; justify-content:center; gap:6px; min-width:0;
   font-family:'DM Sans', 'DM Sans Fallback', sans-serif; font-size:0.875rem; font-weight:700; padding:13px 8px;
@@ -475,6 +473,9 @@ button.is-sent, button.is-sent:disabled { opacity:1; cursor:default; transform:n
 }
 @media (max-width:720px) {
 .sticky-cta { display:flex; }
+/* Room under the footer for the always-on bar, so it never covers the
+   footer's last line. Only on pages that have the bar. */
+body:has(> .sticky-cta) > footer { padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
 /* Phone menu: the top row the same 60px as .mob-nav, so the X lands where
    the hamburger was, and the X in the hamburger's colours and radius. The
    panel stays 88% wide over the dimmed page (owner: like FixMyHome, not
