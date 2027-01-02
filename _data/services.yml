@@ -190,7 +190,7 @@ services:
     # the panel is quoted for the exact model and type, never listed. Three
     # labour tiers by panel type (owner, December 2026); each has its own key
     # so a sentence can name one tier.
-    desc: Labour to fit a new screen, tested for brightness, colour and dead pixels. The panel is quoted for your exact model and type before we order it.
+    desc: Labour to fit a new screen, tested for brightness, colour and dead pixels, with a 90-day labour warranty. The panel is quoted for your exact model and type before we order it.
     price: 145
     alt: labour only
     prefix: from
